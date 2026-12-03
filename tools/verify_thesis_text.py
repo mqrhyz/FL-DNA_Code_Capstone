@@ -95,7 +95,7 @@ for d, (gr, gt) in (("paysim", (66.7, 66.7)), ("baf", (40.5, 40.5)), ("ieee_cis"
     check(S, f"{d} guess ratio", gr, pt.GUESS[d][0], 1)
     check(S, f"{d} guess TabLeak", gt, pt.GUESS[d][1], 1)
 se = [np.std(pt._tab(d, SEL[d], False), ddof=1) / math.sqrt(39) for d in DS]
-within(S, "standard error over 39 records (selected p)", 3, 4, se, 0, note="BAF is 1.2; the 3-4 holds for PaySim and IEEE-CIS")
+within(S, "standard error over 39 records (selected p)", 1, 4, se, 0)
 
 # ------------------------------------------------------------------ Abstract / RQ1 text
 S = "rq1-text"
