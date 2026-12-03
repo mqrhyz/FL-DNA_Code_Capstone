@@ -46,7 +46,7 @@ THESIS = {"unprotected": {"tableak": 100.0, "f1": 0.781}, "dna": {"tableak": 63.
 
 _lock = threading.Lock()
 INBOX = []          # updates received by the server, newest first
-PENDING = {}        # updates prepared at a bank, not yet sent
+PENDING = {}        # updates prepared at an organization, not yet sent
 
 
 # ------------------------------------------------------------------ cached data
@@ -62,8 +62,8 @@ def preprocessing():
 
 
 @lru_cache(None)
-def banks():
-    return _json("data/banks_paysim.json")
+def organizations():
+    return _json("data/organizations_paysim.json")
 
 
 @lru_cache(None)
@@ -229,29 +229,29 @@ def protect(raw, mode, p, rng):
 
 def overview():
     ms = models()
-    return {"kpi": {"banks": 3, "rounds": 50, "p": P_SELECTED, "f1": THESIS["dna"]["f1"],
+    return {"kpi": {"organizations": 3, "rounds": 50, "p": P_SELECTED, "f1": THESIS["dna"]["f1"],
                     "f1_gain_vs_dp": THESIS["dna"]["f1"] - THESIS["dp"]["f1"], "recovery": THESIS["dna"]["tableak"],
-                    "guess": GUESS, "threshold": THRESHOLD, "records": sum(b["rows"] for b in banks()["banks"])},
+                    "guess": GUESS, "threshold": THRESHOLD, "records": sum(b["rows"] for b in organizations()["organizations"])},
             "methods": [{"key": k, "name": n, "detail": METHOD_DETAIL[k], "recovery": THESIS[k]["tableak"],
                          "f1": THESIS[k]["f1"]} for k, n in METHODS.items()],
             "models": [{"key": k, "name": METHODS[k], "f1": m["client0"]["test"]["f1"],
                         "match": m["matches_thesis_run"], "mean_f1": m["mean_test_f1"]} for k, (_, m) in ms.items()],
-            "banks": [{k: b[k] for k in ("bank", "rows", "frauds", "types")} for b in banks()["banks"]],
+            "organizations": [{k: b[k] for k in ("organization", "rows", "frauds", "types")} for b in organizations()["organizations"]],
             "inbox": len(INBOX)}
 
 
-def bank_info(bank):
-    b = banks()["banks"][bank - 1]
+def organization_info(organization):
+    b = organizations()["organizations"][organization - 1]
     rec = recovery()
     sample = [{**t, "type_vi": TYPE_VI.get(t["type"], t["type"])} for t in b["sample"]]
-    return {"bank": bank, "rows": b["rows"], "frauds": b["frauds"], "types": b["types"],
+    return {"organization": organization, "rows": b["rows"], "frauds": b["frauds"], "types": b["types"],
             "targets": b["targets"], "default_target": 37 if 37 in b["targets"] else b["targets"][0], "sample": sample,
             "target_rows": [{"target": t, **rec[t]["csv_row"], "type_vi": TYPE_VI.get(rec[t]["csv_row"]["type"], "")}
                             for t in b["targets"] if t in rec]}
 
 
-def make_update(bank, target, mode, p):
-    if target not in banks()["banks"][bank - 1]["targets"]:
+def make_update(organization, target, mode, p):
+    if target not in organizations()["organizations"][organization - 1]["targets"]:
         raise ValueError("giao dịch không thuộc tổ chức này")
     if mode not in ("dna", "dp", "unprotected"):
         raise ValueError("chế độ bảo vệ không hợp lệ")
@@ -278,7 +278,7 @@ def make_update(bank, target, mode, p):
         preview["values"].append(row)
     total = sum(v[0].size for v in strands.values())
     changed = sum(int((v[0] != v[1]).sum()) for v in strands.values())
-    msg = {"id": uuid.uuid4().hex[:8], "time": time.strftime("%H:%M:%S"), "bank": bank, "target": target, "mode": mode,
+    msg = {"id": uuid.uuid4().hex[:8], "time": time.strftime("%H:%M:%S"), "organization": organization, "target": target, "mode": mode,
            "p": p, "params": int(clean.size), "nucleotides": int(total), "changed": int(changed)}
     with _lock:
         PENDING[msg["id"]] = {**msg, "payload": payload, "strands": strands}
@@ -297,7 +297,7 @@ def send(msg_id):
 
 
 def inbox():
-    return [{k: m[k] for k in ("id", "time", "bank", "target", "mode", "p", "params", "nucleotides", "changed")}
+    return [{k: m[k] for k in ("id", "time", "organization", "target", "mode", "p", "params", "nucleotides", "changed")}
             for m in INBOX]
 
 
@@ -310,7 +310,7 @@ def find(msg_id):
 
 def strand_file(msg_id):
     m = find(msg_id)
-    lines = [f"# FL-DNA Guard | ngan hang {m['bank']} | giao dich #{m['target'] + 1} | p = {m['p']:.2f} | "
+    lines = [f"# FL-DNA Guard | ngan hang {m['organization']} | giao dich #{m['target'] + 1} | p = {m['p']:.2f} | "
              "0->A 1->T 2->G 3->C, 4 chu moi so"]
     for name, (o, mut, r) in m["strands"].items():
         lines.append(f">{name} range=+-{r:.6g} n={o.shape[0]}")
@@ -393,9 +393,9 @@ def report():
 # ------------------------------------------------------------------ live operations screen (web/index.html)
 
 def owner_of(target):
-    for b in banks()["banks"]:
+    for b in organizations()["organizations"]:
         if target in b["targets"]:
-            return b["bank"]
+            return b["organization"]
     raise KeyError("không có giao dịch này")
 
 
@@ -404,11 +404,11 @@ def leak(target):
     rec = recovery()
     r = rec[target]
     truth = record_view(r["truth"])
-    out = {"target": target, "bank": owner_of(target), "label": r["label"], "truth": truth, "guess": GUESS, "runs": {}}
+    out = {"target": target, "organization": owner_of(target), "label": r["label"], "truth": truth, "guess": GUESS, "runs": {}}
     for k in ("unprotected", "dna", "dp"):
         run = r["runs"][k]
         out["runs"][k] = record_view(run["recovered"], run["per_feature"])
-    out["all"] = [{"target": t, "bank": owner_of(t),
+    out["all"] = [{"target": t, "organization": owner_of(t),
                    **{k: int(sum(v >= 50 for v in x["runs"][k]["per_feature"].values())) for k in ("unprotected", "dna", "dp")}}
                   for t, x in sorted(rec.items())]
     out["mean"] = {k: float(np.mean([x["runs"][k]["score"] for x in rec.values()])) for k in ("unprotected", "dna", "dp")}
@@ -426,8 +426,8 @@ def leak_live(target, mode):
 
 
 def fl_scores():
-    """Scores of the bank-1 model produced by the last Flower run (demo/runtime/models), if any."""
-    meta_path = DEMO / "runtime/models/bank1.json"
+    """Scores of the organization-1 model produced by the last Flower run (demo/runtime/models), if any."""
+    meta_path = DEMO / "runtime/models/organization1.json"
     if not meta_path.exists():
         return None
     meta = json.loads(meta_path.read_text())
@@ -435,7 +435,7 @@ def fl_scores():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     net = mod.FraudMLP(13)
-    net.load_state_dict(torch.load(DEMO / "runtime/models/bank1.pt"))
+    net.load_state_dict(torch.load(DEMO / "runtime/models/organization1.pt"))
     net.eval()
     return meta, probabilities(net, np.load(PREPARED / "test_x.npy"))
 

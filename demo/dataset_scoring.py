@@ -1,7 +1,7 @@
 """Runnable evaluation for the datasets page (/data). One job at a time, in a background thread; the page polls status.
 
 Two modes:
-- "live" (PaySim only): the four saved demo models (bank 1, seed 321100) score the thesis test set or test 2 right now,
+- "live" (PaySim only): the four saved demo models (organization 1, seed 321100) score the thesis test set or test 2 right now,
   chunk by chunk, each with the threshold it chose on validation. Confusion counts and F1 build up as rows are scored.
 - "seeds" (all three datasets): replays the 11 fresh seeds of step 3 (results/test2/rerun). The risk scores each
   trained model produced were saved there (float16); metrics are recomputed now from those scores, the labels and each
@@ -28,15 +28,15 @@ SEEDS = list(range(321100, 321111))
 PAUSE = {"live": 0.12, "seeds": 0.06}
 
 
-LIVE_ONLY = ("train_bank1", "train", "validation")   # live mode only: step 3 saved no train/validation scores
+LIVE_ONLY = ("train_organization1", "train", "validation")   # live mode only: step 3 saved no train/validation scores
 
 
 def _xy(dataset, split):
-    if split == "train_bank1":   # organisation 1's own partition, the data its models trained on (thesis split, seed 321100)
+    if split == "train_organization1":   # organisation 1's own partition, the data its models trained on (thesis split, seed 321100)
         import importlib.util
         spec = importlib.util.spec_from_file_location("flnet_common", Path(__file__).resolve().parent / "flnet/common.py")
         common = importlib.util.module_from_spec(spec); spec.loader.exec_module(common)
-        return common.bank_file(1), None
+        return common.organization_file(1), None
     if split in ("train", "validation"):
         d = ROOT / "results/prepared_data/prepared" / dataset
         return d / f"{split}_x.npy", d / f"{split}_y.npy"

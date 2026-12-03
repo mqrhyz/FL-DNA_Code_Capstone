@@ -29,7 +29,7 @@ import tradeoff  # noqa: E402
 GRAFANA = "http://localhost:3000/d/fldna-main"
 FED = Federation("http://127.0.0.1:8501/api/fl/event")
 atexit.register(FED.stop)
-signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))   # run atexit (stop bank/server processes) on kill
+signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))   # run atexit (stop organization/server processes) on kill
 POOL = ThreadPoolExecutor(2)
 LAB = recovery_lab.Lab()
 atexit.register(LAB.shutdown)
@@ -75,8 +75,8 @@ def summary():
     for e in s["events"]:
         if e.get("node") == "server" and e["kind"] == "evaluated":
             rnd, f1 = e["round"], e["mean_f1"]
-            per = {str(b): v["f1"] for b, v in e["banks"].items()}
-        elif e.get("node", "").startswith("bank") and e["kind"] == "sent":
+            per = {str(b): v["f1"] for b, v in e["organizations"].items()}
+        elif e.get("node", "").startswith("organization") and e["kind"] == "sent":
             sent += 1
             if e.get("letters"):
                 mut = e["changed"] / e["letters"]
@@ -94,7 +94,7 @@ def summary():
     if phase == "error" or (s["running"] and any(v == 3 for v in status.values())):
         bad = [n for n, v in status.items() if v == 3] or ["server"]
         error = {n: [x["s"] for x in s["logs"][n]["lines"][-4:]] for n in bad}
-    return {"phase": phase, "run": s["run"], "config": cfg, "status": status, "round": rnd, "mean_f1": f1, "bank_f1": per,
+    return {"phase": phase, "run": s["run"], "config": cfg, "status": status, "round": rnd, "mean_f1": f1, "organization_f1": per,
             "mutated": mut, "updates": sent, "elapsed": s["elapsed"], "error": error}
 
 

@@ -1,9 +1,9 @@
 """Live federated training for the demo: one arm, streamed round by round as JSON lines on stdout.
 
 Same code path, seed and random-number order as demo/train_models.py (and step01_paysim_core.train_job), so the final
-models equal the thesis run on seed 321100. Additions are read-only: after each round the bank-1 model is copied,
+models equal the thesis run on seed 321100. Additions are read-only: after each round the organization-1 model is copied,
 given the new global weights and scored on the test set (threshold tuned on validation), and a short excerpt of what
-each bank sent is printed (numbers, or the A/T/G/C letters before and after mutation).
+each organization sent is printed (numbers, or the A/T/G/C letters before and after mutation).
 
 Usage (from Capstone_Code/):  python demo/live_train.py dna
 """
@@ -86,7 +86,7 @@ def main(name, threads=2):
     tx, ty = np.load(prepared / "test_x.npy"), np.load(prepared / "test_y.npy")
     categories = np.load(prepared / "train_categories.npy")
     partitions = p._mild_non_iid_client_indices(p.pd.DataFrame({"type": categories}), y, k, seed)
-    emit(event="start", arm=name, rounds=rounds, banks=[int(len(i)) for i in partitions],
+    emit(event="start", arm=name, rounds=rounds, organizations=[int(len(i)) for i in partitions],
          frauds=[int(np.asarray(y)[i].sum()) for i in partitions])
     loaders = [p.DataLoader(p.TensorDataset(torch.from_numpy(np.array(x[idx], copy=True)),
               torch.from_numpy(np.array(y[idx], copy=True)[:, None])), batch_size=1024,
@@ -112,7 +112,7 @@ def main(name, threads=2):
                 optimizer.step()
                 total, batches = total + float(loss), batches + 1
             guard(local, f"round{round_number}/client{client}/trained")
-            row = {"bank": client + 1, "loss": total / batches}
+            row = {"organization": client + 1, "loss": total / batches}
             if mode != "local":
                 state = OrderedDict((n, local.state_dict()[n].detach().clone()) for n in allowed)
                 rng = np.random.default_rng(p.derive_seed(seed, "capstone-dna-mutation", round_number, client))
@@ -130,13 +130,13 @@ def main(name, threads=2):
             info.append(row)
         if mode != "local":
             global_parameters = p.fed_avg(states, list(map(len, partitions)))
-        probe = copy.deepcopy(clients[0])          # read-only score of what bank 1 would use after this round
+        probe = copy.deepcopy(clients[0])          # read-only score of what organization 1 would use after this round
         if mode != "local":
             broadcast(probe, global_parameters, bn, allowed)
         threshold = float(p.tune_threshold(vy, checked_probabilities(probe, vx)))
         pt = checked_probabilities(probe, tx)
         flag = pt >= threshold
-        emit(event="round", arm=name, round=round_number, seconds=time.time() - started, banks=info,
+        emit(event="round", arm=name, round=round_number, seconds=time.time() - started, organizations=info,
              f1=p.metrics(ty, pt, threshold)["f1"], tp=int((flag & (ty == 1)).sum()), fp=int((flag & (ty == 0)).sum()),
              frauds=int(ty.sum()))
     emit(event="done", arm=name)

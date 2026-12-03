@@ -1,7 +1,7 @@
-"""Shared setup for the Flower deployment of FL-DNA (server and bank processes).
+"""Shared setup for the Flower deployment of FL-DNA (server and organization processes).
 
 Same model, loss, optimiser, data split, clip C and protection routine as the thesis runs (step01_paysim_core /
-demo/live_train.py). Each bank process only loads its own partition file (demo/runtime/banks/bank{n}.npz).
+demo/live_train.py). Each organization process only loads its own partition file (demo/runtime/organizations/organization{n}.npz).
 """
 import json
 import sys
@@ -41,9 +41,9 @@ def clip_for(mode):
     return 1e9 if mode == "unprotected" else C_MED["paysim"]
 
 
-def bank_file(bank):
-    """Write each bank's own partition once (same split function and seed as the thesis)."""
-    path = RUNTIME / "banks" / f"bank{bank}.npz"
+def organization_file(organization):
+    """Write each organization's own partition once (same split function and seed as the thesis)."""
+    path = RUNTIME / "organizations" / f"organization{organization}.npz"
     if not path.exists():
         from core import data_prep_and_fedavg as p
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -52,7 +52,7 @@ def bank_file(bank):
         categories = np.load(PREPARED / "train_categories.npy")
         parts = p._mild_non_iid_client_indices(p.pd.DataFrame({"type": categories}), y, K, SEED)
         for i, idx in enumerate(parts):
-            np.savez(RUNTIME / "banks" / f"bank{i + 1}.npz", x=np.array(x[idx]), y=np.array(y[idx]))
+            np.savez(RUNTIME / "organizations" / f"organization{i + 1}.npz", x=np.array(x[idx]), y=np.array(y[idx]))
     return path
 
 

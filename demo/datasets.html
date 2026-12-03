@@ -116,12 +116,12 @@ const $ = (s) => document.querySelector(s);
 const T = {
   vi: {
     about_paysim: "Mô phỏng giao dịch ví điện tử (6.362.620 dòng, 744 giờ). Chia ngẫu nhiên phân tầng 65/15/20, rồi lấy mẫu phân tầng 500.000 dòng.",
-    about_baf: "Hồ sơ mở tài khoản ngân hàng (1.000.000 dòng, 8 tháng). Chia theo thời gian: tháng 0–4 train, tháng 5 validation, tháng 6–7 test, rồi lấy mẫu phân tầng 500.000 dòng.",
+    about_baf: "Hồ sơ mở tài khoản tổ chức (1.000.000 dòng, 8 tháng). Chia theo thời gian: tháng 0–4 train, tháng 5 validation, tháng 6–7 test, rồi lấy mẫu phân tầng 500.000 dòng.",
     about_ieee_cis: "Giao dịch thẻ thương mại điện tử của Vesta (590.540 dòng, 476 thuộc tính sau xử lý; ở đây chỉ hiện 10 cột). Chia theo thời gian TransactionDT 65/15/20, rồi lấy mẫu phân tầng 500.000 dòng.",
     features: (n) => `Sau xử lý còn ${n} thuộc tính.`,
-    s_train_bank1: "Train · tổ chức 1", s_train: "Train · cả 3", s_validation: "Validation",
-    h_train_bank1: "132.013 giao dịch mà mô hình tổ chức 1 đã học", h_train: "325.000 giao dịch train của cả 3 tổ chức",
-    n_train_bank1: "Đây là dữ liệu mô hình đã học. F1 ở đây gần bằng trên test thì mô hình không học vẹt (overfit); học vẹt sẽ cho F1 trên train cao hơn hẳn.",
+    s_train_organization1: "Train · tổ chức 1", s_train: "Train · cả 3", s_validation: "Validation",
+    h_train_organization1: "132.013 giao dịch mà mô hình tổ chức 1 đã học", h_train: "325.000 giao dịch train của cả 3 tổ chức",
+    n_train_organization1: "Đây là dữ liệu mô hình đã học. F1 ở đây gần bằng trên test thì mô hình không học vẹt (overfit); học vẹt sẽ cho F1 trên train cao hơn hẳn.",
     n_train: "Toàn bộ train của 3 tổ chức. Mô hình FedAvg đã học gián tiếp tất cả qua liên kết; mô hình Tự huấn luyện chỉ học phần của tổ chức 1, 2/3 còn lại nó chưa thấy.",
     n_validation: "Tập dùng để chọn ngưỡng cảnh báo, nên F1 ở đây hơi được lợi. Chỉ có 97 gian lận nên dao động lớn.",
     note_live_split: "Train và Validation chỉ có ở Chấm trực tiếp (bước 3 không lưu điểm trên hai tập này).",
@@ -159,12 +159,12 @@ const T = {
   },
   en: {
     about_paysim: "Simulated mobile-money transactions (6,362,620 rows, 744 hours). Stratified random split 65/15/20, then a stratified sample of 500,000 rows.",
-    about_baf: "Bank account opening applications (1,000,000 rows, 8 months). Time split: months 0–4 train, month 5 validation, months 6–7 test, then a stratified sample of 500,000 rows.",
+    about_baf: "Organization account opening applications (1,000,000 rows, 8 months). Time split: months 0–4 train, month 5 validation, months 6–7 test, then a stratified sample of 500,000 rows.",
     about_ieee_cis: "Vesta e-commerce card transactions (590,540 rows, 476 features after preprocessing; only 10 columns shown here). Time split on TransactionDT 65/15/20, then a stratified sample of 500,000 rows.",
     features: (n) => `${n} features after preprocessing.`,
-    s_train_bank1: "Train · organisation 1", s_train: "Train · all 3", s_validation: "Validation",
-    h_train_bank1: "The 132,013 transactions organisation 1's models trained on", h_train: "All 325,000 train transactions of the 3 organisations",
-    n_train_bank1: "This is data the models trained on. F1 close to the test F1 means no overfitting; an overfitted model scores far higher on train.",
+    s_train_organization1: "Train · organisation 1", s_train: "Train · all 3", s_validation: "Validation",
+    h_train_organization1: "The 132,013 transactions organisation 1's models trained on", h_train: "All 325,000 train transactions of the 3 organisations",
+    n_train_organization1: "This is data the models trained on. F1 close to the test F1 means no overfitting; an overfitted model scores far higher on train.",
     n_train: "All train data of the 3 organisations. The FedAvg models learned from all of it indirectly through the federation; the Local only model learned only organisation 1's part and has never seen the other 2/3.",
     n_validation: "The set used to choose the alert threshold, so F1 here is slightly favoured. Only 97 frauds, so it varies a lot.",
     note_live_split: "Train and Validation are only available in Live scoring (step 3 saved no scores on these sets).",
@@ -216,7 +216,7 @@ function ARM(a) {
 const MCOL = (a) => a === "centralized" ? "var(--m-central)" : a === "noclip" || a === "unprotected" ? "var(--m-plain)"
   : a === "local_only" || a === "local" ? "var(--m-local)" : a.startsWith("dna") ? "var(--m-dna)" : "var(--m-dp)";
 const TCRIT = [0, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228];
-const LIVE_SPLITS = ["train_bank1", "train", "validation"];
+const LIVE_SPLITS = ["train_organization1", "train", "validation"];
 let DATA, cur = 0, split = "train", rsplit = "test2", rmode = "live", S = null, timer = null;
 
 function render() {
@@ -265,7 +265,7 @@ function renderRunControls() {
   $("#runTitle").textContent = t.run_title;
   $("#splitK").textContent = t.split_k; $("#modeK").textContent = t.mode_k;
   if (rmode !== "live" && LIVE_SPLITS.includes(rsplit)) rsplit = "test2";
-  $("#rsplit").innerHTML = ["train_bank1", "train", "validation", "test", "test2"].map((k) => `<button data-s="${k}" class="${k === rsplit ? "on" : ""}" `
+  $("#rsplit").innerHTML = ["train_organization1", "train", "validation", "test", "test2"].map((k) => `<button data-s="${k}" class="${k === rsplit ? "on" : ""}" `
     + `${busy || (rmode !== "live" && LIVE_SPLITS.includes(k)) ? "disabled" : ""} title="${t["h_" + k] || ""}">${t["s_" + k] || t["t_" + k]}</button>`).join("");
   $("#rmode").innerHTML = [["live", t.m_live, !liveOk], ["seeds", t.m_seeds, false]].map(([k, n, off]) =>
     `<button data-m="${k}" class="${k === rmode ? "on" : ""}" ${off || busy ? "disabled" : ""}>${n}</button>`).join("");

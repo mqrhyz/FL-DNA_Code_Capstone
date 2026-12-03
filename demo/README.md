@@ -1,6 +1,6 @@
 # FL-DNA demo trên Grafana
 
-Giao diện duy nhất là **Grafana** (`http://localhost:3000`). Phía sau là một liên kết học thật chạy bằng **Flower 1.23**: 1 máy chủ Flower và 3 tổ chức là 4 tiến trình riêng, trao đổi với nhau qua gRPC tại 127.0.0.1:8080. Mỗi tổ chức chỉ nạp phần dữ liệu của mình (`runtime/banks/bank{n}.npz`), học 1 epoch mỗi vòng, bảo vệ bản cập nhật (đột biến DNA, Gaussian DP hoặc không) rồi gửi lên. Máy chủ chỉ thấy bản cập nhật và lấy trung bình FedAvg theo số giao dịch.
+Giao diện duy nhất là **Grafana** (`http://localhost:3000`). Phía sau là một liên kết học thật chạy bằng **Flower 1.23**: 1 máy chủ Flower và 3 tổ chức là 4 tiến trình riêng, trao đổi với nhau qua gRPC tại 127.0.0.1:8080. Mỗi tổ chức chỉ nạp phần dữ liệu của mình (`runtime/organizations/organization{n}.npz`), học 1 epoch mỗi vòng, bảo vệ bản cập nhật (đột biến DNA, Gaussian DP hoặc không) rồi gửi lên. Máy chủ chỉ thấy bản cập nhật và lấy trung bình FedAvg theo số giao dịch.
 
 ## Chạy
 
@@ -40,7 +40,7 @@ Bên dưới là các hàng chuẩn của Grafana, tiêu đề ngắn, giải th
 
 | Hàng | Panel |
 |---|---|
-| Liên minh huấn luyện | Trạng thái node (server, bank-1..3), Lượt, Vòng, Thời gian, Gói tin (máy chủ kiểm tra từng bản cập nhật: chỉ 12.161 giá trị float32 đúng hình dạng tensor, 48.644 byte, kèm mã tổ chức và loss), Cập nhật, Cơ chế |
+| Liên minh huấn luyện | Trạng thái node (server, organization-1..3), Lượt, Vòng, Thời gian, Gói tin (máy chủ kiểm tra từng bản cập nhật: chỉ 12.161 giá trị float32 đúng hình dạng tensor, 48.644 byte, kèm mã tổ chức và loss), Cập nhật, Cơ chế |
 | Hiệu năng phát hiện | Recall, Báo động giả (FP), F1-score (trung bình 3 tổ chức trên 100.000 giao dịch kiểm tra, 129 gian lận), F1-score theo thời gian (mỗi lượt một chuỗi, nét đứt là tham chiếu luận văn) |
 | Đánh giá quyền riêng tư | Tỉ lệ khôi phục thuộc tính (TabLeak thường và aware) so với bản ghi cố định, bảng so sánh F1 / TabLeak / Aware (số đọc từ file kết quả) |
 | Thử khôi phục dữ liệu | Trang `recovery.html` nhúng vào Grafana: chọn 1 trong 39 giao dịch thử nghiệm và cơ chế bảo vệ, chạy trực tiếp Ratio (cột là ước lượng chuẩn như chỉ số "ratio" của luận văn, ước lượng bình phương tối thiểu ghi ở tiêu đề, không chọn cái tốt hơn cho từng giao dịch), TabLeak và Aware (James–Stein, giải mã hậu nghiệm DNA) bằng mã của luận văn (`recovery_lab.py`). Mỗi lượt khoảng 70 giây; bảng so từng thuộc tính với giao dịch gốc và sai số cho phép, có cột Đoán mò (trung bình train chấm cùng tiêu chí, như `step10_trained_model_and_multistep.guess`; trung bình 68,9% trên 39 giao dịch). Ô đúng mà đoán mò cũng đúng chỉ được viền nhạt; tiêu đề mỗi cột đếm số thuộc tính "hơn đoán mò". TabLeak thường khớp đúng số đã tính sẵn trong `data/recovery_paysim.json` (đã kiểm tra với không bảo vệ, DNA p = 0,35, DP) |
@@ -75,13 +75,13 @@ PYTHONPATH=demo/_flower python demo/flnet/server.py --port 8080 --rounds 50
 ```
 
 ```bash
-PYTHONPATH=demo/_flower python demo/flnet/bank.py --bank 1 --server 127.0.0.1:8080 --mode dna
+PYTHONPATH=demo/_flower python demo/flnet/organization.py --organization 1 --server 127.0.0.1:8080 --mode dna
 ```
 
 ## Ghi chú về kết quả
 
 - Mỗi tổ chức là một tiến trình nên dropout rút ngẫu nhiên khác lần chạy một tiến trình của luận văn. Thứ tự máy chủ nhận bản cập nhật cũng đổi theo từng lần nên F1 lệch nhẹ giữa các lần chạy. Hai lần chạy DNA 50 vòng cho F1 0,754 / 0,743 / 0,758 và 0,755 / 0,752 / 0,768 (3 tổ chức); luận văn 0,744 (trung bình 11 seed).
-- `live_train.py` (một tiến trình, seed 321100, một luồng torch) cho F1 cuối của tổ chức 1 trùng `models/*.json`: 0,7554 / 0,7311 / 0,6055 / 0,7857 (không bảo vệ / DNA / DP / tự học). `flnet/bank.py` dùng hàm bảo vệ của file này.
+- `live_train.py` (một tiến trình, seed 321100, một luồng torch) cho F1 cuối của tổ chức 1 trùng `models/*.json`: 0,7554 / 0,7311 / 0,6055 / 0,7857 (không bảo vệ / DNA / DP / tự học). `flnet/organization.py` dùng hàm bảo vệ của file này.
 - Mọi số tham chiếu do `reference_numbers.py` đọc và tính lại từ `results/` lúc khởi động (chạy `python reference_numbers.py` để in bảng nguồn). F1 là trung bình 3 tổ chức và 11 seed mới: 0,781 / 0,744 / 0,617 / 0,771 (không bảo vệ / DNA / DP / cục bộ); luận văn in 0,744 và 0,618, còn 0,778 và 0,774 là trên seed chọn lọc.
 - Mức khôi phục ở p = 0,35, không đổi khi chọn p khác (trung bình 39 giao dịch): không bảo vệ 100; DNA TabLeak 63,0, aware 65,0; DP TabLeak 52,1, aware 61,0; bản ghi cố định 66,7. Luận văn so sánh chính thức bằng aware (65,0 và 61,0). Bảo vệ là đo thực nghiệm, không phải bảo đảm hình thức như DP.
 - Dữ liệu: PaySim 6.362.620 giao dịch, gian lận 0,129%, chia phân tầng 65/15/20 rồi lấy 500.000 (325.000 / 75.000 / 100.000), không trùng giữa các tập, bộ chuẩn hoá học trên train. Ngưỡng chọn trên validation, F1 đo trên test.
@@ -94,7 +94,7 @@ PYTHONPATH=demo/_flower python demo/flnet/bank.py --bank 1 --server 127.0.0.1:80
 | `models/{unprotected,dna,dp,local}.pt/.json` | `train_models.py` (khoảng 2,5 phút) |
 | `data/recovery_paysim.json` | `prepare_recovery.py worker k 9` (k = 0..8, song song) rồi `prepare_recovery.py merge` (khoảng 45 phút) |
 | `data/test_pool_paysim.json` | `prepare_test.py` |
-| `data/banks_paysim.json` | `prepare_banks.py` |
+| `data/organizations_paysim.json` | `prepare_organizations.py` |
 
 ## Kiểm thử
 
@@ -112,7 +112,7 @@ Nút **Chạy** trên trang này (`dataset_scoring.py`, API `/api/datarun/start|
 
 - *Chấm trực tiếp* (chỉ PaySim): 4 mô hình demo chấm test luận văn hoặc test 2 theo từng khối, ma trận nhầm lẫn và
   F1 cộng dồn hiện dần; kết quả cuối được đối chiếu với `results/test2/demo_models/paysim.json` (khớp đúng).
-  Chấm được cả Train của tổ chức 1 (dữ liệu mô hình đã học, `runtime/banks/bank1.npz`), Train cả 3 tổ chức và
+  Chấm được cả Train của tổ chức 1 (dữ liệu mô hình đã học, `runtime/organizations/organization1.npz`), Train cả 3 tổ chức và
   Validation, để so với test (kiểm tra học vẹt). Hai chế độ kia không có số lưu sẵn để đối chiếu.
 - *Phát lại 11 seed* (cả 3 bộ dữ liệu): tính lại F1 từ điểm rủi ro đã lưu ở bước 3 (`results/test2/rerun`), mỗi seed
   là một chấm, có trung bình và khoảng tin cậy 95%; lệch tối đa khoảng 0,001 so với file kết quả do điểm lưu float16.

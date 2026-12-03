@@ -1,9 +1,9 @@
-"""Bank view data: the 3-bank split of the PaySim training set used by the saved models (seed 321100, the thesis
-mild non-IID split), per-bank statistics, 300 sample transactions per bank (original CSV values), and which bank
+"""Organization view data: the 3-organization split of the PaySim training set used by the saved models (seed 321100, the thesis
+mild non-IID split), per-organization statistics, 300 sample transactions per organization (original CSV values), and which organization
 holds each of the 39 fixed recovery targets.
 
-Usage (from Capstone_Code/):  python demo/prepare_banks.py
-Output: demo/data/banks_paysim.json
+Usage (from Capstone_Code/):  python demo/prepare_organizations.py
+Output: demo/data/organizations_paysim.json
 """
 import json
 import sys
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     df = pd.read_csv(ROOT / "datasets/creditcard.csv", usecols=cols)
     targets = json.loads((ROOT / "results/recovery_targets/paysim/targets.json").read_text())["source_ids"]["tableak_batch1"]["n39"]
     row_of = {int(v): i for i, v in enumerate(source)}
-    banks = []
+    organizations = []
     for b, idx in enumerate(partitions):
         idx = np.asarray(idx)
         types = pd.Series(categories[idx]).value_counts().to_dict()
@@ -39,9 +39,9 @@ if __name__ == "__main__":
         sample = [{k: (v.item() if hasattr(v, "item") else v) for k, v in df.iloc[int(source[i])].items()} for i in pick]
         members = set(idx.tolist())
         owned = [t for t, ids in enumerate(targets) if row_of[int(ids[0])] in members]
-        banks.append({"bank": b + 1, "rows": int(len(idx)), "frauds": int(y[idx].sum()),
+        organizations.append({"organization": b + 1, "rows": int(len(idx)), "frauds": int(y[idx].sum()),
                       "types": {str(k): int(v) for k, v in types.items()}, "sample": sample, "targets": owned})
-        print("bank", b + 1, len(idx), int(y[idx].sum()), "targets", owned)
-    out = ROOT / "demo/data/banks_paysim.json"
-    out.write_text(json.dumps({"seed": SEED, "banks": banks}))
+        print("organization", b + 1, len(idx), int(y[idx].sum()), "targets", owned)
+    out = ROOT / "demo/data/organizations_paysim.json"
+    out.write_text(json.dumps({"seed": SEED, "organizations": organizations}))
     print("wrote", out)

@@ -2,7 +2,7 @@
 
 Same code path as experiments/step01_paysim_core.train_job (K=3, 50 rounds, local BN, C = C_med), on fresh seed
 321100, for: unprotected FedAvg (noclip, C = 1e9), DNA mutation r3 p=0.35, DP eps=5000, and local-only training
-(each bank trains alone, fresh Adam each round, as the thesis local baseline). The only addition is that
+(each organization trains alone, fresh Adam each round, as the thesis local baseline). The only addition is that
 client 0's model and threshold are saved. The script checks that the test F1 it gets equals the stored thesis run
 (results/thesis_runs/range/fresh/<arm>/321100.json).
 

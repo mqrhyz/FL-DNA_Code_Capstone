@@ -42,7 +42,7 @@ def vi(x, d):
 def load():
     rows = []      # what the "Nguồn số liệu" table shows
 
-    # F1: mean test F1 of the 3 banks per seed, then mean over the 11 fresh seeds (321100-321110)
+    # F1: mean test F1 of the 3 organizations per seed, then mean over the 11 fresh seeds (321100-321110)
     f1, seeds = {}, {}
     for key, arm in FRESH_ARMS.items():
         files = sorted((ART / "fresh" / arm).glob("*.json"))

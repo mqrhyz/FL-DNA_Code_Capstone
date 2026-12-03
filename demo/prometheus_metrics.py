@@ -1,10 +1,10 @@
 """Prometheus metrics for FL-DNA (served at /metrics, scraped by Prometheus, shown in Grafana).
 
 Three sources:
-- the Flower federation: events posted by the server and bank processes (flctl.Federation), including the server's
+- the Flower federation: events posted by the server and organization processes (flctl.Federation), including the server's
   check of every update it received (tensor shapes, dtype, extra fields);
 - a fraud-screening service: replays the whole held-out test set (100,000 transactions, natural fraud rate, file
-  order) through the bank-1 model from the last Flower run, or the saved thesis DNA model if there is none;
+  order) through the organization-1 model from the last Flower run, or the saved thesis DNA model if there is none;
 - reference results read from the thesis artifacts at startup (reference_numbers.py), each with its source file.
 """
 import threading
@@ -31,7 +31,7 @@ class Screening:
         self.pos, self.last_risk = 0, 0.0
 
     def _load(self):
-        path = core.DEMO / "runtime/models/bank1.json"
+        path = core.DEMO / "runtime/models/organization1.json"
         m = path.stat().st_mtime if path.exists() else None
         if self.model is not None and m == self.mtime:
             return
@@ -83,13 +83,13 @@ def _line(out, name, value, help_=None, kind="gauge", **labels):
 def render(fed, screening, recovery=None):
     s = fed.state(0, None)   # full event list of the current run
     out, cfg = [], s["config"] or {}
-    banks = {b: {"bytes": 0, "updates": 0, "changed": 0, "letters": 0} for b in (1, 2, 3)}
+    organizations = {b: {"bytes": 0, "updates": 0, "changed": 0, "letters": 0} for b in (1, 2, 3)}
     server = {"round": 0, "round_seconds": None}
     packets = {"ok": 0, "invalid": 0, "values": None, "model_values": None, "bytes": None}
     for e in s["events"]:
         n = e.get("node", "")
-        if n.startswith("bank"):
-            b = banks[int(n[4:])]
+        if n.startswith("organization"):
+            b = organizations[int(n[4:])]
             if e["kind"] == "online":
                 b.update(rows=e["rows"], frauds=e["frauds"])
             elif e["kind"] == "sent":
@@ -107,10 +107,10 @@ def render(fed, screening, recovery=None):
                 packets.update(values=c["values"], model_values=c["model_values"], bytes=c["bytes"])
 
     _line(out, "fldna_node_up", None, "Tiến trình Flower đang chạy (1) hay tắt (0)")
-    for node in ("server", "bank1", "bank2", "bank3"):
+    for node in ("server", "organization1", "organization2", "organization3"):
         _line(out, "fldna_node_up", 1 if s["alive"].get(node) else 0, node=node)
     _line(out, "fldna_node_status", None, "0 chưa chạy, 1 đang chạy, 2 hoàn tất, 3 đã dừng hoặc lỗi")
-    for node in ("server", "bank1", "bank2", "bank3"):
+    for node in ("server", "organization1", "organization2", "organization3"):
         _line(out, "fldna_node_status", s["status"][node], node=node)
     _line(out, "fldna_federation_running", 1 if s["running"] else 0, "Liên kết đang huấn luyện")
     _line(out, "fldna_round", server["round"], "Vòng đã hoàn tất")
@@ -131,27 +131,27 @@ def render(fed, screening, recovery=None):
         _line(out, "fldna_run_mean_f1", server["mean_f1"], run=str(s["run"]), label=f"Lượt {s['run']} · {name}",
               label_en=f"Run {s['run']} · {name_en}")
     _line(out, "fldna_server_packets_total", None, "Bản cập nhật máy chủ nhận, đã kiểm tra: ok = chỉ gồm tensor tham số "
-          "đúng hình dạng float32 và 2 trường bank, loss", "counter")
+          "đúng hình dạng float32 và 2 trường organization, loss", "counter")
     for k in ("ok", "invalid"):
         _line(out, "fldna_server_packets_total", packets[k], result=k)
     _line(out, "fldna_server_packet_values", packets["values"], "Số giá trị float32 trong gói gần nhất")
     _line(out, "fldna_model_parameters", packets["model_values"], "Số tham số chia sẻ của mô hình")
     _line(out, "fldna_server_packet_bytes", packets["bytes"], "Dung lượng tensor của gói gần nhất (byte)")
-    metrics = [("fldna_bank_rows", "rows", "Số giao dịch huấn luyện tại tổ chức", "gauge"),
-               ("fldna_bank_f1", "f1", "F1 của tổ chức trên tập kiểm tra sau vòng gần nhất", "gauge"),
-               ("fldna_bank_frauds_caught", "tp", "Số vụ gian lận bắt được trên tập kiểm tra", "gauge"),
-               ("fldna_bank_false_alarms", "fp", "Số giao dịch hợp lệ bị gắn cờ trên tập kiểm tra", "gauge"),
-               ("fldna_bank_test_frauds", "frauds_test", "Số vụ gian lận trong tập kiểm tra", "gauge"),
-               ("fldna_bank_loss", "loss", "Loss huấn luyện vòng gần nhất", "gauge"),
-               ("fldna_bank_train_seconds", "train_seconds", "Thời gian học vòng gần nhất", "gauge"),
-               ("fldna_bank_update_bytes_total", "bytes", "Dung lượng bản cập nhật đã gửi", "counter"),
-               ("fldna_bank_updates_total", "updates", "Số bản cập nhật đã gửi", "counter"),
-               ("fldna_bank_mutated_ratio", "mut_last", "Tỉ lệ chữ A/T/G/C bị đột biến trong gói gần nhất", "gauge")]
+    metrics = [("fldna_organization_rows", "rows", "Số giao dịch huấn luyện tại tổ chức", "gauge"),
+               ("fldna_organization_f1", "f1", "F1 của tổ chức trên tập kiểm tra sau vòng gần nhất", "gauge"),
+               ("fldna_organization_frauds_caught", "tp", "Số vụ gian lận bắt được trên tập kiểm tra", "gauge"),
+               ("fldna_organization_false_alarms", "fp", "Số giao dịch hợp lệ bị gắn cờ trên tập kiểm tra", "gauge"),
+               ("fldna_organization_test_frauds", "frauds_test", "Số vụ gian lận trong tập kiểm tra", "gauge"),
+               ("fldna_organization_loss", "loss", "Loss huấn luyện vòng gần nhất", "gauge"),
+               ("fldna_organization_train_seconds", "train_seconds", "Thời gian học vòng gần nhất", "gauge"),
+               ("fldna_organization_update_bytes_total", "bytes", "Dung lượng bản cập nhật đã gửi", "counter"),
+               ("fldna_organization_updates_total", "updates", "Số bản cập nhật đã gửi", "counter"),
+               ("fldna_organization_mutated_ratio", "mut_last", "Tỉ lệ chữ A/T/G/C bị đột biến trong gói gần nhất", "gauge")]
     for name, key, help_, kind in metrics:
         _line(out, name, None, help_, kind)
-        for b, v in banks.items():
+        for b, v in organizations.items():
             if v.get(key) is not None:
-                _line(out, name, v[key], bank=str(b))
+                _line(out, name, v[key], organization=str(b))
 
     ref = references.load()
     _line(out, "fldna_ref_recovery_percent", None, "Tỉ lệ khôi phục thuộc tính trong luận văn, TB 39 giao dịch (đọc từ artifact)")

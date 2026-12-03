@@ -1,4 +1,4 @@
-"""Starts and watches the Flower federation (1 server + 3 bank processes) for the dashboard.
+"""Starts and watches the Flower federation (1 server + 3 organization processes) for the dashboard.
 
 Each process is a real OS process; they talk to each other only through Flower's gRPC channel on 127.0.0.1:<port>.
 The dashboard collects (a) the events each node posts to /api/fl/event and (b) each process's own log output.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 DEMO = Path(__file__).resolve().parent
 ROOT = DEMO.parent
-NODES = ("server", "bank1", "bank2", "bank3")
+NODES = ("server", "organization1", "organization2", "organization3")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 # Flower prints a multi-line notice that start_server()/start_client() are the legacy entry points, and gRPC prints
 # fork notices; they are hidden from the dashboard log (still visible when the scripts are run by hand).
@@ -91,15 +91,15 @@ class Federation:
         py = sys.executable
         self._spawn(run, "server", [py, str(DEMO / "flnet/server.py"), "--port", str(port), "--rounds", str(rounds),
                                     "--dash", self.dash], env)
-        threading.Thread(target=self._banks, args=(run, py, env, mode, p, port), daemon=True).start()
+        threading.Thread(target=self._organizations, args=(run, py, env, mode, p, port), daemon=True).start()
         return self.state(0, run)
 
-    def _banks(self, run, py, env, mode, p, port):
+    def _organizations(self, run, py, env, mode, p, port):
         time.sleep(2.5)   # let the server open its port first, as an operator would
         for b in (1, 2, 3):
             if run != self.run_id:
                 return
-            self._spawn(run, f"bank{b}", [py, str(DEMO / "flnet/bank.py"), "--bank", str(b), "--server",
+            self._spawn(run, f"organization{b}", [py, str(DEMO / "flnet/organization.py"), "--organization", str(b), "--server",
                                           f"127.0.0.1:{port}", "--mode", mode, "--p", str(p), "--dash", self.dash], env)
             time.sleep(0.6)
 

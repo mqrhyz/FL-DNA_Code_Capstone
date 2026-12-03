@@ -28,7 +28,7 @@ SPEC = {
             "category": "payment_type",
             "cols": ["month", "income", "customer_age", "payment_type", "employment_status", "housing_status",
                      "credit_risk_score", "proposed_credit_limit", "device_os", "velocity_24h", "fraud_bool"],
-            "about": "Hồ sơ mở tài khoản ngân hàng (1.000.000 dòng, 8 tháng). Chia theo thời gian: tháng 0–4 train, "
+            "about": "Hồ sơ mở tài khoản tổ chức (1.000.000 dòng, 8 tháng). Chia theo thời gian: tháng 0–4 train, "
                      "tháng 5 validation, tháng 6–7 test, rồi lấy mẫu phân tầng 500.000 dòng."},
     "ieee_cis": {"name": "IEEE-CIS", "files": ["datasets/ieee-fraud-detection/train_transaction.csv"],
                  "label": "isFraud", "category": "ProductCD", "id": "TransactionID",

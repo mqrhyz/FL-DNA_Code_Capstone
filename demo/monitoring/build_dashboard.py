@@ -93,7 +93,7 @@ y += 5
 row("Liên minh huấn luyện · dữ liệu thô không rời tổ chức, chỉ gửi bản cập nhật mô hình", y)
 y += 1
 stat("Trạng thái node", 0, y, 7, 4, [target("fldna_node_status", "{{node}}", True)], mappings=STATUS, text="value_and_name",
-     mode="background", overrides=rename((("server", "server"), ("bank1", "tổ chức 1"), ("bank2", "tổ chức 2"), ("bank3", "tổ chức 3"))),
+     mode="background", overrides=rename((("server", "server"), ("organization1", "tổ chức 1"), ("organization2", "tổ chức 2"), ("organization3", "tổ chức 3"))),
      desc="Máy chủ Flower và 3 client tổ chức, mỗi node là một tiến trình riêng. Node tự kết thúc sau khi hoàn tất số vòng.")
 stat("Lượt", 7, y, 2, 4, [target("fldna_run_id", "", True)], unit="none", decimals=0)
 stat("Vòng", 9, y, 3, 4, [target("fldna_round", "", True)], decimals=0, color=BLUE)
@@ -106,7 +106,7 @@ stat("Gói tin", 15, y, 3, 4, [target('fldna_server_packets_total{result="ok"}',
      desc="Máy chủ kiểm tra từng bản cập nhật nhận được: chỉ gồm 12.161 giá trị float32 đúng hình dạng các tensor của mô hình "
           "(48.644 byte) và 2 trường phụ là mã tổ chức và loss, cùng số giao dịch dùng để lấy trọng số FedAvg. "
           "Không có trường nào chứa giao dịch. Gói không khớp được đếm là không hợp lệ.")
-stat("Cập nhật", 18, y, 3, 4, [target("sum(fldna_bank_updates_total)", "", True)], decimals=0,
+stat("Cập nhật", 18, y, 3, 4, [target("sum(fldna_organization_updates_total)", "", True)], decimals=0,
      desc="Tổng số bản cập nhật máy chủ đã nhận (3 tổ chức × số vòng).")
 stat("Cơ chế", 21, y, 3, 4,
      [target("fldna_protection_info and (timestamp(fldna_protection_info) > time() - 6)", "{{label}}", True)], text="name")
@@ -115,9 +115,9 @@ y += 4
 # ---------------------------------------------------------------- detection performance
 row("Hiệu năng phát hiện · tập kiểm tra 100.000 giao dịch, 129 gian lận", y)
 y += 1
-stat("Recall", 0, y, 4, 7, [target("sum(fldna_bank_frauds_caught) / sum(fldna_bank_test_frauds)", "", True)],
+stat("Recall", 0, y, 4, 7, [target("sum(fldna_organization_frauds_caught) / sum(fldna_organization_test_frauds)", "", True)],
      unit="percentunit", decimals=1, color=GREEN, desc="Tỉ lệ giao dịch gian lận được phát hiện (TP / 129), trung bình 3 tổ chức.")
-stat("Báo động giả (FP)", 4, y, 4, 7, [target("avg(fldna_bank_false_alarms)", "", True)], decimals=0, color=AMBER,
+stat("Báo động giả (FP)", 4, y, 4, 7, [target("avg(fldna_organization_false_alarms)", "", True)], decimals=0, color=AMBER,
      desc="Số giao dịch hợp lệ bị gắn cờ gian lận trên 99.871 giao dịch hợp lệ, trung bình 3 tổ chức.")
 stat("F1-score", 8, y, 4, 7, [target("fldna_mean_f1", "", True)], decimals=3, color=BLUE,
      desc="Trung bình điều hoà của precision và recall, trung bình 3 tổ chức, đánh giá sau mỗi vòng.")
@@ -277,12 +277,12 @@ y += 1
 
 # ---------------------------------------------------------------- technical details (collapsed)
 tech, ty = [], y + 1
-series("F1-score theo tổ chức", 0, ty, 8, 7, [target("fldna_bank_f1", "tổ chức {{bank}}")], minv=0.4, maxv=0.85, into=tech,
+series("F1-score theo tổ chức", 0, ty, 8, 7, [target("fldna_organization_f1", "tổ chức {{organization}}")], minv=0.4, maxv=0.85, into=tech,
        colors={"tổ chức 1": GREEN, "tổ chức 2": BLUE, "tổ chức 3": PURPLE})
-series("Tỉ lệ nucleotide bị đột biến", 8, ty, 8, 7, [target("fldna_bank_mutated_ratio", "tổ chức {{bank}}")],
+series("Tỉ lệ nucleotide bị đột biến", 8, ty, 8, 7, [target("fldna_organization_mutated_ratio", "tổ chức {{organization}}")],
        unit="percentunit", minv=0, maxv=0.75, into=tech, desc="Đo trên từng bản cập nhật gửi đi. Bằng 0 với Gaussian DP và không bảo vệ.")
-series("Training loss", 16, ty, 8, 7, [target("fldna_bank_loss", "tổ chức {{bank}}")], into=tech)
-series("Băng thông uplink", 0, ty + 7, 8, 7, [target("rate(fldna_bank_update_bytes_total[20s])", "tổ chức {{bank}}")],
+series("Training loss", 16, ty, 8, 7, [target("fldna_organization_loss", "tổ chức {{organization}}")], into=tech)
+series("Băng thông uplink", 0, ty + 7, 8, 7, [target("rate(fldna_organization_update_bytes_total[20s])", "tổ chức {{organization}}")],
        unit="Bps", stack=True, fill=15, into=tech)
 series("Thời gian mỗi vòng", 8, ty + 7, 8, 7, [target("fldna_round_duration_seconds", "round")], unit="s", into=tech)
 series("Điểm rủi ro giao dịch", 16, ty + 7, 8, 7, [target("fldna_screening_last_risk", "risk")],

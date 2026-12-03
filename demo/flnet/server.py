@@ -1,8 +1,8 @@
 """Coordinating server of the FL-DNA federation (Flower server, gRPC).
 
-Waits for the 3 banks, sends the global weights (linear layers only, BatchNorm stays local), receives protected
-updates, averages them with FedAvg weighted by each bank's number of transactions, then asks the banks to evaluate.
-The server never receives transactions; it only sees what each bank sends.
+Waits for the 3 organizations, sends the global weights (linear layers only, BatchNorm stays local), receives protected
+updates, averages them with FedAvg weighted by each organization's number of transactions, then asks the organizations to evaluate.
+The server never receives transactions; it only sees what each organization sends.
 
 Run:  python demo/flnet/server.py --port 8080 --rounds 50
 """
@@ -44,19 +44,19 @@ def main():
                 arrays = parameters_to_ndarrays(r.parameters)
                 shapes_ok = len(arrays) == len(init) and all(x.shape == g.shape and x.dtype == np.float32 for x, g in zip(arrays, init))
                 meta = sorted(r.metrics)
-                checks[int(r.metrics["bank"])] = {
+                checks[int(r.metrics["organization"])] = {
                     "tensors": len(arrays), "values": int(sum(x.size for x in arrays)), "bytes": int(sum(x.nbytes for x in arrays)),
                     "model_values": int(sum(g.size for g in init)), "meta": meta, "num_examples": int(r.num_examples),
-                    "ok": bool(shapes_ok and meta == ["bank", "loss"])}
+                    "ok": bool(shapes_ok and meta == ["organization", "loss"])}
             agg = super().aggregate_fit(server_round, results, failures)
-            weights = {int(r.metrics["bank"]): int(r.num_examples) for _, r in results}
+            weights = {int(r.metrics["organization"]): int(r.num_examples) for _, r in results}
             report("aggregated", round=server_round, received=len(results), failures=len(failures), weights=weights,
                    checks=checks, seconds=time.time() - started[server_round])
             return agg
 
         def aggregate_evaluate(self, server_round, results, failures):
-            per = {int(r.metrics["bank"]): {k: v for k, v in r.metrics.items()} for _, r in results}
-            report("evaluated", round=server_round, banks=per, mean_f1=float(np.mean([v["f1"] for v in per.values()])),
+            per = {int(r.metrics["organization"]): {k: v for k, v in r.metrics.items()} for _, r in results}
+            report("evaluated", round=server_round, organizations=per, mean_f1=float(np.mean([v["f1"] for v in per.values()])),
                    seconds=time.time() - started[server_round])
             return super().aggregate_evaluate(server_round, results, failures)
 
