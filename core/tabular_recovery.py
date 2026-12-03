@@ -22,8 +22,6 @@ from models import FullyConnected
 from utils import match_reconstruction_ground_truth, batch_feature_wise_accuracy_score, post_process_continuous
 from utils.encoder_decoder import to_categorical
 import attacks.gradient_inversion_attack as gia
-from core.defense_adapters.run_audit import v2_sketch_payload, v2_sketch_loss, cosine_loss_lists, dna_v1_debias
-from core.defense_adapters.native_adapters import dna_v1_gradient
 
 torch.set_num_threads(1)
 OUT = ROOT / "results/tableak_adapters"
@@ -191,9 +189,9 @@ def make_model(dim):
     return net
 
 
-def native_recover(net, dataset, payload, labels, seed, mode="plain", plans=None):
-    if mode not in ("plain", "v2_sketch"):
-        raise ValueError(f"unknown adaptive mode {mode}")
+def native_recover(net, dataset, payload, labels, seed, mode="plain"):
+    if mode != "plain":
+        raise ValueError(f"unknown mode {mode}")
     for g in payload:
         finite(g,"server payload")
     original = gia._cosine_similarity_loss
@@ -202,7 +200,7 @@ def native_recover(net, dataset, payload, labels, seed, mode="plain", plans=None
         assert observed is payload, "native attack received non-transmitted gradient object"
         for g in candidate:
             finite(g,"candidate gradient")
-        value = v2_sketch_loss(candidate,payload,plans) if mode=="v2_sketch" else original(candidate,payload,device,weights,alpha)
+        value = original(candidate,payload,device,weights,alpha)
         finite(value,"adaptive loss")
         return value
     torch.manual_seed(seed)

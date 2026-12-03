@@ -80,11 +80,13 @@ RQ1 = {  # arm: (ratio std, ratio LS, TabLeak, Aware, F1)  as printed; None = "-
                  "dnamut_r3_p0.25": (54.3, 54.3, 71.2, 73.5, 0.287), "dnamut_r3_p0.30": (52.3, 54.5, 64.4, 68.4, 0.270),
                  "dnamut_r3_p0.50": (46.8, 53.0, 55.2, 58.5, 0.231)},
 }
+def clip_only_f1(dataset):
+    """F1 of the "no protection" row (clip at C_med, no noise) in the step 02 summary."""
+    return next(r for r in load(A / dataset / "summary.json")["rows"] if r["arm"] == "C_cmed_clip_only")["f1"]
+
+
 NONE_F1 = {"paysim": load(R / "verdict.json")["arms"]["clip_only"]["f1"],
-           "baf": load(A / "baf/summary.json")["rows"][9]["f1"],
-           "ieee_cis": load(A / "ieee_cis/summary.json")["rows"][9]["f1"]}
-assert load(A / "baf/summary.json")["rows"][9]["arm"] == "C_cmed_clip_only"
-assert load(A / "ieee_cis/summary.json")["rows"][9]["arm"] == "C_cmed_clip_only"
+           "baf": clip_only_f1("baf"), "ieee_cis": clip_only_f1("ieee_cis")}
 ptune = load(R / "ptune/ptune_summary.json")["datasets"]
 
 for d in DS:

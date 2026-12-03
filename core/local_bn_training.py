@@ -1,19 +1,16 @@
-"""Frozen Priority34A: local BN, no BN transmission, CPU/thread1."""
+"""FedAvg with local batch norm (batch-norm layers stay on each client and are never sent), CPU, one thread.
+
+The thesis scripts use domains, guard, broadcast, assert_payload and checked_probabilities. train_job is the plain
+FedAvg run that produced results/earlier_runs/local_bn_fedavg/jobs/<dataset>/baseline (no protection)."""
 from __future__ import annotations
 
-import argparse
 import copy
 import hashlib
 import json
-import multiprocessing as mp
-import os
-import platform
 import random
 import sys
 import time
-import traceback
 from collections import OrderedDict
-from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,48 +19,16 @@ from core import data_prep_and_fedavg as p
 
 np, torch = p.np, p.torch
 OUT = ROOT / "results/earlier_runs/local_bn_fedavg"
-PROTOCOL = ROOT / "protocols/amendments/2026-10-03_priority34a_local_bn.md"
-RAW_BN = p.OUT / "repair_trainable_raw_bn_20261002"
-SOURCES = ["core/local_bn_training.py", "core/local_bn_analysis.py",
-           "tests/test_priority34a_local_bn.py", "core/data_prep_and_fedavg.py",
-           "core/fl_common.py", "core/models/fraud_mlp.py", "core/data/load_creditcard.py",
-           "core/dna_transform_v1_training.py", "core/dna_transform_v2_training.py",
-           "dna_encoder/transform_defense.py", "dna_encoder/transform_defense_v2.py",
-           "core/privacy/seed_manager.py", str(PROTOCOL.relative_to(ROOT))]
 
 
 def write(path, value):
     path = Path(path)
     if OUT.resolve() not in path.resolve().parents:
-        raise ValueError("P34A writes restricted to its own namespace")
+        raise ValueError("writes restricted to results/earlier_runs/local_bn_fedavg")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
     tmp.replace(path)
-
-
-def event(kind, **fields):
-    record = {"at": p.now(), "event": kind, **fields}
-    with (OUT / "runs.jsonl").open("a") as handle:
-        handle.write(json.dumps(record, allow_nan=False) + "\n")
-    print(json.dumps(record), flush=True)
-
-
-def progress(part, done=0, failed=0, dataset="all", defense="all", start=None):
-    elapsed = time.time() - start if start else 0
-    doc = {"part": part, "dataset": dataset, "defense": defense,
-           "comparator": "local_bn_baseline", "done": done, "total": 189,
-           "failed": failed, "last_update": p.now(),
-           "eta_minutes": elapsed / (done + failed) * (189-done-failed) / 60 if start and done+failed else None}
-    write(OUT / "progress.json", doc)
-    with (OUT / "progress.log").open("a") as handle:
-        handle.write(json.dumps(doc) + "\n")
-
-
-def checklist(item, status):
-    doc = json.loads((OUT / "checklist.json").read_text())
-    doc[str(item)].update(status=status, last_update=p.now())
-    write(OUT / "checklist.json", doc)
 
 
 def domains(model):
@@ -108,18 +73,9 @@ def broadcast(model, global_parameters, bn, allowed):
 
 
 def upload(model, global_parameters, method, seed, round_number, client, bn, allowed):
+    if method != "baseline":
+        raise ValueError("unknown method " + str(method))
     state = OrderedDict((name, model.state_dict()[name].detach().clone()) for name in allowed)
-    assert_payload(state, bn, allowed)
-    if method == "dna_v1_conservative":
-        key = p.derive_seed(p.derive_seed(seed, "rq2-dna-transform"), "dna_transform", round_number, client)
-        state, _ = p.dna_transform_state(state, global_parameters, p.DNATransformConfig(
-            block_size=256, mix_ratio=.08, keep_ratio=.88, shrink_factor=.45, seed=key))
-    elif method == "dna_v2_0p95":
-        key = p.derive_seed(p.derive_seed(seed, "rq2-dna-transform-v2"), "dna_transform_v2", round_number, client)
-        state, _ = p.dna_transform_v2_state(state, global_parameters, p.DNATransformV2Config(
-            compression_ratio=.95, quantization_eta=.01, seed=key), p.derive_seed(key, "quantization"))
-    elif method != "baseline":
-        raise ValueError("unknown method")
     assert_payload(state, bn, allowed)
     return OrderedDict((name, value.detach().clone()) for name, value in state.items())
 
@@ -259,114 +215,3 @@ def train_job(config, path_string):
     write(path, doc)
     valid_result(path, config)
     return {"path": str(path), "skipped": False}
-
-
-def freeze():
-    if (OUT / "execution_freeze.json").exists():
-        raise ValueError("freeze already exists; immutable")
-    original = json.loads((p.OUT / "execution_freeze.json").read_text())
-    inputs = {str((p.OUT / "execution_freeze.json").relative_to(ROOT)): p.sha(p.OUT / "execution_freeze.json")}
-    for dataset in p.DATASETS:
-        prepared = p.OUT / "prepared" / dataset
-        audit = json.loads((prepared / "audit.json").read_text())
-        pairs = {**audit["raw_sha256"], **{str((prepared / item).relative_to(ROOT)): digest for item, digest in audit["prepared_sha256"].items()}}
-        pairs[str((prepared / "audit.json").relative_to(ROOT))] = p.sha(prepared / "audit.json")
-        inputs.update(pairs)
-    for result in sorted((RAW_BN / "rq2_jobs").rglob("*.json")):
-        inputs[str(result.relative_to(ROOT))] = p.sha(result)
-    inputs[str((ROOT / "reports/priority32_repaired_trainable_rq2_rq3_report_20261002.md").relative_to(ROOT))] = p.sha(ROOT / "reports/priority32_repaired_trainable_rq2_rq3_report_20261002.md")
-    for relative, digest in inputs.items():
-        if p.sha(ROOT / relative) != digest:
-            raise ValueError("input integrity failure " + relative)
-    sources = {relative: p.sha(ROOT / relative) for relative in SOURCES}
-    jobs = []
-    for dataset in p.DATASETS:
-        for method in p.METHODS:
-            for seed in p.SEEDS:
-                config = p.job_config(dataset, method, seed, original["chosen"][dataset]["training"])
-                config.update(protocol_variant="local_bn_no_transmitted_bn", evaluation="mean_of_three_client_metrics_per_seed",
-                              local_thresholds="per_client_validation_F1", source_sha256=sources,
-                              p34_protocol_sha256=p.sha(PROTOCOL))
-                jobs.append({"config": config, "result": f"jobs/{dataset}/{method}/{seed}.json"})
-    doc = {"status": "FROZEN", "frozen_at": p.now(), "jobs": jobs,
-           "inputs": inputs, "sources": sources, "workers": 4, "paired_n": 21,
-           "environment": {"python": sys.version, "torch": torch.__version__, "numpy": np.__version__,
-                           "platform": platform.platform(), "device": "cpu", "torch_threads": 1}}
-    write(OUT / "execution_freeze.json", doc)
-    checklist(2, "complete")
-    event("execution_frozen", jobs=len(jobs), input_files=len(inputs), sources=len(sources))
-
-
-def verify_freeze():
-    doc = json.loads((OUT / "execution_freeze.json").read_text())
-    for relative, digest in {**doc["inputs"], **doc["sources"]}.items():
-        if p.sha(ROOT / relative) != digest:
-            raise ValueError("frozen input/source changed: " + relative)
-    return doc
-
-
-def supervise():
-    OUT.mkdir(parents=True, exist_ok=True)
-    # flock owns supervisor lifetime; stale file contents never justify a duplicate.
-    import fcntl
-    with (OUT / "supervisor.lock").open("a+") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        write(OUT / "supervisor.lock.json", {"pid": os.getpid(), "started_at": p.now(), "executable": sys.executable})
-        manifest = verify_freeze()
-        jobs, completed = [], 0
-        for job in manifest["jobs"]:
-            if valid_result(OUT / job["result"], job["config"]):
-                completed += 1
-            else:
-                if (OUT / job["result"]).with_suffix(".failure.json").exists():
-                    raise ValueError("recorded failure requires human direction, not automatic replay")
-                jobs.append(job)
-        random.Random(320032).shuffle(jobs)
-        start, failed = time.time(), []
-        event("supervisor_started", completed=completed, remaining=len(jobs), command=sys.argv)
-        checklist(3, "in_progress")
-        progress("training", completed, start=start)
-        with ProcessPoolExecutor(max_workers=4, mp_context=mp.get_context("spawn")) as pool:
-            futures = {pool.submit(train_job, job["config"], str(OUT / job["result"])): job for job in jobs}
-            for future in as_completed(futures):
-                job = futures[future]
-                try:
-                    receipt = future.result()
-                    completed += 1
-                    event("job_completed", **receipt)
-                except Exception:
-                    failure = {"config": job["config"], "result": job["result"], "traceback": traceback.format_exc(), "at": p.now()}
-                    failed.append(failure)
-                    write((OUT / job["result"]).with_suffix(".failure.json"), failure)
-                    event("job_failed", result=job["result"], error=failure["traceback"])
-                progress("training", completed, len(failed), job["config"]["dataset"], job["config"]["method"], start)
-        if failed:
-            write(OUT / "REQUIRES_DIRECTION.json", {"completed": completed, "missing": 189-completed, "failed": failed})
-            checklist(3, "requires_direction")
-            progress("requires_direction", completed, len(failed))
-            return
-        checklist(3, "complete")
-        progress("analysis_and_checks", completed)
-        from core.local_bn_analysis import finish
-        finish()
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--freeze", action="store_true")
-    parser.add_argument("--supervise", action="store_true")
-    args = parser.parse_args()
-    if args.freeze:
-        freeze()
-    elif args.supervise:
-        try:
-            supervise()
-        except Exception:
-            write(OUT / "SUPERVISOR_INTERRUPTION.json", {"at": p.now(), "traceback": traceback.format_exc()})
-            raise
-    else:
-        parser.error("choose --freeze or --supervise")
-
-
-if __name__ == "__main__":
-    main()

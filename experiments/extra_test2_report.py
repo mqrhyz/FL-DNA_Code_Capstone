@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.extra_test2_rerun import OUT, SEEDS, arms  # noqa: E402
 
 KEYS = ("f1", "pr_auc", "roc_auc", "recall_at_fpr5", "recall_at_fpr1")
-NAMES = {"noclip": "FedAvg (không bảo vệ)", "local_only": "Chỉ cục bộ", "centralized": "Tập trung"}
+NAMES = {"noclip": "FedAvg (no protection)", "local_only": "Local only", "centralized": "Centralized"}
 THESIS = ROOT / "results/thesis_runs"
 
 
@@ -69,15 +69,15 @@ def main():
                     p = float(stats.ttest_1samp(diff, 0).pvalue) if len(diff) > 1 else None
                     pairs[f"{name}_{split}_{k}"] = {"n": len(common), "mean": float(diff.mean()), "ci95": ci(diff), "p": p}
         doc[d] = {"arms": rows, "paired": pairs}
-        md.append(f"\n## {d}\n\n| Phương pháp | n | F1 test | F1 test 2 | PR-AUC test 2 | ROC-AUC test 2 | R@FPR5 test 2 | R@FPR1 test 2 | tái tạo |")
+        md.append(f"\n## {d}\n\n| Method | n | F1 test | F1 test 2 | PR-AUC test 2 | ROC-AUC test 2 | R@FPR5 test 2 | R@FPR1 test 2 | reproduced |")
         md.append("|---|---|---|---|---|---|---|---|---|")
         f = lambda r, key: f"{r[key]['mean']:.3f} [{r[key]['ci95'][0]:.3f}–{r[key]['ci95'][1]:.3f}]"
         for arm, r in rows.items():
             rp = r["reproduction"]
             md.append(f"| {NAMES.get(arm, arm)} | {r['seeds']} | {f(r, 'test_f1')} | {f(r, 'test2_f1')} | {f(r, 'test2_pr_auc')} | "
                       f"{r['test2_roc_auc']['mean']:.4f} | {f(r, 'test2_recall_at_fpr5')} | {f(r, 'test2_recall_at_fpr1')} | "
-                      + (f"{rp['compared']} seed, lệch ≤ {rp['max_abs_f1_diff']:.1e}" if rp["compared"] else "mới") + " |")
-        md.append("\n| Hiệu (ghép cặp theo seed) | test | test 2 |\n|---|---|---|")
+                      + (f"{rp['compared']} seeds, diff ≤ {rp['max_abs_f1_diff']:.1e}" if rp["compared"] else "new") + " |")
+        md.append("\n| Difference (paired by seed) | test | test 2 |\n|---|---|---|")
         for name in ("dna_minus_dp", "dna_minus_fedavg", "dna_minus_local", "central_minus_fedavg"):
             for k in ("f1", "pr_auc", "recall_at_fpr5"):
                 cells = []
@@ -86,7 +86,7 @@ def main():
                     cells.append(f"{q['mean']:+.3f} [{q['ci95'][0]:+.3f}, {q['ci95'][1]:+.3f}], p={q['p']:.1e}" if q and q["p"] is not None else "-")
                 md.append(f"| {name} {k} | {cells[0]} | {cells[1]} |")
     (OUT / "summary.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-    (OUT / "summary.md").write_text("# Bước 3: 11 seed mới, test và test 2\n" + "\n".join(md) + "\n")
+    (OUT / "summary.md").write_text("# Step 3: 11 fresh seeds, test and test 2\n" + "\n".join(md) + "\n")
     print("\n".join(md))
 
 

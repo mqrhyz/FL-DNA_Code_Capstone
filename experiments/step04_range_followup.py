@@ -179,50 +179,55 @@ def ls_ratio(weight, bias):
     return torch.from_numpy(b @ w / denom).float().unsqueeze(0)
 
 
-def ratio(_workers=None):
+def ratio_rows(dataset, arms):
+    """Standard and least-squares ratio recovery of the 39 ratio targets for each (name, mode, p) arm at C_med."""
     from core.recovery_setup import PreparedDataset, PREPARED, ratio_model, gradient, ratio_decode
     from core.recovery_setup import native
     from core.privacy.seed_manager import derive_seed
+    c = C_MED[dataset]
+    data = PreparedDataset(dataset, "ratio_batch1")
+    targets = json.loads((ROOT / f"results/recovery_targets/{dataset}/targets.json").read_text())["source_ids"]["ratio_batch1"]["n39"]
+    source = np.load(PREPARED / dataset / "train_source_ids.npy")
+    mapping = {int(v): i for i, v in enumerate(source)}
+    rows = {}
+    for name, mode, p in arms:
+        scores = {"standard": [], "least_squares": []}
+        for index, ids in enumerate(targets):
+            truth = data.Xtrain[[mapping[v] for v in ids]].clone()
+            labels = data.ytrain[[mapping[v] for v in ids]].clone()
+            raw, _ = gradient(ratio_model(data.num_features), data.de_standardize(truth), labels, ratio=True)
+            if mode == "none":
+                payload = list(raw.values())
+            else:
+                # Same noise draw as step03_range_vs_dp.ratio on PaySim (dataset added to the key elsewhere).
+                key = (910336, "capstone-range-recovery", name, index) if dataset == "paysim" else \
+                      (910336, "capstone-range-recovery", dataset, name, index)
+                rng = np.random.default_rng(derive_seed(*key))
+                payload = [torch.from_numpy(a) for a in protect_joint([g.numpy() for g in raw.values()], mode, p, rng, c)]
+            visible = dict(zip(raw, payload))
+            for est in scores:
+                try:
+                    record = ratio_decode(list(raw), payload)[0] if est == "standard" else \
+                        ls_ratio(visible["network.0.weight"].numpy(), visible["network.0.bias"].numpy())
+                    scores[est].append(native.measure(data, truth, (record - data.mean) / data.std)["accuracy_percent"])
+                except (ValueError, FloatingPointError, ArithmeticError):
+                    scores[est].append(None)
+        rows[name] = {}
+        for est, values in scores.items():
+            valid = [s for s in values if s is not None]
+            rows[name][est] = {"mean": float(np.mean(valid)) if valid else None,
+                               "median": float(np.median(valid)) if valid else None, "n_valid": len(valid), "values": values}
+        print(f"{dataset} ratio {name}: standard {rows[name]['standard']['mean']}  least-squares "
+              f"{rows[name]['least_squares']['mean']}", flush=True)
+    return rows
+
+
+def ratio(_workers=None):
     plan = {"paysim": [("unprotected", "none", 0)] + RANGE_MUT + [("dnamut_r3_p0.00", "mutr3", 0.0)] + SIDEINFO + DP,
             "baf": [("unprotected", "none", 0)] + DATASET_MUT + DP[:1] + DATASET_DP,
             "ieee_cis": [("unprotected", "none", 0)] + DATASET_MUT + DP[:1] + DATASET_DP}
     for dataset, arms in plan.items():
-        c = C_MED[dataset]
-        data = PreparedDataset(dataset, "ratio_batch1")
-        targets = json.loads((ROOT / f"results/recovery_targets/{dataset}/targets.json").read_text())["source_ids"]["ratio_batch1"]["n39"]
-        source = np.load(PREPARED / dataset / "train_source_ids.npy")
-        mapping = {int(v): i for i, v in enumerate(source)}
-        rows = {}
-        for name, mode, p in arms:
-            scores = {"standard": [], "least_squares": []}
-            for index, ids in enumerate(targets):
-                truth = data.Xtrain[[mapping[v] for v in ids]].clone()
-                labels = data.ytrain[[mapping[v] for v in ids]].clone()
-                raw, _ = gradient(ratio_model(data.num_features), data.de_standardize(truth), labels, ratio=True)
-                if mode == "none":
-                    payload = list(raw.values())
-                else:
-                    # Same noise draw as step03_range_vs_dp.ratio on PaySim (dataset added to the key elsewhere).
-                    key = (910336, "capstone-range-recovery", name, index) if dataset == "paysim" else \
-                          (910336, "capstone-range-recovery", dataset, name, index)
-                    rng = np.random.default_rng(derive_seed(*key))
-                    payload = [torch.from_numpy(a) for a in protect_joint([g.numpy() for g in raw.values()], mode, p, rng, c)]
-                visible = dict(zip(raw, payload))
-                for est in scores:
-                    try:
-                        record = ratio_decode(list(raw), payload)[0] if est == "standard" else \
-                            ls_ratio(visible["network.0.weight"].numpy(), visible["network.0.bias"].numpy())
-                        scores[est].append(native.measure(data, truth, (record - data.mean) / data.std)["accuracy_percent"])
-                    except (ValueError, FloatingPointError, ArithmeticError):
-                        scores[est].append(None)
-            rows[name] = {}
-            for est, values in scores.items():
-                valid = [s for s in values if s is not None]
-                rows[name][est] = {"mean": float(np.mean(valid)) if valid else None,
-                                   "median": float(np.median(valid)) if valid else None, "n_valid": len(valid), "values": values}
-            print(f"{dataset} ratio {name}: standard {rows[name]['standard']['mean']}  least-squares "
-                  f"{rows[name]['least_squares']['mean']}", flush=True)
-        write(RANGE_OUT / f"ratio_followup_{dataset}.json", rows)
+        write(RANGE_OUT / f"ratio_followup_{dataset}.json", ratio_rows(dataset, arms))
 
 
 def verdict(_workers=None):

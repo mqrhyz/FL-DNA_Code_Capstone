@@ -165,10 +165,5 @@ class RecoveryScore(unittest.TestCase):
         self.assertAlmostEqual(100 * (norm.cdf(0.319) - norm.cdf(-0.319)), 25.0, delta=0.1)
 
 
-class EarlierTransform(unittest.TestCase):
-    def test_v1_reimplementation_is_bit_identical(self):
-        ms.check()
-
-
 if __name__ == "__main__":
     unittest.main()

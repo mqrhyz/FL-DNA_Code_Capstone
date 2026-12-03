@@ -1,58 +1,58 @@
-# FL-DNA demo trên Grafana
+# FL-DNA demo on Grafana
 
-Giao diện duy nhất là **Grafana** (`http://localhost:3000`). Phía sau là một liên kết học thật chạy bằng **Flower 1.23**: 1 máy chủ Flower và 3 tổ chức là 4 tiến trình riêng, trao đổi với nhau qua gRPC tại 127.0.0.1:8080. Mỗi tổ chức chỉ nạp phần dữ liệu của mình (`runtime/organizations/organization{n}.npz`), học 1 epoch mỗi vòng, bảo vệ bản cập nhật (đột biến DNA, Gaussian DP hoặc không) rồi gửi lên. Máy chủ chỉ thấy bản cập nhật và lấy trung bình FedAvg theo số giao dịch.
+The only user interface is **Grafana** (`http://localhost:3000`). Behind it runs a real federation built on **Flower 1.23**: one Flower server and 3 organizations, 4 separate processes that talk over gRPC at 127.0.0.1:8080. Each organization loads only its own share of the data (`runtime/organizations/organization{n}.npz`), trains 1 epoch per round, protects its update (DNA mutation, Gaussian DP or none) and sends it. The server only sees the updates and averages them with FedAvg, weighted by the number of transactions.
 
-## Chạy
+## Running
 
-Từ thư mục `Capstone_Code/`:
+From `Capstone_Code/`:
 
 ```bash
 sh demo/run_demo.sh
 ```
 
-Mở `http://localhost:3000`. Xem không cần đăng nhập; tài khoản quản trị là `admin` / `fldna-demo`. Ctrl + C tắt tất cả.
+Open `http://localhost:3000`. Viewing needs no login; the admin account is `admin` / `fldna-demo`. Ctrl + C stops everything.
 
-| Dịch vụ | Địa chỉ | Vai trò |
+| Service | Address | Role |
 |---|---|---|
-| Grafana 13.3 | `http://localhost:3000` | giao diện |
-| Prometheus 3.16 | `http://localhost:9090` | lấy số liệu mỗi 2 giây, lưu ở `runtime/prometheus` |
-| Backend (`server.py`) | `127.0.0.1:8501` | chạy Flower, nhận sự kiện từ các nút, xuất `/metrics`; mở `/` sẽ chuyển sang Grafana |
+| Grafana 13.3 | `http://localhost:3000` | user interface |
+| Prometheus 3.16 | `http://localhost:9090` | scrapes metrics every 2 seconds, stores them in `runtime/prometheus` |
+| Backend (`server.py`) | `127.0.0.1:8501` | runs Flower, receives events from the nodes, serves `/metrics`; `/` redirects to Grafana |
 
-## Chuẩn bị trong Capstone_Code (một lần)
+## One-time preparation in Capstone_Code
 
-Folder này chỉ giữ mã và số liệu nhỏ của demo (28 MB). Những phần lớn hoặc tự sinh không được chép, phải tạo lại:
+This folder holds only the demo code and small data files (28 MB). Large or generated parts are not copied and must be rebuilt:
 
-| Thiếu | Tạo bằng (từ `Capstone_Code/`) |
+| Missing | Built with (from `Capstone_Code/`) |
 |---|---|
-| Mảng PaySim đã chuẩn bị (`results/prepared_data/prepared/paysim/*.npy`) | `python tools/prepare_data.py paysim` |
-| Test 2 (`results/test2/<dataset>/test2_*.npy`), cho trang Tập dữ liệu và Thử giao dịch | `python experiments/extra_test2_build.py` |
-| Điểm rủi ro của 11 seed (`results/test2/rerun/<dataset>/<arm>/*_scores.npz`), chỉ cho chế độ Phát lại 11 seed | `python experiments/extra_test2_rerun.py` (vài giờ), hoặc chép từ `FL-DNA/artifacts/test2/rerun/` |
-| `demo/_flower`, `demo/_vendor` (Flower 1.23, Tornado) | lệnh pip ở mục Cài đặt |
-| `demo/runtime/` (dữ liệu Grafana, Prometheus, file của từng tổ chức) | tự tạo khi chạy; plugin Prometheus của Grafana cài theo mục Cài đặt |
+| Prepared PaySim arrays (`results/prepared_data/prepared/paysim/*.npy`) | `python tools/prepare_data.py paysim` |
+| Test 2 (`results/test2/<dataset>/test2_*.npy`), for the Datasets and Try a transaction pages | `python experiments/extra_test2_build.py` |
+| Risk scores of the 11 seeds (`results/test2/rerun/<dataset>/<arm>/*_scores.npz`), only for the 11-seed replay mode | `python experiments/extra_test2_rerun.py` (a few hours), or copy from `FL-DNA/artifacts/test2/rerun/` |
+| `demo/_flower`, `demo/_vendor` (Flower 1.23, Tornado) | the pip commands under Installation |
+| `demo/runtime/` (Grafana and Prometheus data, per-organization files) | created on first run; the Grafana Prometheus plugin is installed as described under Installation |
 
-Biến `PYTHON` chọn trình thông dịch (mặc định `python3`), ví dụ `PYTHON=.venv/bin/python sh demo/run_demo.sh`.
-Giao diện Streamlit cũ (`app.py`) và các trang cũ trong `_old_ui/` không chép sang.
+The `PYTHON` variable selects the interpreter (default `python3`), for example `PYTHON=.venv/bin/python sh demo/run_demo.sh`.
+The old Streamlit interface (`app.py`) and the old pages in `_old_ui/` were not copied over.
 
 ## Dashboard
 
-- **Điều khiển liên minh** (trên cùng): chọn cơ chế (đột biến DNA, Gaussian DP, không bảo vệ), chỉnh p từ 0 đến 0,70 bằng thanh kéo hoặc ô số (bước 0,05, mặc định 0,35), chọn 10, 20 hoặc 50 vòng, rồi Khởi chạy hoặc Dừng. Thanh trạng thái hiện lượt, cấu hình, vòng, F1, tỉ lệ đột biến đo được, thời gian và đèn của từng node. Khung này là trang `control.html` (giao diện theo theme Grafana) do backend phục vụ và nhúng vào Grafana; nút bấm gọi `POST /api/start` và `POST /api/stop`, trạng thái lấy từ `/api/status` mỗi 0,7 giây nên trang không tải lại. Bấm khởi động khi đang chạy sẽ dừng đợt cũ và chạy đợt mới. Đầu vào sai (p ngoài 0 đến 0,7, số vòng ngoài 1 đến 200) bị từ chối kèm thông báo. Dashboard tự làm mới mỗi 2 giây.
-Bên dưới là các hàng chuẩn của Grafana, tiêu đề ngắn, giải thích nằm ở biểu tượng (i) của từng panel:
+- **Federation control** (top): choose the mechanism (DNA mutation, Gaussian DP, no protection), set p from 0 to 0.70 with the slider or the number box (step 0.05, default 0.35), choose 10, 20 or 50 rounds, then Start or Stop. The status bar shows the run, configuration, round, F1, measured mutation rate, elapsed time and a light for each node. This panel is the page `control.html` (styled after the Grafana theme), served by the backend and embedded in Grafana; the buttons call `POST /api/start` and `POST /api/stop`, and the status is read from `/api/status` every 0.7 seconds, so the page never reloads. Pressing Start during a run stops the old run and starts a new one. Invalid input (p outside 0 to 0.7, rounds outside 1 to 200) is rejected with a message. The dashboard refreshes every 2 seconds.
+Below it are standard Grafana rows with short titles; each panel's (i) icon holds its explanation:
 
-| Hàng | Panel |
+| Row | Panels |
 |---|---|
-| Liên minh huấn luyện | Trạng thái node (server, organization-1..3), Lượt, Vòng, Thời gian, Gói tin (máy chủ kiểm tra từng bản cập nhật: chỉ 12.161 giá trị float32 đúng hình dạng tensor, 48.644 byte, kèm mã tổ chức và loss), Cập nhật, Cơ chế |
-| Hiệu năng phát hiện | Recall, Báo động giả (FP), F1-score (trung bình 3 tổ chức trên 100.000 giao dịch kiểm tra, 129 gian lận), F1-score theo thời gian (mỗi lượt một chuỗi, nét đứt là tham chiếu luận văn) |
-| Đánh giá quyền riêng tư | Tỉ lệ khôi phục thuộc tính (TabLeak thường và aware) so với bản ghi cố định, bảng so sánh F1 / TabLeak / Aware (số đọc từ file kết quả) |
-| Thử khôi phục dữ liệu | Trang `recovery.html` nhúng vào Grafana: chọn 1 trong 39 giao dịch thử nghiệm và cơ chế bảo vệ, chạy trực tiếp Ratio (cột là ước lượng chuẩn như chỉ số "ratio" của luận văn, ước lượng bình phương tối thiểu ghi ở tiêu đề, không chọn cái tốt hơn cho từng giao dịch), TabLeak và Aware (James–Stein, giải mã hậu nghiệm DNA) bằng mã của luận văn (`recovery_lab.py`). Mỗi lượt khoảng 70 giây; bảng so từng thuộc tính với giao dịch gốc và sai số cho phép, có cột Đoán mò (trung bình train chấm cùng tiêu chí, như `step10_trained_model_and_multistep.guess`; trung bình 68,9% trên 39 giao dịch). Ô đúng mà đoán mò cũng đúng chỉ được viền nhạt; tiêu đề mỗi cột đếm số thuộc tính "hơn đoán mò". TabLeak thường khớp đúng số đã tính sẵn trong `data/recovery_paysim.json` (đã kiểm tra với không bảo vệ, DNA p = 0,35, DP) |
-| Giám sát giao dịch | Tiến độ phát lại, Chặn đúng (TP), Bỏ sót (FN), Chặn nhầm (FP), Quyết định / phút. Phát lại toàn bộ 100.000 giao dịch test theo thứ tự file, tỉ lệ gian lận thật, khoảng 50 giao dịch/giây |
-| Nguồn số liệu (thu gọn) | Kiểm tra SHA-256 11 file dữ liệu so với audit.json, bảng từng số tham chiếu kèm file, trường và số in trong luận văn |
-| Chi tiết kỹ thuật (thu gọn) | F1 theo tổ chức, tỉ lệ nucleotide bị đột biến, training loss, băng thông uplink, thời gian vòng, điểm rủi ro |
+| Training federation | Node status (server, organization-1..3), Run, Round, Time, Packet (the server checks every update: exactly 12,161 float32 values with the right tensor shapes, 48,644 bytes, plus the organization id and loss), Updates, Mechanism |
+| Detection performance | Recall, False alarms (FP), F1 score (mean of the 3 organizations on 100,000 test transactions, 129 frauds), F1 score over time (one series per run, the dashed line is the thesis reference) |
+| Privacy evaluation | Attribute recovery rate (plain and aware TabLeak) against the constant-record guess, and a table comparing F1 / TabLeak / Aware (numbers read from the result files) |
+| Data recovery lab | The page `recovery.html` embedded in Grafana: pick one of the 39 test transactions and a protection mechanism, then run Ratio (the column is the standard estimator, like the thesis "ratio" metric; the least-squares estimate is shown in the header, and the better one is not picked per transaction), TabLeak and Aware (James–Stein, DNA posterior decoding) live with the thesis code (`recovery_lab.py`). Each run takes about 70 seconds. The table compares every attribute with the original transaction and its tolerance, and has a Guess column (the training mean scored by the same rule, as in `step10_trained_model_and_multistep.guess`; 68.9% on average over the 39 transactions). A correct cell that the guess also gets right is only lightly outlined; each column header counts the attributes that "beat the guess". Plain TabLeak matches the precomputed numbers in `data/recovery_paysim.json` exactly (checked for no protection, DNA p = 0.35 and DP) |
+| Transaction monitoring | Replay progress, Caught (TP), Missed (FN), Wrongly blocked (FP), Decisions per minute. Replays all 100,000 test transactions in file order at the true fraud rate, about 50 transactions per second |
+| Data provenance (collapsed) | SHA-256 check of 11 data files against audit.json, and a table of every reference number with its file, field and the value printed in the thesis |
+| Technical details (collapsed) | F1 per organization, share of mutated nucleotides, training loss, uplink bandwidth, round time, risk scores |
 
-Mỗi lần khởi chạy lượt mới, Grafana đặt một vạch đánh dấu (annotation "Bắt đầu lượt") trên các biểu đồ.
+Each new run places a marker (annotation "Run start") on the charts.
 
-Dashboard sinh từ `monitoring/build_dashboard.py`. Sửa file này rồi chạy lại (`python demo/monitoring/build_dashboard.py`) để ghi `monitoring/grafana/dashboards/fldna.json`; Grafana tự nạp lại sau khoảng 10 giây. Số liệu Prometheus định nghĩa trong `prometheus_metrics.py`.
+The dashboard is generated by `monitoring/build_dashboard.py`. Edit that file and run it again (`python demo/monitoring/build_dashboard.py`) to write `monitoring/grafana/dashboards/fldna.json`; Grafana reloads it after about 10 seconds. The Prometheus metrics are defined in `prometheus_metrics.py`.
 
-## Cài đặt (một lần)
+## Installation (once)
 
 ```bash
 brew install grafana prometheus
@@ -62,13 +62,13 @@ brew install grafana prometheus
 grafana cli --homepath /opt/homebrew/opt/grafana/share/grafana --pluginsDir "$PWD/demo/runtime/grafana/plugins" plugins install prometheus
 ```
 
-- Bản Grafana của Homebrew không kèm nguồn dữ liệu Prometheus nên phải cài plugin như trên. Không dùng `brew services`, script tự chạy cả hai với cấu hình trong `demo/monitoring/`.
-- `grafana.ini` bật `disable_sanitize_html` để panel nhúng được khung điều khiển, và `min_refresh_interval = 1s`; chỉ dùng cho máy demo chạy ở 127.0.0.1.
-- Flower cài riêng trong `demo/_flower`: `python -m pip install --target demo/_flower flwr==1.23.0 numpy==1.26.4`, rồi xoá `numpy` và `typing_extensions` trùng trong `demo/_flower`.
-- Tornado lấy từ `demo/_vendor`: `python -m pip install --target demo/_vendor tornado==6.5.10`.
-- `_flower/`, `_vendor/`, `runtime/` và `_old_ui/` không đưa lên git.
+- The Homebrew build of Grafana does not ship the Prometheus data source, so the plugin is installed as above. Do not use `brew services`; the script starts both with the configuration in `demo/monitoring/`.
+- `grafana.ini` enables `disable_sanitize_html` so a panel can embed the control page, and sets `min_refresh_interval = 1s`; use it only on a demo machine bound to 127.0.0.1.
+- Flower is installed separately in `demo/_flower`: `python -m pip install --target demo/_flower flwr==1.23.0 numpy==1.26.4`, then delete the duplicate `numpy` and `typing_extensions` in `demo/_flower`.
+- Tornado comes from `demo/_vendor`: `python -m pip install --target demo/_vendor tornado==6.5.10`.
+- `_flower/`, `_vendor/`, `runtime/` and `_old_ui/` are not committed.
 
-Chạy tay từng nút (từ `Capstone_Code/`):
+Running each node by hand (from `Capstone_Code/`):
 
 ```bash
 PYTHONPATH=demo/_flower python demo/flnet/server.py --port 8080 --rounds 50
@@ -78,65 +78,65 @@ PYTHONPATH=demo/_flower python demo/flnet/server.py --port 8080 --rounds 50
 PYTHONPATH=demo/_flower python demo/flnet/organization.py --organization 1 --server 127.0.0.1:8080 --mode dna
 ```
 
-## Ghi chú về kết quả
+## Notes on the results
 
-- Mỗi tổ chức là một tiến trình nên dropout rút ngẫu nhiên khác lần chạy một tiến trình của luận văn. Thứ tự máy chủ nhận bản cập nhật cũng đổi theo từng lần nên F1 lệch nhẹ giữa các lần chạy. Hai lần chạy DNA 50 vòng cho F1 0,754 / 0,743 / 0,758 và 0,755 / 0,752 / 0,768 (3 tổ chức); luận văn 0,744 (trung bình 11 seed).
-- `live_train.py` (một tiến trình, seed 321100, một luồng torch) cho F1 cuối của tổ chức 1 trùng `models/*.json`: 0,7554 / 0,7311 / 0,6055 / 0,7857 (không bảo vệ / DNA / DP / tự học). `flnet/organization.py` dùng hàm bảo vệ của file này.
-- Mọi số tham chiếu do `reference_numbers.py` đọc và tính lại từ `results/` lúc khởi động (chạy `python reference_numbers.py` để in bảng nguồn). F1 là trung bình 3 tổ chức và 11 seed mới: 0,781 / 0,744 / 0,617 / 0,771 (không bảo vệ / DNA / DP / cục bộ); luận văn in 0,744 và 0,618, còn 0,778 và 0,774 là trên seed chọn lọc.
-- Mức khôi phục ở p = 0,35, không đổi khi chọn p khác (trung bình 39 giao dịch): không bảo vệ 100; DNA TabLeak 63,0, aware 65,0; DP TabLeak 52,1, aware 61,0; bản ghi cố định 66,7. Luận văn so sánh chính thức bằng aware (65,0 và 61,0). Bảo vệ là đo thực nghiệm, không phải bảo đảm hình thức như DP.
-- Dữ liệu: PaySim 6.362.620 giao dịch, gian lận 0,129%, chia phân tầng 65/15/20 rồi lấy 500.000 (325.000 / 75.000 / 100.000), không trùng giữa các tập, bộ chuẩn hoá học trên train. Ngưỡng chọn trên validation, F1 đo trên test.
-- Tự học một mình có F1 cao hơn DNA trên PaySim với 3 tổ chức (RQ3 của luận văn).
+- Each organization is its own process, so the random dropout draws differ from the single-process thesis runs. The order in which the server receives updates also changes from run to run, so F1 varies slightly between runs. Two 50-round DNA runs gave F1 0.754 / 0.743 / 0.758 and 0.755 / 0.752 / 0.768 (3 organizations); the thesis reports 0.744 (mean of 11 seeds).
+- `live_train.py` (one process, seed 321100, one torch thread) gives a final organization-1 F1 equal to `models/*.json`: 0.7554 / 0.7311 / 0.6055 / 0.7857 (no protection / DNA / DP / local only). `flnet/organization.py` uses the protection functions of this file.
+- Every reference number is read and recomputed from `results/` by `reference_numbers.py` at start-up (run `python reference_numbers.py` to print the source table). F1 is the mean over 3 organizations and 11 fresh seeds: 0.781 / 0.744 / 0.617 / 0.771 (no protection / DNA / DP / local only); the thesis prints 0.744 and 0.618, while 0.778 and 0.774 are on the selection seeds.
+- Recovery at p = 0.35, unchanged when another p is chosen (mean over 39 transactions): no protection 100; DNA TabLeak 63.0, aware 65.0; DP TabLeak 52.1, aware 61.0; constant record 66.7. The thesis makes its formal comparison with aware TabLeak (65.0 and 61.0). The protection is measured empirically; it is not a formal guarantee like DP.
+- Data: PaySim has 6,362,620 transactions with 0.129% fraud, split stratified 65/15/20 and subsampled to 500,000 (325,000 / 75,000 / 100,000), with no overlap between the sets; the scaler is fitted on train. The threshold is chosen on validation and F1 is measured on test.
+- Local training alone has a higher F1 than DNA on PaySim with 3 organizations (RQ3 of the thesis).
 
-## Dữ liệu đã tính sẵn
+## Precomputed data
 
-| File | Tạo bằng |
+| File | Built with |
 |---|---|
-| `models/{unprotected,dna,dp,local}.pt/.json` | `train_models.py` (khoảng 2,5 phút) |
-| `data/recovery_paysim.json` | `prepare_recovery.py worker k 9` (k = 0..8, song song) rồi `prepare_recovery.py merge` (khoảng 45 phút) |
+| `models/{unprotected,dna,dp,local}.pt/.json` | `train_models.py` (about 2.5 minutes) |
+| `data/recovery_paysim.json` | `prepare_recovery.py worker k 9` (k = 0..8, in parallel), then `prepare_recovery.py merge` (about 45 minutes) |
 | `data/test_pool_paysim.json` | `prepare_test.py` |
 | `data/organizations_paysim.json` | `prepare_organizations.py` |
 
-## Kiểm thử
+## Testing
 
-Đã chạy qua API (giống hệt đường nút bấm dùng) 58 kiểm tra, đạt cả 58 (thêm kiểm tra gói tin, phát lại tập test, số tham chiếu và SHA-256): DNA với p = 0,35 / 0 / 0,6, Gaussian DP, không bảo vệ (mỗi cấu hình 10 vòng: đủ vòng, 30 bản cập nhật, tỉ lệ chữ bị đột biến đo được lệch p dưới 0,01, Prometheus nhận đúng vòng và F1), dừng giữa chừng, khởi động lại khi đang chạy, mô hình giám sát giao dịch chuyển sang mô hình Flower vừa huấn luyện. Bấm tay trong Grafana: đổi cơ chế, kéo p, đổi số vòng, khởi động, dừng đều hoạt động và trang không tải lại.
+58 checks were run through the API (the same path the buttons use) and all 58 passed, including the packet check, the test-set replay, the reference numbers and SHA-256: DNA with p = 0.35 / 0 / 0.6, Gaussian DP and no protection (10 rounds each: all rounds completed, 30 updates, measured mutation rate within 0.01 of p, Prometheus received the right round and F1), stopping mid-run, restarting during a run, and the transaction monitor switching to the freshly trained Flower model. By hand in Grafana: changing the mechanism, dragging p, changing the number of rounds, starting and stopping all work and the page does not reload.
 
-## Tập dữ liệu (hàng "Tập dữ liệu" trên dashboard)
+## Datasets (the "Datasets" row on the dashboard)
 
-Trang `/data` (nhúng trong Grafana) hiện cách chia train / validation / test của luận văn và test 2 mới cho PaySim, BAF,
-IEEE-CIS, kèm mẫu giao dịch gốc và kết quả chạy lại 11 seed trên cả hai tập test. Số liệu đọc từ
-`data/datasets_view.json`, tạo một lần bằng:
+The page `/data` (embedded in Grafana) shows the thesis train / validation / test split and the new test 2 for PaySim, BAF
+and IEEE-CIS, with sample raw transactions and the 11-seed re-run results on both test sets. The numbers are read from
+`data/datasets_view.json`, built once with:
 
     python prepare_datasets_view.py
 
-Nút **Chạy** trên trang này (`dataset_scoring.py`, API `/api/datarun/start|stop|status`) có hai chế độ:
+The **Run** button on this page (`dataset_scoring.py`, API `/api/datarun/start|stop|status`) has two modes:
 
-- *Chấm trực tiếp* (chỉ PaySim): 4 mô hình demo chấm test luận văn hoặc test 2 theo từng khối, ma trận nhầm lẫn và
-  F1 cộng dồn hiện dần; kết quả cuối được đối chiếu với `results/test2/demo_models/paysim.json` (khớp đúng).
-  Chấm được cả Train của tổ chức 1 (dữ liệu mô hình đã học, `runtime/organizations/organization1.npz`), Train cả 3 tổ chức và
-  Validation, để so với test (kiểm tra học vẹt). Hai chế độ kia không có số lưu sẵn để đối chiếu.
-- *Phát lại 11 seed* (cả 3 bộ dữ liệu): tính lại F1 từ điểm rủi ro đã lưu ở bước 3 (`results/test2/rerun`), mỗi seed
-  là một chấm, có trung bình và khoảng tin cậy 95%; lệch tối đa khoảng 0,001 so với file kết quả do điểm lưu float16.
-  Không huấn luyện lại.
+- *Live scoring* (PaySim only): the 4 demo models score the thesis test set or test 2 block by block, and the confusion
+  matrix and cumulative F1 build up; the final result is checked against `results/test2/demo_models/paysim.json` (exact match).
+  It can also score organization 1's training data (the data the model learned from, `runtime/organizations/organization1.npz`),
+  the training data of all 3 organizations, and validation, to compare with test (an overfitting check). These last modes have no stored numbers to check against.
+- *11-seed replay* (all 3 datasets): recomputes F1 from the risk scores stored in step 3 (`results/test2/rerun`); each seed
+  is one dot, with the mean and a 95% confidence interval; the largest difference from the result file is about 0.001 because the scores are stored as float16.
+  Nothing is retrained.
 
-Có nghỉ ngắn giữa các bước để dễ nhìn; thời gian tính thật được ghi riêng.
+Short pauses between steps make it easier to follow; the real compute time is reported separately.
 
-## Song ngữ Việt / Anh
+## Vietnamese / English
 
-`monitoring/build_dashboard.py` ghi hai dashboard: `fldna-main` (tiếng Việt) và `fldna-main-en` (tiếng Anh,
-http://localhost:3000/d/fldna-main-en). Bản tiếng Anh dịch mọi chuỗi qua `monitoring/i18n_en.json` (khớp nguyên câu;
-thiếu bản dịch thì build dừng và báo chuỗi thiếu). Nhãn Prometheus có chữ Việt có thêm bản `_en` (`label_en`,
-`metric_en`, ...). Các trang nhúng (`/control`, `/data`, `/quiz`, `/recovery`) nhận `?lang=vi|en` và dùng chung
-`i18n.js`. Đổi ngôn ngữ: nút English/Tiếng Việt ở đầu dashboard, hoặc nút trong khung điều khiển và khung Tập dữ liệu
-(chuyển cả dashboard).
+`monitoring/build_dashboard.py` writes two dashboards: `fldna-main` (Vietnamese) and `fldna-main-en` (English,
+http://localhost:3000/d/fldna-main-en). The English one translates every string through `monitoring/i18n_en.json` (whole-sentence
+match; if a translation is missing the build stops and names the missing string). Prometheus labels that contain Vietnamese text have
+an `_en` twin (`label_en`, `metric_en`, ...). The embedded pages (`/control`, `/data`, `/quiz`, `/recovery`) accept `?lang=vi|en` and share
+`i18n.js`. To switch language, use the English/Tiếng Việt button at the top of the dashboard, or the button in the control and Datasets panels
+(which switches the whole dashboard).
 
-(cần `results/test2/` từ `experiments/extra_test2_build.py` và, cho bảng kết quả, `experiments/extra_test2_report.py`).
+(Needs `results/test2/` from `experiments/extra_test2_build.py` and, for the results table, `experiments/extra_test2_report.py`.)
 
-## Thử giao dịch ngẫu nhiên (hàng "Thử giao dịch ngẫu nhiên")
+## Try a random transaction (the "Try a random transaction" row)
 
-Trang `/quiz` rút đều ngẫu nhiên N giao dịch từ test 2 của PaySim (không ép tỷ lệ gian lận), hoặc chấm một giao dịch
-theo vị trí dòng trong file gốc, bằng 4 mô hình demo với ngưỡng chọn trên validation. Nhãn thật chỉ hiện khi bật
-"Hiện đáp án". Mỗi lượt rút có seed để rút lại đúng bộ đó. Dữ liệu gốc của test 2 đọc từ `data/quiz_raw.npz`, tạo một
-lần bằng `python prepare_quiz_pool.py`.
-Ô "Bảo đảm có ít nhất 1 gian lận" (bật mặc định): số gian lận k lấy từ phân phối siêu bội của test 2, cắt ở k ≥ 1, rồi
-rút đều k gian lận và n − k giao dịch bình thường và xáo trộn. Kết quả giống hệt việc rút ngẫu nhiên lặp lại cho tới
-khi gặp lượt có gian lận (đã kiểm tra bằng 3.000 lượt lặp, n = 100). Tắt ô này để rút thuần ngẫu nhiên.
+The page `/quiz` draws N transactions uniformly at random from PaySim test 2 (without forcing a fraud rate), or scores one transaction
+by its row position in the original file, with the 4 demo models and their validation-chosen thresholds. The true label is shown only when
+"Show answer" is on. Each draw has a seed so the same set can be drawn again. The raw test 2 data are read from `data/quiz_raw.npz`, built once
+with `python prepare_quiz_pool.py`.
+The box "Ensure at least 1 fraud" (on by default): the number of frauds k is drawn from the hypergeometric distribution of test 2, truncated at k ≥ 1,
+then k frauds and n − k normal transactions are drawn uniformly and shuffled. The result is identical to redrawing at random until a draw
+contains a fraud (checked with 3,000 repeated draws, n = 100). Turn the box off for a purely random draw.

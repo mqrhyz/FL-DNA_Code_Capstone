@@ -1,4 +1,4 @@
-"""P34C integration primitives; no jobs or target allocation on import."""
+"""Recovery setup shared by the thesis scripts: prepared data adapter, ratio model, gradient and ratio decoding."""
 from __future__ import annotations
 import hashlib
 import importlib.util
@@ -13,9 +13,7 @@ os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 import numpy as np
 import torch
 from core import tabular_recovery as native
-from core.dna_encoder.transform_defense import DNATransformConfig, transform_update_array
-from core.dna_encoder.transform_defense_v2 import DNATransformV2Config, transform_update_array_v2, reconstruct_update_array_v2
-from core.ratio_solvers import known_key_least_squares, ratio_record
+from core.ratio_solvers import ratio_record
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/recovery_targets"
@@ -26,11 +24,6 @@ try:
 except RuntimeError:
     if torch.get_num_interop_threads() != 1:
         raise
-V1 = DNATransformConfig(block_size=256, mix_ratio=.08, keep_ratio=.88,
-                        shrink_factor=.45, seed=681958327)
-V2 = DNATransformV2Config(compression_ratio=.95, quantization_eta=.01, seed=20260916)
-
-
 def sha(path):
     digest = hashlib.sha256()
     with Path(path).open("rb") as handle:
@@ -173,42 +166,7 @@ def gradient(net, x, labels, ratio=False):
                          payload_names=list(payload), loss=float(loss))
 
 
-def defend(raw, arm, noise_seed=None, clip=None, noise_sd=None):
-    names, values = list(raw), list(raw.values())
-    if arm == "unprotected":
-        return [g.clone() for g in values], None, None
-    if arm == "dna_v1_conservative":
-        return [torch.from_numpy(transform_update_array(g.numpy(), V1, tensor_index=i)[0].copy())
-                for i, g in enumerate(values)], None, None
-    if arm == "dna_v2_0p95":
-        sketches, metadata = zip(*(transform_update_array_v2(g.numpy(), V2, tensor_index=i)
-                                    for i, g in enumerate(values)))
-        plans = [dict(padded_size=m.padded_size, sampled=torch.tensor(m.sampled_indices),
-                      signs=torch.from_numpy(__import__("dna_encoder.transform_defense_v2", fromlist=["_signs"])._signs(m.padded_size, m.seed)).float(),
-                      scale=float(np.sqrt(m.padded_size / m.sketch_size))) for m in metadata]
-        return [torch.from_numpy(q.copy()) for q in sketches], plans, list(metadata)
-    if arm.startswith("dp_"):
-        if noise_seed is None or clip is None or noise_sd is None or clip <= 0 or noise_sd < 0:
-            raise ValueError("missing valid private DP configuration")
-        norm = float(torch.sqrt(sum(g.double().square().sum() for g in values)))
-        factor = min(1., clip/norm) if norm > 0 else 1.
-        generator = torch.Generator(device="cpu").manual_seed(noise_seed)
-        payload = [(g.double()*factor + torch.randn(g.shape, dtype=torch.float64, generator=generator)*noise_sd).float() for g in values]
-        for g in payload:
-            native.finite(g, "client-side DP upload")
-        return payload, None, None
-    raise ValueError("unknown defense " + arm)
-
-
-def ratio_decode(names, payload, metadata=None):
-    receipts = []
-    if metadata is not None:
-        decoded = []
-        for q, meta in zip(payload, metadata):
-            array, receipt = known_key_least_squares(q.numpy(), meta)
-            decoded.append(torch.from_numpy(array))
-            receipts.append(receipt)
-        payload = decoded
+def ratio_decode(names, payload):
     visible = dict(zip(names, payload))
     record, receipt = ratio_record(visible["network.0.weight"].numpy(), visible["network.0.bias"].numpy())
-    return torch.from_numpy(record).float().unsqueeze(0), dict(ratio=receipt, least_squares=receipts)
+    return torch.from_numpy(record).float().unsqueeze(0), dict(ratio=receipt)

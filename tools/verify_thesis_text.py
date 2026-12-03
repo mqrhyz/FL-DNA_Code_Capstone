@@ -58,7 +58,8 @@ rq3 = load(RG / "rq3prot_summary.json")["rows"]
 ptune = load(RG / "ptune/ptune_summary.json")["datasets"]
 final = load(RG / "final/final_summary.json")
 NONE_F1 = {"paysim": load(RG / "verdict.json")["arms"]["clip_only"]["f1"],
-           "baf": load(T / "baf/summary.json")["rows"][9]["f1"], "ieee_cis": load(T / "ieee_cis/summary.json")["rows"][9]["f1"]}
+           **{d: next(r for r in load(T / d / "summary.json")["rows"] if r["arm"] == "C_cmed_clip_only")["f1"]
+              for d in ("baf", "ieee_cis")}}
 
 # ------------------------------------------------------------------ Mechanism section (worked example, epsilon)
 S = "method"

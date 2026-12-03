@@ -6,6 +6,13 @@ arm that matches the optimum's recovery may sit between grid points. New eps: Pa
 3000 and 10000); BAF 30, 100, 300 (between 10 and 1000). Each gets utility on the selection and fresh seeds, plain
 TabLeak and James-Stein aware TabLeak on the same 39 targets, then the ptune win rule is re-run with the extended grid.
 Steps: utility, tableak, aware, summary.
+
+Added after the thesis review (not part of the pre-written criteria, reported as such):
+  ratio   standard and least-squares ratio recovery for the fine eps (same noise keys as step04), written to
+          range/dpfine/ratio_dpfine.json; the coarse eps keep their values in range/ratio_followup_<dataset>.json
+  strict  the same comparison with a strict comparator rule: a DP arm qualifies only if its plain TabLeak, aware
+          TabLeak and worse ratio (max of standard and least squares) are all <= the optimum's; written to
+          range/dpfine/strict_summary.json
 """
 import argparse
 import json
@@ -95,11 +102,63 @@ def summary(_workers=None):
     write(RANGE_OUT / "dpfine" / "dpfine_summary.json", doc)
 
 
-STEPS = {"utility": utility, "tableak": tableak, "aware": aware, "summary": summary}
+def ratio(_workers=None):
+    doc = {d: fu.ratio_rows(d, arms(d)) for d in fin.DATASETS}
+    write(RANGE_OUT / "dpfine" / "ratio_dpfine.json", doc)
+
+
+def ratio_worst(d, name):
+    """Worse (higher) mean of the standard and least-squares ratio; None if the arm has no ratio result."""
+    rows = json.loads((RANGE_OUT / f"ratio_followup_{d}.json").read_text())
+    fine_path = RANGE_OUT / "dpfine" / "ratio_dpfine.json"
+    if fine_path.exists():
+        rows.update(json.loads(fine_path.read_text())[d])
+    if name not in rows:
+        return None
+    return max(rows[name]["standard"]["mean"], rows[name]["least_squares"]["mean"])
+
+
+def strict(_workers=None):
+    from scipy import stats
+
+    def f1s(folder, seeds):
+        return np.array([json.loads((folder / f"{s}.json").read_text())["test"]["f1"] for s in seeds])
+
+    chosen = pt.choice()
+    doc = {"rule": "added after the thesis review: a DP arm of the refined grid is a candidate only if its plain TabLeak, "
+                   "aware TabLeak and worse ratio (max of standard and least squares) are all <= the mutation optimum's; "
+                   "the comparator is the candidate with the highest selection-seed F1; paired two-sided t-test on the "
+                   "fresh seeds, one test per dataset", "datasets": {}}
+    for d in fin.DATASETS:
+        x = chosen[d]["optimum"]
+        mine = {"tableak": pt.mean_or_none(pt._tab(d, x, False)), "tableak_aware": pt.mean_or_none(pt._tab(d, x, True)),
+                "ratio_worst": ratio_worst(d, x)}
+        grid = pt.DP_GRID[d] + [a[0] for a in arms(d)]
+        dp_rows = {}
+        for y in grid:
+            r = {"f1_selection": float(f1s(pt.fin_util(d, y), SEEDS).mean()),
+                 "tableak": pt.mean_or_none(pt._tab(d, y, False)), "tableak_aware": pt.mean_or_none(pt._tab(d, y, True)),
+                 "ratio_worst": ratio_worst(d, y)}
+            r["not_higher"] = {k: (r[k] is not None and r[k] <= mine[k]) for k in mine}
+            dp_rows[y] = r
+        cands = [y for y in grid if all(dp_rows[y]["not_higher"].values())]
+        row = {"optimum": x, "optimum_recovery": mine, "dp": dp_rows, "candidates": cands}
+        if cands:
+            best = max(cands, key=lambda y: dp_rows[y]["f1_selection"])
+            fresh = f1s(pt.util_folder(d, x, True), fu.FRESH_SEEDS) - f1s(pt.util_folder(d, best, True), fu.FRESH_SEEDS)
+            p = float(stats.ttest_1samp(fresh, 0).pvalue)
+            row.update({"best_dp": best, "f1_diff_fresh": float(fresh.mean()), "p_two_sided_fresh": p,
+                        "wins": bool(fresh.mean() > 0 and p < 0.05)})
+        doc["datasets"][d] = row
+        print(d, {k: v for k, v in row.items() if k != "dp"}, flush=True)
+    write(RANGE_OUT / "dpfine" / "strict_summary.json", doc)
+
+
+STEPS = {"utility": utility, "tableak": tableak, "aware": aware, "summary": summary, "ratio": ratio, "strict": strict}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", nargs="+", default=list(STEPS))
+    ap.add_argument("--steps", nargs="+", default=["utility", "tableak", "aware", "summary"])
     ap.add_argument("--workers", type=int, default=9)
     args = ap.parse_args()
     path = RANGE_OUT / "criteria_dpfine.json"

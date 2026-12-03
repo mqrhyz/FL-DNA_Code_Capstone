@@ -86,7 +86,7 @@ python tools/verify_thesis_tables.py         # the 4 tables: 211 numbers recompu
 python tools/verify_thesis_text.py           # the text and the figure values: 154 more checks
 python experiments/make_thesis_figures.py    # redraws the 4 thesis figures into thesis_figures/
 python tools/verify_dp_noise.py              # the DP noise level of every epsilon, from the zCDP formula
-python -m unittest discover -s tests -v      # 19 tests: the method works as the thesis describes it
+python -m unittest discover -s tests -v      # 18 tests: the method works as the thesis describes it
 ```
 
 `verify_thesis_tables.py` rebuilds each table cell from the raw stored files (the F1 of every seed, the recovery of
@@ -113,10 +113,10 @@ Checked on 3 December 2026, macOS, Python 3.9.6, PyTorch 2.2.2.
 | New TabLeak recovery, plain / James-Stein / posterior decoder, record 9 | 55.56% / 88.89% / 44.44%, **all identical** |
 | New ratio recovery, every setting of every dataset (84 settings × 39 records) | **identical** to the stored files |
 | Re-running the `summary` step of 6 scripts | output files identical to the stored ones (finding 5) |
-| Re-running the summary steps of steps 01 to 03 (`summary.json`, `tableak_summary.json`, `csweep_summary.json`, BAF and IEEE-CIS `summary.json`, `range/verdict.json`) | **all 6 identical** to the stored files (finding 6) |
+| Re-running the summary steps of steps 01 to 03 (`summary.json`, BAF and IEEE-CIS `summary.json`, `range/verdict.json`) | **all identical** to the stored files |
 | Every stored result folder compared with the original project folder | 12,095 files, **all identical**; every setting has all its seeds (11) and all its records (39) (finding 7) |
 | DP noise level of all 14 ε values, recomputed with the zCDP accountant (`core/privacy/zcdp_accountant.py`) | **14 of 14 match** the values used in the runs |
-| Method tests (`tests/test_methods.py`): worked example, unbiased decoding, mutation to one of the other 3 bases, r3 and u3 ranges, joint clipping, DP noise, model, focal loss, FedAvg, threshold | **19 of 19 pass** |
+| Method tests (`tests/test_methods.py`): worked example, unbiased decoding, mutation to one of the other 3 bases, r3 and u3 ranges, joint clipping, DP noise, model, focal loss, FedAvg, threshold | **18 of 18 pass** |
 | Import of every Python module | no errors, no dependency outside this folder |
 | Formulas | mutation decoding E[o] = d(1 − 4p/3) + 2p, digit randomized response, and the DP noise level from the zCDP accountant match every ε used in the thesis |
 
@@ -139,16 +139,13 @@ text.
 5. **`results/thesis_runs/range/final/final_summary.json`.** Re-running its summary fills 6 "aware" values that
    were still empty when the file was first written (those runs were done later, in steps 06 and 07). No existing
    value changes and no thesis number uses them. The folder keeps the original file.
-6. **`results/thesis_runs/summary.json`, rows `dp_eps1`, `dp_eps3`, `dp_eps10`.** These three rows of the first
-   PaySim sweep were computed from the earlier *server-side* DP runs (`results/earlier_runs/server_dp/`), while
-   `step01_paysim_core.py` now reads the *client-side* DP runs (`results/earlier_runs/client_dp/`). Pointing the
-   script at the server-side runs reproduces `summary.json`, `tableak_summary.json` and `tradeoff_paysim.png`
-   exactly. No thesis table, figure or sentence uses these rows (the thesis DP rows come from `C_cmed_dp_eps10` and
-   the `dp_eps*` folders of steps 03 to 08).
+6. **`results/thesis_runs/summary.json`, rows `dp_eps1`, `dp_eps3`, `dp_eps10`.** These rows of the first PaySim
+   sweep come from the earlier *server-side* DP runs (`results/earlier_runs/server_dp/`). `step01_paysim_core.py
+   --summary` now reads those runs and rebuilds the stored file exactly. No thesis table, figure or sentence uses these
+   rows (the thesis DP rows come from `C_cmed_dp_eps10` and the `dp_eps*` folders of steps 03 to 08).
 7. **Harmless leftovers in the result folders.** `baf/range/k10/` and `k20/`, setting `dnamut_r3_p0.50`, contain 11
    `*.failure.json` files each: a worker process crashed, the runs were repeated three minutes later, and every seed
-   has its normal result file. `tableak/v1_dna_m0.08/` holds a single test record; the 39-record results of that
-   setting are in `results/recovery_targets/<dataset>/tableak_batch1/n39/*/dna_v1_conservative/`.
+   has its normal result file.
 8. **Model description.** The network also has dropout after each hidden layer (0.3, 0.2, 0.1), which the setup
    section does not mention. Everything else in the setup (layer sizes, local batch norm, focal loss α = 0.95 and
    γ = 2, 50 rounds, one local epoch of Adam at 10⁻³, batch 1024, 55% non-IID split, threshold tuned on validation F1)
@@ -272,31 +269,30 @@ Capstone_Code/
 │   ├── step09_rq3_more_clients.py         RQ3 at the protected p with 3, 10, 20 organizations
 │   ├── step10_trained_model_and_multistep.py   selected p on a trained model, multi-step update, guess
 │   ├── make_thesis_figures.py             draws the 4 thesis figures
-│   ├── extra_*.py                         figures for slides and a worked example (not in the thesis)
+│   ├── extra_worked_example.py            one worked mutation example (not in the thesis)
 │   └── extra_test2_*.py                   second held-out test set ("test 2") used by the demo (not in the thesis)
 │
 ├── core/                      SHARED LIBRARY used by the experiments (written in earlier project phases)
 │   ├── data_prep_and_fedavg.py            dataset preparation, client split, FedAvg
 │   ├── fl_common.py                       focal loss, threshold chosen on validation, metrics
-│   ├── local_bn_training.py               model with local batch-norm layers
+│   ├── local_bn_training.py               model with local batch-norm layers, plain FedAvg baseline
 │   ├── recovery_setup.py                  the 39 target records and the ratio estimator
-│   ├── ratio_solvers.py, tabular_recovery.py   recovery solvers and the TabLeak wrapper
-│   ├── tableak_bridge/, defense_adapters/, harness/   glue code to the TabLeak library
+│   ├── ratio_solvers.py, tabular_recovery.py   ratio recovery and the TabLeak wrapper
+│   ├── tableak_bridge/                    glue code to the TabLeak library
 │   ├── models/                            the fraud-detection neural network (MLP)
-│   ├── dna_encoder/                       DNA encoding of numbers
-│   ├── privacy/                           seeds, DP helpers, zcdp_accountant.py (σ from ε)
+│   ├── privacy/                           seeds, zcdp_accountant.py (σ from ε)
 │   └── data/                              PaySim feature construction
 │
 ├── results/                   ALL STORED RESULTS (see results/README.md)
 │   ├── thesis_runs/                       every training and recovery run of the thesis
 │   ├── recovery_targets/                  the 39 records attacked per dataset, unprotected results
-│   ├── earlier_runs/                      plain FedAvg baseline, DNA v1 and client/server DP runs of earlier phases
+│   ├── earlier_runs/                      plain FedAvg baseline and client/server DP runs of earlier phases
 │   ├── prepared_data/                     fingerprints (SHA-256) of the prepared datasets
 │   ├── tableak_adapters/                  feature encoding used by TabLeak on BAF and IEEE-CIS
 │   ├── test2/                             "test 2" fingerprints, demo model scores, 11-seed re-run summary (demo only)
 │   └── clip_norms/                        clipping norm C of each dataset
 │
-├── tests/                     test_methods.py: 19 tests of the method (no data needed)
+├── tests/                     test_methods.py: 18 tests of the method (no data needed)
 │
 ├── tools/                     CHECKING TOOLS
 │   ├── verify_thesis_tables.py            recompute all thesis tables
@@ -309,7 +305,7 @@ Capstone_Code/
 ├── demo/                      LIVE DEFENCE DEMO: Grafana dashboard, Flower federation, recovery lab (see demo/README.md)
 ├── thesis_figures/            the figures as used in the thesis (PDF)
 ├── docs/images/               pictures used in this README
-├── third_party/               external libraries: TabLeak (MIT licence), Inverting Gradients, PRECODE
+├── third_party/               external library: TabLeak (MIT licence)
 └── datasets/                  download links for the raw Kaggle files (datasets/README.md)
 ```
 
@@ -368,6 +364,7 @@ flowchart LR
 | Table RQ1, row "no protection" | `step03_range_vs_dp.py`, `step02_baf_ieee_replication.py` | `verdict.json`, `../baf/summary.json`, `../ieee_cis/summary.json` |
 | Table RQ1, TabLeak without protection | earlier project phase | `results/recovery_targets/<dataset>/tableak_batch1/` |
 | Table RQ2 | `step06_choose_p.py --steps confirm`, `step08_fine_dp_grid.py` | `fresh/<setting>/<seed>.json`, `dpfine/dpfine_summary.json` |
+| Stricter rule (DP lower on plain TabLeak, aware TabLeak and worst ratio) | `step08_fine_dp_grid.py --steps ratio strict` | `dpfine/ratio_dpfine.json`, `dpfine/strict_summary.json` |
 | Table Robustness | `step07_robustness.py --steps public trained` | `robust/robust_summary.json` |
 | Table Digit base | `step07_robustness.py --steps bases` | `robust/robust_summary.json` |
 | RQ3 figure and text | `step09_rq3_more_clients.py` | `rq3prot_summary.json`, `k10/`, `k20/` |
@@ -427,9 +424,8 @@ summary from the stored files. To redo a step, delete its result files first. Re
 of training and recovery runs and takes days on a laptop CPU.
 
 Two generators from earlier project phases are included for reading but are not meant to be re-run from this folder:
-`core/local_bn_training.py` (the plain FedAvg baseline in `results/earlier_runs/`) and `core/tabular_recovery.py`
-(the TabLeak adapters in `results/tableak_adapters/`). Before running they check the fingerprints of protocol and
-report files that exist only in the full project repository. Their outputs are stored here and are used as inputs by
+`train_job` in `core/local_bn_training.py` (the plain FedAvg baseline in `results/earlier_runs/`) and `prepare` in
+`core/tabular_recovery.py` (the TabLeak adapters in `results/tableak_adapters/`). Their outputs are stored here and are used as inputs by
 the steps above.
 
 How the data is split (PaySim example): train 325,000 transactions (419 frauds), validation 75,000 (97), test
