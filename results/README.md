@@ -8,7 +8,7 @@ Stored outputs of every run used by the thesis. Nothing here needs to be edited 
 | `thesis_runs/` | All thesis runs. PaySim files are at the top level, BAF and IEEE-CIS in `baf/` and `ieee_cis/` |
 | `thesis_runs/utility/`, `thesis_runs/range/utility/` | Model accuracy: one JSON per setting and seed (`<setting>/<seed>.json`, key `test.f1`) |
 | `thesis_runs/range/fresh/` | Same, for the fresh confirmation seeds 321100 to 321110 (Table RQ2) |
-| `thesis_runs/range/k10/`, `k20/` | Runs with 10 and 20 banks (RQ3) |
+| `thesis_runs/range/k10/`, `k20/` | Runs with 10 and 20 organizations (RQ3) |
 | `thesis_runs/tableak/` | TabLeak recovery: one JSON per setting and record (`<setting>/target_NNN.json`, key `accuracy`) |
 | `thesis_runs/tableak/aware/`, `aware_bayes/` | Recovery by the server that knows the protection (James-Stein and posterior-mean decoding) |
 | `thesis_runs/range/ratio_followup_<dataset>.json` | Ratio recovery (standard and least squares), score of every record |

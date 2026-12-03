@@ -22,10 +22,10 @@ Team: Dương Viết Huy, Đào Mạnh Quang, Nguyễn Thành Nguyên, Lê Trầ
 
 ## 1. The project in one picture
 
-![Overview: three banks train locally, protect their update with DNA mutation, and a server averages the updates](docs/images/overview.png)
+![Overview: three organizations train locally, protect their update with DNA mutation, and a server averages the updates](docs/images/overview.png)
 
-Several banks want one shared fraud-detection model, but none of them may share its customers' transactions.
-**Federated learning** solves part of this. Each bank trains on its own data and sends only a model *update*
+Several organizations (for example banks) want one shared fraud-detection model, but none of them may share its customers' transactions.
+**Federated learning** solves part of this. Each organization trains on its own data and sends only a model *update*
 (a list of numbers) to a server, which averages the updates. The problem: research has shown that a curious server
 can sometimes **rebuild a customer's transaction from a single update**.
 
@@ -45,7 +45,7 @@ A larger **p** means more noise: better privacy, but a less accurate model. The 
 |---|---|---|
 | **RQ1** | Does mutation stop a server from rebuilding a transaction? | Yes, from p = 0.35 (PaySim), 0.55 (BAF), 0.30 (IEEE-CIS), recovery stays within 5 points of blind guessing (on average over 39 records) |
 | **RQ2** | At the same level of protection, does mutation keep a better model than the standard method (Gaussian differential privacy)? | Yes, on all three datasets: F1 higher by 0.126, 0.151 and 0.108 (p-values below 0.00001) |
-| **RQ3** | Is joining the federation with mutation better than each bank training alone? | Only sometimes: with 10 banks on PaySim. With 3 banks, training alone is as good or better |
+| **RQ3** | Is joining the federation with mutation better than each organization training alone? | Only sometimes: with 10 organizations on PaySim. With 3 organizations, training alone is as good or better |
 
 The three datasets are public fraud datasets: **PaySim** (mobile money transfers), **BAF** (bank account opening
 fraud, NeurIPS 2022) and **IEEE-CIS** (online card payments).
@@ -54,10 +54,10 @@ fraud, NeurIPS 2022) and **IEEE-CIS** (online card payments).
 
 | Word | Plain meaning |
 |---|---|
-| Federated learning (FL) | Training one model across several organisations without moving their data |
-| FedAvg | The server step: average the updates of all banks to get the new shared model |
-| Update | What a bank sends after local training: how its model weights changed |
-| Client / organisation / bank | One participant in the federation; the main setting uses 3 |
+| Federated learning (FL) | Training one model across several organizations without moving their data |
+| FedAvg | The server step: average the updates of all organizations to get the new shared model |
+| Update | What an organization sends after local training: how its model weights changed |
+| Client / organization | One participant in the federation; the main setting uses 3 |
 | DNA mutation, p | The protection studied here; p is the chance that each nucleotide is changed |
 | r3 | The range used to quantize each layer: plus or minus 3 times its root mean square (RMS) |
 | Gaussian DP, ε (epsilon) | The standard protection: clip the update and add Gaussian noise. Smaller ε means more noise |
@@ -70,7 +70,7 @@ fraud, NeurIPS 2022) and **IEEE-CIS** (online card payments).
 | Aware | The server also knows the protection and its settings, and uses the best of three decoding tricks |
 | Guess | Recovery score of a blind guess (the average training row), without looking at any update |
 | Protected | Recovery is at most guess + 5 points for every recovery method |
-| Local training | Each bank trains alone, without the federation (the baseline for RQ3) |
+| Local training | Each organization trains alone, without the federation (the baseline for RQ3) |
 
 ## 3. Check the thesis numbers in 2 minutes
 
@@ -247,7 +247,7 @@ setting and its aware recovery.
 
 ![RQ2: mutation keeps 96, 92 and 80 percent of the F1, DP keeps 79, 25 and 49 percent](docs/images/rq2_bars.png)
 
-**RQ3.** F1 of the federation with mutation minus the better local-training baseline, for 3, 10 and 20 banks
+**RQ3.** F1 of the federation with mutation minus the better local-training baseline, for 3, 10 and 20 organizations
 (K). Green: federation better, red: worse, grey: no significant difference. In brackets: what the federation gains
 without any protection.
 
@@ -264,12 +264,12 @@ Capstone_Code/
 │   ├── step01_paysim_core.py              FedAvg training, DNA mutation, Gaussian DP, one TabLeak run
 │   ├── step02_baf_ieee_replication.py     same set-up on BAF and IEEE-CIS
 │   ├── step03_range_vs_dp.py              mutation with a per-layer range (r2, r3, r5) against DP
-│   ├── step04_range_followup.py           finer DP grid, ratio recovery, fresh seeds, more banks
+│   ├── step04_range_followup.py           finer DP grid, ratio recovery, fresh seeds, more organizations
 │   ├── step05_aware_recovery.py           p = 0 control and the "aware" server
 │   ├── step06_choose_p.py                 finer p grid, smallest protected p, fresh-seed confirmation
 │   ├── step07_robustness.py               trained model, batches of 8, public range, digit bases
 │   ├── step08_fine_dp_grid.py             finer DP grid around the comparator (Table RQ2)
-│   ├── step09_rq3_more_clients.py         RQ3 at the protected p with 3, 10, 20 banks
+│   ├── step09_rq3_more_clients.py         RQ3 at the protected p with 3, 10, 20 organizations
 │   ├── step10_trained_model_and_multistep.py   selected p on a trained model, multi-step update, guess
 │   ├── make_thesis_figures.py             draws the 4 thesis figures
 │   ├── extra_*.py                         figures for slides and a worked example (not in the thesis)
@@ -324,8 +324,8 @@ score files (about 370 MB, needed only for the "replay 11 seeds" button).
 demo/
 ├── run_demo.sh                 starts Prometheus, Grafana and the backend
 ├── server.py                   backend (Tornado): pages, API, /metrics for Prometheus
-├── federation_control.py       starts and stops the Flower server and the 3 bank processes
-├── flnet/                      the Flower server, the bank client and their shared training code
+├── federation_control.py       starts and stops the Flower server and the 3 organization processes
+├── flnet/                      the Flower server, the organization client and their shared training code
 ├── demo_core.py                model, data and the protection routine shared by the demo
 ├── recovery_lab.py             live ratio, TabLeak and aware recovery of one record
 ├── dataset_scoring.py          scores the demo models on a chosen split, or replays the 11 seeds
@@ -433,7 +433,7 @@ report files that exist only in the full project repository. Their outputs are s
 the steps above.
 
 How the data is split (PaySim example): train 325,000 transactions (419 frauds), validation 75,000 (97), test
-100,000 (129). Training data is split across 3 banks with a mild non-IID split. The fraud threshold of each model is
+100,000 (129). Training data is split across 3 organizations with a mild non-IID split. The fraud threshold of each model is
 chosen on the validation set (the value with the highest F1), then F1 is measured on the test set.
 
 ## 10. Limits

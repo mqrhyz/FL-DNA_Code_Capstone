@@ -1,6 +1,6 @@
 # FL-DNA demo trên Grafana
 
-Giao diện duy nhất là **Grafana** (`http://localhost:3000`). Phía sau là một liên kết học thật chạy bằng **Flower 1.23**: 1 máy chủ Flower và 3 ngân hàng là 4 tiến trình riêng, trao đổi với nhau qua gRPC tại 127.0.0.1:8080. Mỗi ngân hàng chỉ nạp phần dữ liệu của mình (`runtime/banks/bank{n}.npz`), học 1 epoch mỗi vòng, bảo vệ bản cập nhật (đột biến DNA, Gaussian DP hoặc không) rồi gửi lên. Máy chủ chỉ thấy bản cập nhật và lấy trung bình FedAvg theo số giao dịch.
+Giao diện duy nhất là **Grafana** (`http://localhost:3000`). Phía sau là một liên kết học thật chạy bằng **Flower 1.23**: 1 máy chủ Flower và 3 tổ chức là 4 tiến trình riêng, trao đổi với nhau qua gRPC tại 127.0.0.1:8080. Mỗi tổ chức chỉ nạp phần dữ liệu của mình (`runtime/banks/bank{n}.npz`), học 1 epoch mỗi vòng, bảo vệ bản cập nhật (đột biến DNA, Gaussian DP hoặc không) rồi gửi lên. Máy chủ chỉ thấy bản cập nhật và lấy trung bình FedAvg theo số giao dịch.
 
 ## Chạy
 
@@ -28,7 +28,7 @@ Folder này chỉ giữ mã và số liệu nhỏ của demo (28 MB). Những ph
 | Test 2 (`results/test2/<dataset>/test2_*.npy`), cho trang Tập dữ liệu và Thử giao dịch | `python experiments/extra_test2_build.py` |
 | Điểm rủi ro của 11 seed (`results/test2/rerun/<dataset>/<arm>/*_scores.npz`), chỉ cho chế độ Phát lại 11 seed | `python experiments/extra_test2_rerun.py` (vài giờ), hoặc chép từ `FL-DNA/artifacts/test2/rerun/` |
 | `demo/_flower`, `demo/_vendor` (Flower 1.23, Tornado) | lệnh pip ở mục Cài đặt |
-| `demo/runtime/` (dữ liệu Grafana, Prometheus, file của từng ngân hàng) | tự tạo khi chạy; plugin Prometheus của Grafana cài theo mục Cài đặt |
+| `demo/runtime/` (dữ liệu Grafana, Prometheus, file của từng tổ chức) | tự tạo khi chạy; plugin Prometheus của Grafana cài theo mục Cài đặt |
 
 Biến `PYTHON` chọn trình thông dịch (mặc định `python3`), ví dụ `PYTHON=.venv/bin/python sh demo/run_demo.sh`.
 Giao diện Streamlit cũ (`app.py`) và các trang cũ trong `_old_ui/` không chép sang.
@@ -40,13 +40,13 @@ Bên dưới là các hàng chuẩn của Grafana, tiêu đề ngắn, giải th
 
 | Hàng | Panel |
 |---|---|
-| Liên minh huấn luyện | Trạng thái node (server, bank-1..3), Lượt, Vòng, Thời gian, Gói tin (máy chủ kiểm tra từng bản cập nhật: chỉ 12.161 giá trị float32 đúng hình dạng tensor, 48.644 byte, kèm mã ngân hàng và loss), Cập nhật, Cơ chế |
-| Hiệu năng phát hiện | Recall, Báo động giả (FP), F1-score (trung bình 3 ngân hàng trên 100.000 giao dịch kiểm tra, 129 gian lận), F1-score theo thời gian (mỗi lượt một chuỗi, nét đứt là tham chiếu luận văn) |
+| Liên minh huấn luyện | Trạng thái node (server, bank-1..3), Lượt, Vòng, Thời gian, Gói tin (máy chủ kiểm tra từng bản cập nhật: chỉ 12.161 giá trị float32 đúng hình dạng tensor, 48.644 byte, kèm mã tổ chức và loss), Cập nhật, Cơ chế |
+| Hiệu năng phát hiện | Recall, Báo động giả (FP), F1-score (trung bình 3 tổ chức trên 100.000 giao dịch kiểm tra, 129 gian lận), F1-score theo thời gian (mỗi lượt một chuỗi, nét đứt là tham chiếu luận văn) |
 | Đánh giá quyền riêng tư | Tỉ lệ khôi phục thuộc tính (TabLeak thường và aware) so với bản ghi cố định, bảng so sánh F1 / TabLeak / Aware (số đọc từ file kết quả) |
 | Thử khôi phục dữ liệu | Trang `recovery.html` nhúng vào Grafana: chọn 1 trong 39 giao dịch thử nghiệm và cơ chế bảo vệ, chạy trực tiếp Ratio (cột là ước lượng chuẩn như chỉ số "ratio" của luận văn, ước lượng bình phương tối thiểu ghi ở tiêu đề, không chọn cái tốt hơn cho từng giao dịch), TabLeak và Aware (James–Stein, giải mã hậu nghiệm DNA) bằng mã của luận văn (`recovery_lab.py`). Mỗi lượt khoảng 70 giây; bảng so từng thuộc tính với giao dịch gốc và sai số cho phép, có cột Đoán mò (trung bình train chấm cùng tiêu chí, như `step10_trained_model_and_multistep.guess`; trung bình 68,9% trên 39 giao dịch). Ô đúng mà đoán mò cũng đúng chỉ được viền nhạt; tiêu đề mỗi cột đếm số thuộc tính "hơn đoán mò". TabLeak thường khớp đúng số đã tính sẵn trong `data/recovery_paysim.json` (đã kiểm tra với không bảo vệ, DNA p = 0,35, DP) |
 | Giám sát giao dịch | Tiến độ phát lại, Chặn đúng (TP), Bỏ sót (FN), Chặn nhầm (FP), Quyết định / phút. Phát lại toàn bộ 100.000 giao dịch test theo thứ tự file, tỉ lệ gian lận thật, khoảng 50 giao dịch/giây |
 | Nguồn số liệu (thu gọn) | Kiểm tra SHA-256 11 file dữ liệu so với audit.json, bảng từng số tham chiếu kèm file, trường và số in trong luận văn |
-| Chi tiết kỹ thuật (thu gọn) | F1 theo ngân hàng, tỉ lệ nucleotide bị đột biến, training loss, băng thông uplink, thời gian vòng, điểm rủi ro |
+| Chi tiết kỹ thuật (thu gọn) | F1 theo tổ chức, tỉ lệ nucleotide bị đột biến, training loss, băng thông uplink, thời gian vòng, điểm rủi ro |
 
 Mỗi lần khởi chạy lượt mới, Grafana đặt một vạch đánh dấu (annotation "Bắt đầu lượt") trên các biểu đồ.
 
@@ -80,12 +80,12 @@ PYTHONPATH=demo/_flower python demo/flnet/bank.py --bank 1 --server 127.0.0.1:80
 
 ## Ghi chú về kết quả
 
-- Mỗi ngân hàng là một tiến trình nên dropout rút ngẫu nhiên khác lần chạy một tiến trình của luận văn. Thứ tự máy chủ nhận bản cập nhật cũng đổi theo từng lần nên F1 lệch nhẹ giữa các lần chạy. Hai lần chạy DNA 50 vòng cho F1 0,754 / 0,743 / 0,758 và 0,755 / 0,752 / 0,768 (3 ngân hàng); luận văn 0,744 (trung bình 11 seed).
-- `live_train.py` (một tiến trình, seed 321100, một luồng torch) cho F1 cuối của ngân hàng 1 trùng `models/*.json`: 0,7554 / 0,7311 / 0,6055 / 0,7857 (không bảo vệ / DNA / DP / tự học). `flnet/bank.py` dùng hàm bảo vệ của file này.
-- Mọi số tham chiếu do `reference_numbers.py` đọc và tính lại từ `results/` lúc khởi động (chạy `python reference_numbers.py` để in bảng nguồn). F1 là trung bình 3 ngân hàng và 11 seed mới: 0,781 / 0,744 / 0,617 / 0,771 (không bảo vệ / DNA / DP / cục bộ); luận văn in 0,744 và 0,618, còn 0,778 và 0,774 là trên seed chọn lọc.
+- Mỗi tổ chức là một tiến trình nên dropout rút ngẫu nhiên khác lần chạy một tiến trình của luận văn. Thứ tự máy chủ nhận bản cập nhật cũng đổi theo từng lần nên F1 lệch nhẹ giữa các lần chạy. Hai lần chạy DNA 50 vòng cho F1 0,754 / 0,743 / 0,758 và 0,755 / 0,752 / 0,768 (3 tổ chức); luận văn 0,744 (trung bình 11 seed).
+- `live_train.py` (một tiến trình, seed 321100, một luồng torch) cho F1 cuối của tổ chức 1 trùng `models/*.json`: 0,7554 / 0,7311 / 0,6055 / 0,7857 (không bảo vệ / DNA / DP / tự học). `flnet/bank.py` dùng hàm bảo vệ của file này.
+- Mọi số tham chiếu do `reference_numbers.py` đọc và tính lại từ `results/` lúc khởi động (chạy `python reference_numbers.py` để in bảng nguồn). F1 là trung bình 3 tổ chức và 11 seed mới: 0,781 / 0,744 / 0,617 / 0,771 (không bảo vệ / DNA / DP / cục bộ); luận văn in 0,744 và 0,618, còn 0,778 và 0,774 là trên seed chọn lọc.
 - Mức khôi phục ở p = 0,35, không đổi khi chọn p khác (trung bình 39 giao dịch): không bảo vệ 100; DNA TabLeak 63,0, aware 65,0; DP TabLeak 52,1, aware 61,0; bản ghi cố định 66,7. Luận văn so sánh chính thức bằng aware (65,0 và 61,0). Bảo vệ là đo thực nghiệm, không phải bảo đảm hình thức như DP.
 - Dữ liệu: PaySim 6.362.620 giao dịch, gian lận 0,129%, chia phân tầng 65/15/20 rồi lấy 500.000 (325.000 / 75.000 / 100.000), không trùng giữa các tập, bộ chuẩn hoá học trên train. Ngưỡng chọn trên validation, F1 đo trên test.
-- Tự học một mình có F1 cao hơn DNA trên PaySim với 3 ngân hàng (RQ3 của luận văn).
+- Tự học một mình có F1 cao hơn DNA trên PaySim với 3 tổ chức (RQ3 của luận văn).
 
 ## Dữ liệu đã tính sẵn
 
