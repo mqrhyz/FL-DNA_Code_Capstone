@@ -1,0 +1,94 @@
+{
+  "criteria": {
+    "arms": {
+      "baf": "dnamut_r3_p0.55",
+      "ieee_cis": "dnamut_r3_p0.30",
+      "paysim": "dnamut_r3_p0.35"
+    },
+    "rule": "per dataset and K, paired F1 difference (11 selection seeds 321000-321010) of mutation at the protected p minus the stronger local baseline (higher mean of local training with Adam reset and with Adam kept); better / worse if two-sided p < 0.05, tie otherwise. Reported as the RQ3 result whatever it shows; the earlier p = 0.30 / 0.50 numbers are kept for comparison",
+    "written_before_runs": true
+  },
+  "rows": {
+    "baf_K10": {
+      "arm": "dnamut_r3_p0.55",
+      "diff": -0.0018743894475836736,
+      "f1": 0.2039232858931104,
+      "local": "adam",
+      "local_f1": 0.20579767534069404,
+      "p": 0.23668154802407218,
+      "verdict": "tie"
+    },
+    "baf_K20": {
+      "arm": "dnamut_r3_p0.55",
+      "diff": -2.6069638793656637e-05,
+      "f1": 0.19557688581748567,
+      "local": "adam",
+      "local_f1": 0.19560295545627931,
+      "p": 0.9863585940311674,
+      "verdict": "tie"
+    },
+    "baf_K3": {
+      "arm": "dnamut_r3_p0.55",
+      "diff": -0.010951134683219439,
+      "f1": 0.2071331230282249,
+      "local": "adam",
+      "local_f1": 0.21808425771144432,
+      "p": 0.1877737697945746,
+      "verdict": "tie"
+    },
+    "ieee_cis_K10": {
+      "arm": "dnamut_r3_p0.30",
+      "diff": -0.02545656465284774,
+      "f1": 0.25295459483088273,
+      "local": "reset",
+      "local_f1": 0.27841115948373046,
+      "p": 0.0008464130422940772,
+      "verdict": "worse"
+    },
+    "ieee_cis_K20": {
+      "arm": "dnamut_r3_p0.30",
+      "diff": -0.011042243128096046,
+      "f1": 0.2421917121804783,
+      "local": "reset",
+      "local_f1": 0.25323395530857434,
+      "p": 0.019338226446497644,
+      "verdict": "worse"
+    },
+    "ieee_cis_K3": {
+      "arm": "dnamut_r3_p0.30",
+      "diff": -0.06418762873622363,
+      "f1": 0.2703727731568812,
+      "local": "reset",
+      "local_f1": 0.3345604018931048,
+      "p": 8.199866257808166e-05,
+      "verdict": "worse"
+    },
+    "paysim_K10": {
+      "arm": "dnamut_r3_p0.35",
+      "diff": 0.026511293540786195,
+      "f1": 0.7281266162920872,
+      "local": "reset",
+      "local_f1": 0.7016153227513009,
+      "p": 0.00017713155899556893,
+      "verdict": "better"
+    },
+    "paysim_K20": {
+      "arm": "dnamut_r3_p0.35",
+      "diff": 0.0035902057711985676,
+      "f1": 0.680908471228851,
+      "local": "reset",
+      "local_f1": 0.6773182654576524,
+      "p": 0.643303383974232,
+      "verdict": "tie"
+    },
+    "paysim_K3": {
+      "arm": "dnamut_r3_p0.35",
+      "diff": -0.02455289663623134,
+      "f1": 0.749393273471322,
+      "local": "reset",
+      "local_f1": 0.7739461701075533,
+      "p": 5.1732183762684315e-05,
+      "verdict": "worse"
+    }
+  }
+}

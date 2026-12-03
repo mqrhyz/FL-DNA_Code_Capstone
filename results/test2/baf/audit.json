@@ -1,0 +1,33 @@
+{
+  "dataset": "baf",
+  "definition": "rows of the original test partition not selected by capped_parts",
+  "split_contract": "months0-4 train;5 validation;6-7 test",
+  "rows": 102506,
+  "frauds": 1439,
+  "fraud_rate": 0.014038202352821827,
+  "features": 58,
+  "original_test_rows": 205011,
+  "thesis_test_rows": 102505,
+  "thesis_test_frauds": 1439,
+  "checks": {
+    "raw_sha256_match": {
+      "datasets/baf/Base.csv": true
+    },
+    "selection_reproduced": true,
+    "saved_preprocessing_reproduces_test_x_max_abs_diff": 0.0,
+    "overlap_with_thesis_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "preprocessing": "artifacts/priority32_multidataset/prepared/baf/preprocessing.json",
+  "preprocessing_sha256": "64be52d0681b93a983ed1044b37de0413f7845310446c97e0dbacd725ebe44ce",
+  "files_sha256": {
+    "test2_x.npy": "e654992b380f984d7705d0266bfdcf9b64fbcbc19b759c177d4cdcc8c614b9f6",
+    "test2_y.npy": "d0f91543d5b8e936bd9926cdfd4991f3ebc144c8159508627dbdf424755f8589",
+    "test2_source_ids.npy": "2fdb1e0c42f0d661a9ddc6909f58b09d9bebab8a7e2e122442975cdb392edc22"
+  },
+  "seconds": 2.8,
+  "completed_at": "2026-12-01T14:33:10.272908+00:00"
+}

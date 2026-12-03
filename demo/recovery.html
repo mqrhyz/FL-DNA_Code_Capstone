@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thử khôi phục dữ liệu</title>
+<style>
+  /* Grafana light theme, same tokens as control.html */
+  :root {
+    --bg: #ffffff; --canvas: #f4f5f5; --text: #24292e; --muted: rgba(36, 41, 46, .62); --border: rgba(36, 41, 46, .14);
+    --primary: #3d71d9; --primary-hover: #2f5fc4; --danger: #d10e5c; --ok: #1a7f4b; --warn: #b35a00; --idle: #8e959c;
+    --ok-bg: rgba(26, 127, 75, .12); --bad-bg: rgba(209, 14, 92, .10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 400 13px/1.4 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { display: flex; flex-direction: column; gap: 10px; padding: 0 2px; }
+  .form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field > label { font-size: 12px; font-weight: 500; color: var(--muted); }
+  select { height: 32px; border: 1px solid var(--border); border-radius: 4px; padding: 0 8px; background: var(--bg); color: var(--text);
+    font: 500 13px Inter, Helvetica, Arial, sans-serif; min-width: 280px; }
+  .radio { display: inline-flex; padding: 2px; gap: 2px; background: var(--canvas); border: 1px solid var(--border); border-radius: 4px; height: 32px; }
+  .radio button { border: 0; background: transparent; color: var(--muted); padding: 0 12px; border-radius: 3px; font: 500 13px Inter, Helvetica, Arial, sans-serif; cursor: pointer; }
+  .radio button.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(24, 26, 27, .2); }
+  .slider { display: flex; align-items: center; gap: 10px; height: 32px; }
+  input[type=range] { width: 140px; accent-color: var(--primary); }
+  input[type=range]:disabled { opacity: .35; }
+  .num { min-width: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .actions { margin-left: auto; display: flex; gap: 8px; }
+  .btn { height: 32px; padding: 0 16px; border-radius: 4px; border: 1px solid transparent; font: 500 13px Inter, Helvetica, Arial, sans-serif; cursor: pointer; }
+  .btn.primary { background: var(--primary); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; min-height: 34px; border: 1px solid var(--border); border-radius: 4px; background: var(--canvas); }
+  .cell { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-right: 1px solid var(--border); white-space: nowrap; }
+  .cell:last-child { border-right: 0; }
+  .k { color: var(--muted); }
+  .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .led { width: 8px; height: 8px; border-radius: 50%; background: var(--idle); flex: none; }
+  .scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: var(--canvas); font-weight: 600; vertical-align: bottom; }
+  thead .sub { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  thead .score { display: block; font-size: 15px; }
+  td.ok { background: var(--ok-bg); color: var(--ok); }
+  td.bad { background: var(--bad-bg); color: var(--danger); }
+  td.lucky { background: transparent; color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok-bg); }
+  td.guess { color: var(--muted); }
+  td.guess.hit { color: var(--ok); }
+  td.guess.miss { color: var(--danger); }
+  thead .beat { display: block; font-size: 12px; font-weight: 600; color: var(--ok); }
+  td.wait { color: var(--muted); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .note { font-size: 12px; color: var(--muted); }
+  .err { color: var(--danger); font-size: 12px; white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="form">
+    <div class="field"><label for="target">Giao dịch thử nghiệm (39 giao dịch cố định của luận văn)</label><select id="target"></select></div>
+    <div class="field"><label>Cơ chế bảo vệ</label>
+      <div class="radio" id="mode"><button data-v="unprotected">Không bảo vệ</button><button data-v="dna" class="on">Đột biến DNA</button><button data-v="dp">Gaussian DP (ε = 5000)</button></div></div>
+    <div class="field"><label for="p">Xác suất đột biến p</label>
+      <div class="slider"><input type="range" id="p" min="0" max="0.7" step="0.05" value="0.35"><span class="num" id="pv">0,35</span></div></div>
+    <div class="actions"><button class="btn primary" id="go">Chạy khôi phục</button></div>
+  </div>
+  <div class="bar">
+    <div class="cell"><i class="led" id="led"></i><span class="v" id="state">Chưa chạy</span></div>
+    <div class="cell"><span class="k">Giao dịch</span><span class="v" id="rec">–</span></div>
+    <div class="cell"><span class="k">Cơ chế</span><span class="v" id="cfg">–</span></div>
+    <div class="cell"><span class="k">Thời gian</span><span class="v" id="time">–</span></div>
+    <div class="cell"><span class="k">Mốc đoán cố định</span><span class="v">66,7%</span></div>
+  </div>
+  <div class="scroll"><table id="tbl"></table></div>
+  <div class="note" id="note">Ô xanh đậm: thuộc tính khôi phục đúng theo tiêu chí TabLeak (loại giao dịch trùng khớp, số liệu lệch không quá 0,319 độ lệch chuẩn của tập train) mà đoán mò thì sai. Ô viền xanh nhạt: đúng, nhưng đoán mò bằng trung bình train cũng đúng, nên không cho thấy gì về khôi phục. Ô đỏ: sai.
+    Cột Ratio là ước lượng chuẩn như trong luận văn; ước lượng bình phương tối thiểu ghi ở tiêu đề. Đoán mò bằng trung bình train đạt trung bình 68,9% trên 39 giao dịch; mốc 66,7% là mốc đoán cố định của luận văn.
+    Độ lệch chuẩn của số tiền và số dư rất lớn vì PaySim có một số ít giao dịch cực lớn, nên khoảng cho phép rộng hơn nhiều so với một giao dịch điển hình.
+    Kết quả của một giao dịch dao động mạnh; số trong luận văn là trung bình 39 giao dịch.</div>
+  <div class="err" id="err" hidden></div>
+</div>
+<script src="/i18n.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const P = I18N.pick, tr = I18N.tr;
+I18N.statics({ "Thử khôi phục dữ liệu": "Record recovery", "Giao dịch thử nghiệm (39 giao dịch cố định của luận văn)": "Test transaction (the thesis's 39 fixed transactions)",
+  "Cơ chế bảo vệ": "Protection", "Không bảo vệ": "Unprotected", "Đột biến DNA": "DNA mutation", "Xác suất đột biến p": "Mutation probability p",
+  "Chạy khôi phục": "Run recovery", "Chưa chạy": "Not started", "Giao dịch": "Transaction", "Cơ chế": "Protection", "Thời gian": "Elapsed",
+  "Mốc đoán cố định": "Fixed-guess baseline", "66,7%": "66.7%" });
+if (I18N.en) $("#note").textContent = "Solid green: feature recovered correctly under the TabLeak criterion (same transaction type, numbers within 0.319 train standard deviations) while the fixed guess is wrong. Light green outline: correct, but the train-mean guess is also correct, so it says nothing about recovery. Red: wrong. "
+  + "The Ratio column is the standard estimator, as in the thesis; the least-squares estimator is shown in its header. The train-mean guess scores 68.9% on average over the 39 transactions; 66.7% is the thesis's fixed-guess baseline. "
+  + "Amount and balance standard deviations are very large because PaySim has a few extremely large transactions, so the tolerance is much wider than a typical transaction. "
+  + "A single transaction varies a lot; the thesis reports the mean of 39 transactions.";
+const ui = { mode: "dna", p: 0.35, index: 0, busy: false, phase: "idle", touched: false };
+const MODE = { unprotected: P("Không bảo vệ", "Unprotected"), dna: P("Đột biến DNA", "DNA mutation"), dp: "Gaussian DP, ε = 5000" };
+const METHODS = [["ratio", "Ratio"], ["tableak", "TabLeak"], ["aware", "Aware"]];
+const dec = (x, d = 1) => I18N.dec(x, d);
+const clock = (t) => { t = Math.round(t); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
+const fmt = (v) => {
+  if (typeof v === "string") return tr(v);
+  if (v == null || !Number.isFinite(v)) return "–";
+  return Math.abs(v) >= 100 ? Math.round(v).toLocaleString(I18N.locale) : v.toLocaleString(I18N.locale, { maximumFractionDigits: 2 });
+};
+
+document.querySelectorAll("#mode button").forEach((b) => (b.onclick = () => { ui.mode = b.dataset.v; ui.touched = true; draw(); }));
+$("#p").oninput = (e) => { ui.p = Number(e.target.value); ui.touched = true; draw(); };
+$("#target").onchange = (e) => { ui.index = Number(e.target.value); ui.touched = true; };
+
+function draw() {
+  document.querySelectorAll("#mode button").forEach((b) => b.classList.toggle("on", b.dataset.v === ui.mode));
+  $("#p").disabled = ui.mode !== "dna";
+  $("#p").value = ui.p; $("#pv").textContent = dec(ui.p, 2);
+  $("#go").disabled = ui.busy || ui.phase === "running";
+  $("#go").textContent = ui.phase === "running" ? P("Đang chạy…", "Running…") : P("Chạy khôi phục", "Run recovery");
+}
+
+function head(s, key, name) {
+  const st = s.steps ? s.steps[key] : null;
+  let score = "", sub = "";
+  if (!st) sub = "";
+  else if (st.status === "na") sub = P("không áp dụng: không có nhiễu", "not applicable: no noise");
+  else if (st.status === "running") sub = P("đang chạy…", "running…");
+  else if (st.score == null) sub = P("không khôi phục được", "nothing recovered");
+  else {
+    score = `<span class="score">${dec(st.score)}%</span>`;
+    sub = `${st.correct}/9 ${P("đúng", "correct")} · ${dec(st.seconds, 0)} s` + (st.variant ? ` · ${tr(st.variant)}` : "");
+    if (key === "ratio") sub += `<br>${P("bình phương tối thiểu", "least squares")} ${st.ls_score == null ? "–" : dec(st.ls_score) + "%"}`;
+    const g = s.fixed_guess;
+    if (g && st.rows) {
+      const beat = st.rows.filter((r, i) => r.ok && !g.rows[i].ok).length;
+      score += `<span class="beat">${P("hơn đoán mò", "beyond the guess")}: ${beat}/9</span>`;
+    }
+  }
+  return `<th>${name}${score}<span class="sub">${sub}</span></th>`;
+}
+
+function table(s) {
+  const truth = s.truth;
+  let h = `<thead><tr><th>${P("Thuộc tính", "Feature")}</th><th>${P("Giao dịch gốc", "Original transaction")}<span class="sub">` + (s.fraud ? P("gian lận", "fraud") : P("hợp lệ", "legitimate")) + "</span></th>" +
+    `<th>${P("Độ lệch chuẩn", "Standard deviation")}<span class="sub">${P("trên 325.000 giao dịch train", "over 325,000 train transactions")}</span></th>` +
+    `<th>${P("Sai số cho phép", "Tolerance")}<span class="sub">${P("= 0,319 × độ lệch chuẩn", "= 0.319 × standard deviation")}</span></th>`;
+  const g = s.fixed_guess;
+  if (g) h += `<th>${P("Đoán mò", "Fixed guess")}<span class="score">${dec(g.score)}%</span><span class="sub">${g.correct}/9 ${P("đúng", "correct")} · ${P("trung bình train,<br>không nhìn bản cập nhật", "train mean,<br>no update used")}</span></th>`;
+  METHODS.forEach(([k, n]) => (h += head(s, k, n)));
+  h += "</tr></thead><tbody>";
+  truth.forEach((row, i) => {
+    h += `<tr><td>${tr(row.label)}</td><td>${fmt(row.value)}</td><td class="wait">${row.sd == null ? "–" : fmt(row.sd)}</td><td class="wait">${row.tol == null ? P("phải trùng", "must match") : "± " + fmt(row.tol)}</td>`;
+    if (g) h += `<td class="guess ${g.rows[i].ok ? "hit" : "miss"}">${fmt(g.rows[i].value)}</td>`;
+    METHODS.forEach(([k]) => {
+      const st = s.steps[k];
+      if (!st || st.status !== "done" || !st.rows) h += `<td class="wait">${st && st.status === "na" ? "" : "–"}</td>`;
+      else { const r = st.rows[i]; h += `<td class="${!r.ok ? "bad" : g && g.rows[i].ok ? "lucky" : "ok"}">${fmt(r.value)}</td>`; }
+    });
+    h += "</tr>";
+  });
+  $("#tbl").innerHTML = h + "</tbody>";
+}
+
+function show(s) {
+  ui.phase = s.phase;
+  const c = s.config;
+  if (c && !ui.touched) { ui.mode = c.mode; ui.p = c.p; ui.index = c.index; $("#target").value = c.index; }
+  const label = { idle: [P("Chưa chạy", "Not started"), "var(--idle)"], running: [P("Đang khôi phục", "Recovering"), "var(--warn)"],
+    done: [P("Hoàn tất", "Finished"), "var(--ok)"], error: [P("Lỗi", "Error"), "var(--danger)"] }[s.phase];
+  $("#state").textContent = label[0]; $("#led").style.background = label[1];
+  $("#rec").textContent = c ? "#" + (c.index + 1) : "–";
+  $("#cfg").textContent = !c ? "–" : c.mode === "dna" ? `DNA · p = ${dec(c.p, 2)}` : MODE[c.mode];
+  $("#time").textContent = s.elapsed == null ? "–" : clock(s.elapsed);
+  if (s.truth) table(s); else $("#tbl").innerHTML = `<tbody><tr><td class="wait">${P("Chọn giao dịch và cơ chế rồi bấm Chạy khôi phục. Mỗi lượt mất khoảng 1 đến 2 phút.", "Choose a transaction and a protection, then press Run recovery. Each run takes about 1 to 2 minutes.")}</td></tr></tbody>`;
+  if (s.error) { $("#err").textContent = tr(s.error); $("#err").hidden = false; }
+  draw();
+}
+
+async function call() {
+  ui.busy = true; draw();
+  try {
+    const r = await fetch("/api/recovery/start", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ index: ui.index, mode: ui.mode, p: ui.p }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    ui.touched = false; $("#err").hidden = true; show(j);
+  } catch (e) { $("#err").textContent = P("Yêu cầu bị từ chối: ", "Request refused: ") + tr(e.message); $("#err").hidden = false; }
+  finally { ui.busy = false; draw(); }
+}
+$("#go").onclick = call;
+
+async function init() {
+  try {
+    const list = await (await fetch("/api/recovery/targets")).json();
+    $("#target").innerHTML = list.map((t) => `<option value="${t.index}">#${t.index + 1} · ${tr(t.type)} · ${fmt(t.amount)} · ${t.fraud ? P("gian lận", "fraud") : P("hợp lệ", "legitimate")}</option>`).join("");
+  } catch (e) { $("#err").textContent = P("Không tải được danh sách giao dịch", "Could not load the transaction list"); $("#err").hidden = false; }
+  poll();
+}
+
+async function poll() {
+  if (!document.hidden) {
+    try { show(await (await fetch("/api/recovery/status", { cache: "no-store" })).json()); }
+    catch (e) { $("#state").textContent = P("Mất kết nối backend", "Backend disconnected"); $("#led").style.background = "var(--danger)"; }
+  }
+  setTimeout(poll, ui.phase === "running" ? 1000 : 2500);
+}
+draw(); init();
+</script>
+</body>
+</html>

@@ -1,0 +1,2603 @@
+{
+ "uid": "fldna-main-en",
+ "title": "FL-DNA (English)",
+ "tags": [
+  "fl-dna",
+  "flower",
+  "federated-learning"
+ ],
+ "timezone": "browser",
+ "refresh": "2s",
+ "timepicker": {
+  "refresh_intervals": [
+   "2s",
+   "5s",
+   "10s",
+   "30s"
+  ]
+ },
+ "time": {
+  "from": "now-5m",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "graphTooltip": 1,
+ "panels": [
+  {
+   "id": 1,
+   "type": "text",
+   "title": "Training session control",
+   "description": "Start or stop the Flower federation (1 server, 3 organisations, gRPC 127.0.0.1:8080). p is the probability that each A/T/G/C letter of an update is mutated before it is sent; DNA mutation only.",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 5
+   },
+   "options": {
+    "mode": "html",
+    "content": "<iframe src=\"http://localhost:8501/control?lang=en\" style=\"width:100%;height:100%;border:0;display:block\" title=\"Training session control\"></iframe>"
+   }
+  },
+  {
+   "id": 2,
+   "type": "row",
+   "title": "Training federation · raw data never leaves an organisation, only model updates are sent",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 5,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Node status",
+   "description": "The Flower server and 3 organisation clients, each node a separate process. A node exits on its own after the last round.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 6,
+    "w": 7,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_node_status",
+     "legendFormat": "{{node}}",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "Not started",
+         "color": "#8E959C"
+        },
+        "1": {
+         "text": "Running",
+         "color": "#1A7F4B"
+        },
+        "2": {
+         "text": "Finished",
+         "color": "#3D71D9"
+        },
+        "3": {
+         "text": "Stopped",
+         "color": "#B35A00"
+        }
+       }
+      }
+     ],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#24292E",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "server"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "server"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "bank1"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "organisation 1"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "bank2"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "organisation 2"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "bank3"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "organisation 3"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "background",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value_and_name",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Run",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 7,
+    "y": 6,
+    "w": 2,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_run_id",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#24292E",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Round",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 9,
+    "y": 6,
+    "w": 3,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_round",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#3D71D9",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Elapsed",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 6,
+    "w": 3,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_run_elapsed_seconds",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dthms",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#24292E",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "Packets",
+   "description": "The server checks every update it receives: only 12,161 float32 values with the exact shapes of the model tensors (48,644 bytes), plus 2 extra fields (organisation id and loss) and the number of transactions used for FedAvg weighting. No field carries a transaction. A packet that does not match is counted as invalid.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 15,
+    "y": 6,
+    "w": 3,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_server_packets_total{result=\"ok\"}",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(fldna_server_packets_total)",
+     "legendFormat": "",
+     "refId": "B",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#1A7F4B",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "received"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "valid"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value_and_name",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "Updates",
+   "description": "Total updates received by the server (3 organisations × rounds).",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 6,
+    "w": 3,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(fldna_bank_updates_total)",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#24292E",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 9,
+   "type": "stat",
+   "title": "Protection",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 21,
+    "y": 6,
+    "w": 3,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_protection_info and (timestamp(fldna_protection_info) > time() - 6)",
+     "legendFormat": "{{label_en}}",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#24292E",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "name",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 10,
+   "type": "row",
+   "title": "Detection performance · test set of 100,000 transactions, 129 frauds",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 10,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 11,
+   "type": "stat",
+   "title": "Recall",
+   "description": "Share of fraudulent transactions detected (TP / 129), mean of the 3 organisations.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 11,
+    "w": 4,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(fldna_bank_frauds_caught) / sum(fldna_bank_test_frauds)",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#1A7F4B",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 12,
+   "type": "stat",
+   "title": "False alarms (FP)",
+   "description": "Legitimate transactions flagged as fraud, out of 99,871 legitimate ones, mean of the 3 organisations.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 11,
+    "w": 4,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "avg(fldna_bank_false_alarms)",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#B35A00",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 13,
+   "type": "stat",
+   "title": "F1-score",
+   "description": "Harmonic mean of precision and recall, mean of the 3 organisations, evaluated after every round.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 11,
+    "w": 4,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_mean_f1",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#3D71D9",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 3
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "F1-score over time",
+   "description": "Each run is its own series. Dashed lines: test F1, mean of the 3 organisations and 11 fresh seeds (321100 to 321110), read from results/thesis_runs/range/fresh. DNA 0.744 (Table RQ2); local training 0.771 (the thesis prints 0.774 on selected seeds). A demo run is a single run, so it can differ by a few thousandths.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 11,
+    "w": 12,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_run_mean_f1",
+     "legendFormat": "{{label_en}}",
+     "refId": "A",
+     "instant": false,
+     "range": true,
+     "format": "time_series"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_f1{method=\"dna\"}",
+     "legendFormat": "Reference: DNA mutation",
+     "refId": "B",
+     "instant": false,
+     "range": true,
+     "format": "time_series"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_f1{method=\"local\"}",
+     "legendFormat": "Reference: local training",
+     "refId": "C",
+     "instant": false,
+     "range": true,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "never",
+      "spanNulls": false,
+      "drawStyle": "line",
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      }
+     },
+     "color": {
+      "mode": "palette-classic"
+     },
+     "min": 0.4,
+     "max": 0.85
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reference: DNA mutation"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#1A7F4B"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reference: local training"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8E959C"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reference: DNA mutation"
+      },
+      "properties": [
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Reference: local training"
+      },
+      "properties": [
+       {
+        "id": "custom.lineStyle",
+        "value": {
+         "fill": "dash",
+         "dash": [
+          6,
+          6
+         ]
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 15,
+   "type": "row",
+   "title": "Privacy evaluation · TabLeak, 39 test transactions (thesis results)",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 18,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 16,
+   "type": "bargauge",
+   "title": "Feature recovery rate (↓ better)",
+   "description": "Share of features the server recovers correctly from one update, mean of 39 fixed transactions (batch 1). TabLeak: the original estimator. Aware: a version that knows the protection mechanism, taking the highest score; the thesis compares on this number (DNA 65.0, DP 61.0). Fixed record: one train-set mean/mode record, no update used (66.7). DNA mutation at p = 0.35, unchanged when p is adjusted. Values read from result files, see Data sources.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_recovery_percent",
+     "legendFormat": "{{method}} {{variant}}",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_guess_percent",
+     "legendFormat": "Fixed record",
+     "refId": "B",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "decimals": 1,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3D71D9"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "unprotected plain"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Unprotected"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D10E5C"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "dna plain"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "DNA mutation · TabLeak"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#1A7F4B"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "dna aware"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "DNA mutation · aware"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#1A7F4B"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "dp plain"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Gaussian DP · TabLeak"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7B4FBF"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "dp aware"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Gaussian DP · aware"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#7B4FBF"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Fixed record"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Fixed record"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8E959C"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "basic",
+    "showUnfilled": true,
+    "valueMode": "color",
+    "namePlacement": "left",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   }
+  },
+  {
+   "id": 17,
+   "type": "table",
+   "title": "Method comparison",
+   "description": "PaySim, 3 organisations. F1: mean of the 3 organisations and 11 fresh seeds. Recovery: mean of 39 transactions. Local training sends no update, so it has no recovery value. The thesis does not print plain TabLeak for DP. The protection of DNA mutation is measured empirically, not a formal guarantee like DP.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 19,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_f1",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_recovery_percent{variant=\"plain\"}",
+     "legendFormat": "",
+     "refId": "B",
+     "instant": true,
+     "range": false,
+     "format": "table"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_ref_recovery_percent{variant=\"aware\"}",
+     "legendFormat": "",
+     "refId": "C",
+     "instant": true,
+     "range": false,
+     "format": "table"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "joinByField",
+     "options": {
+      "byField": "method",
+      "mode": "outer"
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "Time 1": true,
+       "Time 2": true,
+       "Time 3": true,
+       "__name__": true,
+       "__name__ 1": true,
+       "__name__ 2": true,
+       "__name__ 3": true,
+       "instance": true,
+       "instance 1": true,
+       "instance 2": true,
+       "instance 3": true,
+       "job": true,
+       "job 1": true,
+       "job 2": true,
+       "job 3": true,
+       "variant": true,
+       "variant 1": true,
+       "variant 2": true,
+       "variant 3": true,
+       "system": true,
+       "system 1": true,
+       "system 2": true,
+       "system 3": true
+      },
+      "indexByName": {
+       "method": 0,
+       "Value #A": 1,
+       "Value #B": 2,
+       "Value #C": 3
+      },
+      "renameByName": {
+       "method": "Method",
+       "Value #A": "F1 (11 seed)",
+       "Value #B": "TabLeak (%)",
+       "Value #C": "Aware (%)"
+      }
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "minWidth": 80,
+      "cellOptions": {
+       "type": "auto"
+      }
+     },
+     "noValue": "–"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Method"
+      },
+      "properties": [
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "unprotected": {
+            "text": "Unprotected"
+           },
+           "dna": {
+            "text": "DNA mutation (p = 0.35)"
+           },
+           "dp": {
+            "text": "Gaussian DP"
+           },
+           "local": {
+            "text": "Local training"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "custom.width",
+        "value": 190
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "F1 (11 seed)"
+      },
+      "properties": [
+       {
+        "id": "decimals",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": ".*\\(%\\)"
+      },
+      "properties": [
+       {
+        "id": "decimals",
+        "value": 1
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "special",
+          "options": {
+           "match": "null",
+           "result": {
+            "text": "–"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "md",
+    "footer": {
+     "show": false
+    }
+   }
+  },
+  {
+   "id": 18,
+   "type": "row",
+   "title": "Protection–utility trade-off · all 3 datasets, every p and ε (thesis results)",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 28,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 19,
+   "type": "text",
+   "title": "Choosing the protection level and comparing with Gaussian DP",
+   "description": "Each point is one DNA mutation p or one Gaussian DP ε, measured on the 39 fixed transactions with F1 from the parameter-selection seeds. The selected p is the smallest level passing all four recovery thresholds (guess + 5). The official comparison with DP is re-run on 11 fresh seeds (Table RQ2) and re-checked on test 2. Values read from ptune_summary.json, dpfine_summary.json, final_summary.json and results/test2/rerun/summary.json.",
+   "gridPos": {
+    "x": 0,
+    "y": 29,
+    "w": 24,
+    "h": 21
+   },
+   "options": {
+    "mode": "html",
+    "content": "<iframe src=\"http://localhost:8501/tradeoff?lang=en\" style=\"width:100%;height:100%;border:0;display:block\" title=\"Protection–utility trade-off\"></iframe>"
+   }
+  },
+  {
+   "id": 20,
+   "type": "row",
+   "title": "Datasets · thesis train, validation, test and the new test 2",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 50,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 21,
+   "type": "text",
+   "title": "Data split and raw transaction samples",
+   "description": "Row and fraud counts computed from the exact row ids the thesis saved. Test 2 is the rest of the original test block that the thesis did not sample, never used for training, threshold or parameter selection. Click a card to see raw transactions of that split. Run button: live scoring with the 4 demo models (PaySim) or a replay of 11 seeds from saved risk scores. The English/Tiếng Việt button switches the language of the whole dashboard. Results table: 11 fresh seeds, same training code as the thesis (experiments/extra_test2_rerun.py).",
+   "gridPos": {
+    "x": 0,
+    "y": 51,
+    "w": 24,
+    "h": 48
+   },
+   "options": {
+    "mode": "html",
+    "content": "<iframe src=\"http://localhost:8501/data?lang=en\" style=\"width:100%;height:100%;border:0;display:block\" title=\"Datasets\"></iframe>"
+   }
+  },
+  {
+   "id": 22,
+   "type": "row",
+   "title": "Random transactions · drawn from test 2, scored live by the models",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 99,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 23,
+   "type": "text",
+   "title": "Draw random transactions for the models to score",
+   "description": "Uniform random draw from PaySim test 2 (1,172,525 never-used transactions), no forced fraud ratio, or score one transaction by its row number in the raw file. The four demo models score on click, each with the threshold chosen on validation. True labels appear only when Show answers is on.",
+   "gridPos": {
+    "x": 0,
+    "y": 100,
+    "w": 24,
+    "h": 18
+   },
+   "options": {
+    "mode": "html",
+    "content": "<iframe src=\"http://localhost:8501/quiz?lang=en\" style=\"width:100%;height:100%;border:0;display:block\" title=\"Random transactions\"></iframe>"
+   }
+  },
+  {
+   "id": 24,
+   "type": "row",
+   "title": "Record recovery · one transaction, run live with the thesis code",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 118,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 25,
+   "type": "text",
+   "title": "Recover one transaction from an update",
+   "description": "The server receives an update computed from exactly 1 transaction (batch 1, known label, seeded initialisation), the easiest case for recovery. Ratio: divides the first-layer gradients; the column is the standard estimator, as in the thesis, and the least-squares estimator is shown in its header. TabLeak: searches for the transaction whose gradient matches best, same seeds as the thesis. Aware: the server knows the protection mechanism and takes the highest of plain TabLeak, James–Stein shrinkage and posterior decoding for DNA mutation. The Fixed guess column is the train mean scored with the same criterion; only solid green cells (correct where the guess is wrong) are real recovery. A single transaction varies a lot; the Privacy evaluation row shows the mean of 39 transactions.",
+   "gridPos": {
+    "x": 0,
+    "y": 119,
+    "w": 24,
+    "h": 17
+   },
+   "options": {
+    "mode": "html",
+    "content": "<iframe src=\"http://localhost:8501/recovery?lang=en\" style=\"width:100%;height:100%;border:0;display:block\" title=\"Recover one transaction\"></iframe>"
+   }
+  },
+  {
+   "id": 26,
+   "type": "row",
+   "title": "Transaction monitoring · organisation 1 model",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 136,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 27,
+   "type": "gauge",
+   "title": "Replay progress",
+   "description": "Replays the whole test set (100,000 transactions, 129 frauds, unused in training) in file order, about 50 transactions/second, through the organisation 1 model of the latest Flower run with the threshold chosen on validation. Counters reset when the model changes or a replay pass ends.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 137,
+    "w": 4,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "fldna_screening_position / fldna_screening_rows",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "min": 0,
+     "max": 1,
+     "decimals": 1,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#3D71D9",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showThresholdMarkers": false,
+    "showThresholdLabels": false
+   }
+  },
+  {
+   "id": 28,
+   "type": "stat",
+   "title": "Correct blocks (TP)",
+   "description": "Replays the whole test set (100,000 transactions, 129 frauds, unused in training) in file order, about 50 transactions/second, through the organisation 1 model of the latest Flower run with the threshold chosen on validation. Counters reset when the model changes or a replay pass ends.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 137,
+    "w": 4,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(fldna_screened_transactions_total{decision=\"block\",truth=\"fraud\"})",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#1A7F4B",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 29,
+   "type": "stat",
+   "title": "Missed (FN)",
+   "description": "Replays the whole test set (100,000 transactions, 129 frauds, unused in training) in file order, about 50 transactions/second, through the organisation 1 model of the latest Flower run with the threshold chosen on validation. Counters reset when the model changes or a replay pass ends.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 137,
+    "w": 4,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(fldna_screened_transactions_total{decision=\"pass\",truth=\"fraud\"})",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#B35A00",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 30,
+   "type": "stat",
+   "title": "Wrong blocks (FP)",
+   "description": "Replays the whole test set (100,000 transactions, 129 frauds, unused in training) in file order, about 50 transactions/second, through the organisation 1 model of the latest Flower run with the threshold chosen on validation. Counters reset when the model changes or a replay pass ends.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 137,
+    "w": 4,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(fldna_screened_transactions_total{decision=\"block\",truth=\"legit\"})",
+     "legendFormat": "",
+     "refId": "A",
+     "instant": true,
+     "range": false,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "noValue": "–",
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#D10E5C",
+        "value": null
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "auto",
+    "textMode": "value",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "id": 31,
+   "type": "timeseries",
+   "title": "Decisions / minute",
+   "description": "Replays the whole test set (100,000 transactions, 129 frauds, unused in training) in file order, about 50 transactions/second, through the organisation 1 model of the latest Flower run with the threshold chosen on validation. Counters reset when the model changes or a replay pass ends.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "fldna-prom"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 137,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(increase(fldna_screened_transactions_total{decision=\"block\",truth=\"fraud\"}[1m]))",
+     "legendFormat": "TP",
+     "refId": "A",
+     "instant": false,
+     "range": true,
+     "format": "time_series"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(increase(fldna_screened_transactions_total{decision=\"pass\",truth=\"fraud\"}[1m]))",
+     "legendFormat": "FN",
+     "refId": "B",
+     "instant": false,
+     "range": true,
+     "format": "time_series"
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "expr": "sum(increase(fldna_screened_transactions_total{decision=\"block\",truth=\"legit\"}[1m]))",
+     "legendFormat": "FP",
+     "refId": "C",
+     "instant": false,
+     "range": true,
+     "format": "time_series"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 10,
+      "showPoints": "never",
+      "spanNulls": false,
+      "drawStyle": "line",
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      }
+     },
+     "color": {
+      "mode": "palette-classic"
+     },
+     "min": 0
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "TP"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#1A7F4B"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "FN"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#B35A00"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "FP"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D10E5C"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "type": "row",
+   "title": "Data sources",
+   "collapsed": true,
+   "gridPos": {
+    "x": 0,
+    "y": 143,
+    "w": 24,
+    "h": 1
+   },
+   "panels": [
+    {
+     "id": 32,
+     "type": "stat",
+     "title": "Data SHA-256",
+     "description": "At start-up the backend re-hashes the 11 prepared files (train/validation/test, scaler) with SHA-256 and compares them with results/prepared_data/prepared/paysim/audit.json. PaySim 6,362,620 transactions, 0.129% fraud; stratified 65/15/20 split, then 500,000 sampled; the scaler is fitted on train only; no transaction appears in two splits.",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 0,
+      "y": 144,
+      "w": 4,
+      "h": 9
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_dataset_check_info and (timestamp(fldna_dataset_check_info) > time() - 6)",
+       "legendFormat": "{{label_en}}",
+       "refId": "A",
+       "instant": true,
+       "range": false,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "none",
+       "noValue": "–",
+       "color": {
+        "mode": "thresholds"
+       },
+       "mappings": [],
+       "thresholds": {
+        "mode": "absolute",
+        "steps": [
+         {
+          "color": "#1A7F4B",
+          "value": null
+         }
+        ]
+       }
+      },
+      "overrides": []
+     },
+     "options": {
+      "reduceOptions": {
+       "calcs": [
+        "lastNotNull"
+       ],
+       "fields": "",
+       "values": false
+      },
+      "colorMode": "value",
+      "graphMode": "none",
+      "justifyMode": "auto",
+      "textMode": "name",
+      "orientation": "auto",
+      "wideLayout": true,
+      "showPercentChange": false
+     }
+    },
+    {
+     "id": 33,
+     "type": "table",
+     "title": "Data sources",
+     "description": "Every reference number on the dashboard is read and recomputed from result files by the backend at start-up, never typed in. The Thesis column is the number printed in main_capstone.tex, for comparison.",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 4,
+      "y": 144,
+      "w": 20,
+      "h": 9
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_reference_info",
+       "legendFormat": "",
+       "refId": "A",
+       "instant": true,
+       "range": false,
+       "format": "table"
+      }
+     ],
+     "transformations": [
+      {
+       "id": "sortBy",
+       "options": {
+        "sort": [
+         {
+          "field": "idx"
+         }
+        ]
+       }
+      },
+      {
+       "id": "organize",
+       "options": {
+        "excludeByName": {
+         "Time": true,
+         "__name__": true,
+         "instance": true,
+         "job": true,
+         "Value": true,
+         "idx": true,
+         "system": true,
+         "metric": true,
+         "shown": true,
+         "field": true,
+         "thesis": true
+        },
+        "indexByName": {
+         "metric_en": 0,
+         "shown_en": 1,
+         "thesis_en": 2,
+         "file": 3,
+         "field_en": 4
+        },
+        "renameByName": {
+         "metric_en": "Metric",
+         "shown_en": "Value",
+         "thesis_en": "Thesis",
+         "file": "File",
+         "field_en": "Field"
+        }
+       }
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "custom": {
+        "align": "auto",
+        "cellOptions": {
+         "type": "auto"
+        },
+        "inspect": true
+       },
+       "noValue": "–"
+      },
+      "overrides": [
+       {
+        "matcher": {
+         "id": "byName",
+         "options": "Metric"
+        },
+        "properties": [
+         {
+          "id": "custom.width",
+          "value": 270
+         }
+        ]
+       },
+       {
+        "matcher": {
+         "id": "byName",
+         "options": "Value"
+        },
+        "properties": [
+         {
+          "id": "custom.width",
+          "value": 150
+         }
+        ]
+       },
+       {
+        "matcher": {
+         "id": "byName",
+         "options": "Thesis"
+        },
+        "properties": [
+         {
+          "id": "custom.width",
+          "value": 260
+         }
+        ]
+       }
+      ]
+     },
+     "options": {
+      "showHeader": true,
+      "cellHeight": "sm",
+      "footer": {
+       "show": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "type": "row",
+   "title": "Technical details",
+   "collapsed": true,
+   "gridPos": {
+    "x": 0,
+    "y": 144,
+    "w": 24,
+    "h": 1
+   },
+   "panels": [
+    {
+     "id": 35,
+     "type": "timeseries",
+     "title": "F1-score per organisation",
+     "description": "",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 0,
+      "y": 145,
+      "w": 8,
+      "h": 7
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_bank_f1",
+       "legendFormat": "organisation {{bank}}",
+       "refId": "A",
+       "instant": false,
+       "range": true,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "none",
+       "custom": {
+        "lineWidth": 2,
+        "fillOpacity": 0,
+        "showPoints": "never",
+        "spanNulls": false,
+        "drawStyle": "line",
+        "stacking": {
+         "mode": "none",
+         "group": "A"
+        }
+       },
+       "color": {
+        "mode": "palette-classic"
+       },
+       "min": 0.4,
+       "max": 0.85
+      },
+      "overrides": [
+       {
+        "matcher": {
+         "id": "byName",
+         "options": "organisation 1"
+        },
+        "properties": [
+         {
+          "id": "color",
+          "value": {
+           "mode": "fixed",
+           "fixedColor": "#1A7F4B"
+          }
+         }
+        ]
+       },
+       {
+        "matcher": {
+         "id": "byName",
+         "options": "organisation 2"
+        },
+        "properties": [
+         {
+          "id": "color",
+          "value": {
+           "mode": "fixed",
+           "fixedColor": "#3D71D9"
+          }
+         }
+        ]
+       },
+       {
+        "matcher": {
+         "id": "byName",
+         "options": "organisation 3"
+        },
+        "properties": [
+         {
+          "id": "color",
+          "value": {
+           "mode": "fixed",
+           "fixedColor": "#7B4FBF"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "options": {
+      "legend": {
+       "displayMode": "list",
+       "placement": "bottom",
+       "showLegend": true
+      },
+      "tooltip": {
+       "mode": "multi"
+      }
+     }
+    },
+    {
+     "id": 36,
+     "type": "timeseries",
+     "title": "Mutated nucleotide rate",
+     "description": "Measured on every update sent. Zero for Gaussian DP and unprotected.",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 8,
+      "y": 145,
+      "w": 8,
+      "h": 7
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_bank_mutated_ratio",
+       "legendFormat": "organisation {{bank}}",
+       "refId": "A",
+       "instant": false,
+       "range": true,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "percentunit",
+       "custom": {
+        "lineWidth": 2,
+        "fillOpacity": 0,
+        "showPoints": "never",
+        "spanNulls": false,
+        "drawStyle": "line",
+        "stacking": {
+         "mode": "none",
+         "group": "A"
+        }
+       },
+       "color": {
+        "mode": "palette-classic"
+       },
+       "min": 0,
+       "max": 0.75
+      },
+      "overrides": []
+     },
+     "options": {
+      "legend": {
+       "displayMode": "list",
+       "placement": "bottom",
+       "showLegend": true
+      },
+      "tooltip": {
+       "mode": "multi"
+      }
+     }
+    },
+    {
+     "id": 37,
+     "type": "timeseries",
+     "title": "Training loss",
+     "description": "",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 16,
+      "y": 145,
+      "w": 8,
+      "h": 7
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_bank_loss",
+       "legendFormat": "organisation {{bank}}",
+       "refId": "A",
+       "instant": false,
+       "range": true,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "none",
+       "custom": {
+        "lineWidth": 2,
+        "fillOpacity": 0,
+        "showPoints": "never",
+        "spanNulls": false,
+        "drawStyle": "line",
+        "stacking": {
+         "mode": "none",
+         "group": "A"
+        }
+       },
+       "color": {
+        "mode": "palette-classic"
+       }
+      },
+      "overrides": []
+     },
+     "options": {
+      "legend": {
+       "displayMode": "list",
+       "placement": "bottom",
+       "showLegend": true
+      },
+      "tooltip": {
+       "mode": "multi"
+      }
+     }
+    },
+    {
+     "id": 38,
+     "type": "timeseries",
+     "title": "Uplink bandwidth",
+     "description": "",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 0,
+      "y": 152,
+      "w": 8,
+      "h": 7
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "rate(fldna_bank_update_bytes_total[20s])",
+       "legendFormat": "organisation {{bank}}",
+       "refId": "A",
+       "instant": false,
+       "range": true,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "Bps",
+       "custom": {
+        "lineWidth": 2,
+        "fillOpacity": 15,
+        "showPoints": "never",
+        "spanNulls": false,
+        "drawStyle": "line",
+        "stacking": {
+         "mode": "normal",
+         "group": "A"
+        }
+       },
+       "color": {
+        "mode": "palette-classic"
+       }
+      },
+      "overrides": []
+     },
+     "options": {
+      "legend": {
+       "displayMode": "list",
+       "placement": "bottom",
+       "showLegend": true
+      },
+      "tooltip": {
+       "mode": "multi"
+      }
+     }
+    },
+    {
+     "id": 39,
+     "type": "timeseries",
+     "title": "Round duration",
+     "description": "",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 8,
+      "y": 152,
+      "w": 8,
+      "h": 7
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_round_duration_seconds",
+       "legendFormat": "round",
+       "refId": "A",
+       "instant": false,
+       "range": true,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "s",
+       "custom": {
+        "lineWidth": 2,
+        "fillOpacity": 0,
+        "showPoints": "never",
+        "spanNulls": false,
+        "drawStyle": "line",
+        "stacking": {
+         "mode": "none",
+         "group": "A"
+        }
+       },
+       "color": {
+        "mode": "palette-classic"
+       }
+      },
+      "overrides": []
+     },
+     "options": {
+      "legend": {
+       "displayMode": "list",
+       "placement": "bottom",
+       "showLegend": true
+      },
+      "tooltip": {
+       "mode": "multi"
+      }
+     }
+    },
+    {
+     "id": 40,
+     "type": "timeseries",
+     "title": "Transaction risk score",
+     "description": "",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "fldna-prom"
+     },
+     "gridPos": {
+      "x": 16,
+      "y": 152,
+      "w": 8,
+      "h": 7
+     },
+     "targets": [
+      {
+       "datasource": {
+        "type": "prometheus",
+        "uid": "fldna-prom"
+       },
+       "expr": "fldna_screening_last_risk",
+       "legendFormat": "risk",
+       "refId": "A",
+       "instant": false,
+       "range": true,
+       "format": "time_series"
+      }
+     ],
+     "fieldConfig": {
+      "defaults": {
+       "unit": "percentunit",
+       "custom": {
+        "lineWidth": 2,
+        "fillOpacity": 0,
+        "showPoints": "never",
+        "spanNulls": false,
+        "drawStyle": "bars",
+        "stacking": {
+         "mode": "none",
+         "group": "A"
+        }
+       },
+       "color": {
+        "mode": "palette-classic"
+       },
+       "min": 0,
+       "max": 1
+      },
+      "overrides": []
+     },
+     "options": {
+      "legend": {
+       "displayMode": "list",
+       "placement": "bottom",
+       "showLegend": true
+      },
+      "tooltip": {
+       "mode": "multi"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "annotations": {
+  "list": [
+   {
+    "builtIn": 1,
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "enable": true,
+    "hide": true,
+    "iconColor": "rgba(0, 211, 255, 1)",
+    "name": "Annotations & Alerts",
+    "type": "dashboard"
+   },
+   {
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fldna-prom"
+    },
+    "enable": true,
+    "name": "Run start",
+    "iconColor": "#8E959C",
+    "step": "2s",
+    "expr": "changes(fldna_run_id[4s]) > 0",
+    "titleFormat": "New run started",
+    "textFormat": ""
+   }
+  ]
+ },
+ "links": [
+  {
+   "title": "Tiếng Việt",
+   "type": "link",
+   "url": "/d/fldna-main",
+   "keepTime": true,
+   "includeVars": false,
+   "targetBlank": false,
+   "icon": "doc",
+   "tooltip": "Đổi ngôn ngữ / Switch language",
+   "asDropdown": false,
+   "tags": []
+  }
+ ]
+}

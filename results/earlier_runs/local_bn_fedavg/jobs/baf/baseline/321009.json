@@ -1,0 +1,184 @@
+{
+  "artifact_sha256": {
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/client0_test_probabilities.npy": "3846b1526a3435f1a1a9f9de0c1f1b33a49dc158eaab13ae1ab7cc322bee4810",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/client0_validation_probabilities.npy": "4b2ec3f1195df73831a005cc7e6fd1c451c256eb549b5dc7f43dddeb13004a91",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/client1_test_probabilities.npy": "fea690865be9476fe135c8edea66cad219f40be0d71f9b79fd71b7de84fe27c3",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/client1_validation_probabilities.npy": "2f3142304fe2178e78c258a37915d6c627b429e592af4c548e203997bd684ec1",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/client2_test_probabilities.npy": "1a5c19b2fe0a00351d387227649b0a77918acca261b28c5f9f0aca81308bf217",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/client2_validation_probabilities.npy": "7d783df9a4b783885062c3af3b05dfdb1831be8a40ca9c662e797cc1b577fc58",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/final_checkpoint.pt": "d181f341a418c457cdd9d37dd960b619b49e7ae57422a9752d0626414fa246bf",
+    "jobs/baf/baseline/321009.attempt_1791012453726136000/rounds.jsonl": "549d59f79ed14bcec8073bd4e2a423afd880184c6e1e857023c10fcbc105c7ad"
+  },
+  "bn_keys": [
+    "network.1.bias",
+    "network.1.num_batches_tracked",
+    "network.1.running_mean",
+    "network.1.running_var",
+    "network.1.weight",
+    "network.5.bias",
+    "network.5.num_batches_tracked",
+    "network.5.running_mean",
+    "network.5.running_var",
+    "network.5.weight",
+    "network.9.bias",
+    "network.9.num_batches_tracked",
+    "network.9.running_mean",
+    "network.9.running_var",
+    "network.9.weight"
+  ],
+  "client_fraud_counts": [
+    1124,
+    1123,
+    1123
+  ],
+  "client_rows": [
+    119692,
+    114440,
+    103701
+  ],
+  "clients": [
+    {
+      "bn_minima": {
+        "network.1": 1.2717185020446777,
+        "network.5": 0.2428324669599533,
+        "network.9": 0.44151994585990906
+      },
+      "client": 0,
+      "test": {
+        "auc_roc": 0.8735840877180457,
+        "f1": 0.22532188841201717,
+        "fraud_rate": 0.014038339257240295,
+        "pr_auc": 0.160255989153185,
+        "rows": 102505
+      },
+      "threshold": 0.544,
+      "validation": {
+        "auc_roc": 0.880173217477979,
+        "f1": 0.23252858958068615,
+        "fraud_rate": 0.011833327822387218,
+        "pr_auc": 0.13953122619960195,
+        "rows": 59662
+      }
+    },
+    {
+      "bn_minima": {
+        "network.1": 1.2871029376983643,
+        "network.5": 0.3166750967502594,
+        "network.9": 0.2348087877035141
+      },
+      "client": 1,
+      "test": {
+        "auc_roc": 0.8676396376269,
+        "f1": 0.2270003524850194,
+        "fraud_rate": 0.014038339257240295,
+        "pr_auc": 0.15900234756731374,
+        "rows": 102505
+      },
+      "threshold": 0.493,
+      "validation": {
+        "auc_roc": 0.874912067711898,
+        "f1": 0.23115577889447236,
+        "fraud_rate": 0.011833327822387218,
+        "pr_auc": 0.13802264498587422,
+        "rows": 59662
+      }
+    },
+    {
+      "bn_minima": {
+        "network.1": 1.092152714729309,
+        "network.5": 0.2570020258426666,
+        "network.9": 0.5824440717697144
+      },
+      "client": 2,
+      "test": {
+        "auc_roc": 0.8714040915914187,
+        "f1": 0.23130193905817173,
+        "fraud_rate": 0.014038339257240295,
+        "pr_auc": 0.16024244521632114,
+        "rows": 102505
+      },
+      "threshold": 0.549,
+      "validation": {
+        "auc_roc": 0.8731668760704434,
+        "f1": 0.22924411400247835,
+        "fraud_rate": 0.011833327822387218,
+        "pr_auc": 0.1374245892300997,
+        "rows": 59662
+      }
+    }
+  ],
+  "completed_at": "2026-10-03T07:29:39.472274+00:00",
+  "config": {
+    "amendment_sha256": "085670106c6ecf9f16a9fd7b80db6cda53645475137da1b01f2d97a3c2bd99f0",
+    "audit_sha256": "c8a9fb6e50023f0744d5b6636d17c7fcebc7dcc7638694ca766c61d75a59013a",
+    "batch_size": 1024,
+    "clients": 3,
+    "dataset": "baf",
+    "device": "cpu",
+    "evaluation": "mean_of_three_client_metrics_per_seed",
+    "focal_gamma": 2.0,
+    "local_epochs": 1,
+    "local_thresholds": "per_client_validation_F1",
+    "method": "baseline",
+    "p34_protocol_sha256": "3ea6cc2394d14f662cc6f6c94162b1caee9556f69e94228ceb9c9f7a3f4e71c1",
+    "protocol_variant": "local_bn_no_transmitted_bn",
+    "quality_validation_only": false,
+    "seed": 321009,
+    "selected_checkpoint": "final_round",
+    "source_sha256": {
+      "data/load_creditcard.py": "7de2d3a6d8875ebe24b1561b2e82556b973440f8375fbc3fa7513cdd23329d9a",
+      "dna_encoder/transform_defense.py": "f0be5c92c5c4210ef60618c031c41b5ee59b33060f1e560066cb7ec74a91d67e",
+      "dna_encoder/transform_defense_v2.py": "884d6b52dc149fcd9f8fe3d45e1a8e8b75a5d0ecf3b81d2ff1c1628584ec7c76",
+      "experiments/fraud_fl_common.py": "cfe0f18785b96003eaab7fec7bdc62c240217d24f702cae3219a2649a51abe6e",
+      "experiments/priority32_multidataset.py": "794bc7736ce3aa176d20d59b07d93dbb2210a8477e0ac1b02b565ae837ec3a05",
+      "experiments/priority34a_analysis.py": "0a4c7a703f04c02ce584ebc9341351cfdd6e24cc9bf44da71e5cfecd035bad95",
+      "experiments/priority34a_local_bn.py": "c7659ca4becde09e9e2c2888cc6642d81ed8672294628dee5e6ec0e38a675ab1",
+      "experiments/run_fraud_fl_dna_transform.py": "457da4ba7c88eb4daa79d195f74481e86fb3c3bddb3d6917e0591d6cdf788ce0",
+      "experiments/run_fraud_fl_dna_transform_v2.py": "14cac4d1e45174387f16f322bc929393394e1d998040313bd429a42554770184",
+      "models/fraud_mlp.py": "aebdb70ab0e88aea6da0230e5ac8d5fcbdfd33a6e476f53f832236b63e6ae3ca",
+      "privacy/seed_manager.py": "79206038888ec864580ad966feb13b7e709dda84ea0b5e58aa3c5a9a686f4778",
+      "protocols/amendments/2026-10-03_priority34a_local_bn.md": "3ea6cc2394d14f662cc6f6c94162b1caee9556f69e94228ceb9c9f7a3f4e71c1",
+      "tests/test_priority34a_local_bn.py": "a7a338d73f26aa08b21aa9a150b8847824310d1a77b096e8ee28a78b4ec5be85"
+    },
+    "torch_threads": 1,
+    "training": {
+      "alpha": 0.95,
+      "lr": 0.001,
+      "rounds": 50
+    }
+  },
+  "config_sha256": "61afb01e2c341e3a6a04933f293e4f246aadae69728e33bfe545c6cbb05ed652",
+  "dataset": "baf",
+  "elapsed_seconds": 125.94811201095581,
+  "method": "baseline",
+  "no_bn_transmitted": true,
+  "partition_sha256": [
+    "4cac383fb49f10b1207fe4de35753970bf10db1f7d38467868048c96fc1baf22",
+    "6ac7fa52ef5590a30928e832f7d7bbc289da45e5eb50189db4784c11007de0ca",
+    "471a3b59f9b951aaa6deee376be6002f35e0e55dcc524c624d884aeade309c94"
+  ],
+  "payload_assertions": 150,
+  "payload_keys": [
+    "network.0.weight",
+    "network.0.bias",
+    "network.4.weight",
+    "network.4.bias",
+    "network.8.weight",
+    "network.8.bias",
+    "network.12.weight",
+    "network.12.bias"
+  ],
+  "seed": 321009,
+  "status": "COMPLETED",
+  "test": {
+    "auc_roc": 0.8708759389787882,
+    "f1": 0.2278747266517361,
+    "pr_auc": 0.15983359397893995
+  },
+  "torch_threads": 1,
+  "validation": {
+    "auc_roc": 0.8760840537534401,
+    "f1": 0.23097616082587893,
+    "pr_auc": 0.13832615347185861
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "C": 1.0199140906333923,
+  "comparators": "DP at C_med with eps 10, 1000, 1e6 (same pipeline, same seeds)",
+  "dataset": "paysim",
+  "follow_up": {
+    "A": "fresh-seed confirmation + mechanism-aware recovery + BAF/IEEE + K=10 (ask user before running)",
+    "B": "stop direction 1",
+    "C": "stop direction 1, report as negative result",
+    "D": "analyse estimator disagreement from existing data; layer-1 targeting only if the cause is clear"
+  },
+  "outcome_A": "some arm wins under both estimators",
+  "outcome_B": "otherwise (mutation arms lie on or near the DP frontier)",
+  "outcome_C": "every assessable arm has F1 significantly lower (Holm p < 0.05) than its best at-least-as-private DP arm under both estimators, or no arm is protected",
+  "outcome_D": "no arm wins under both, but some arm wins under exactly one estimator",
+  "protection": "an arm counts only if mean ratio recovery <= 71.7 and mean TabLeak recovery <= 71.7",
+  "seeds": [
+    321000,
+    321001,
+    321002,
+    321003,
+    321004,
+    321005,
+    321006,
+    321007,
+    321008,
+    321009,
+    321010
+  ],
+  "targets": "priority34c paysim ratio_batch1 / tableak_batch1 n39",
+  "win_under_estimator": "for a protected mutation arm X and estimator E: the DP arms with mean recovery under E <= X's are 'at least as private'; X wins under E if its mean F1 is higher than the best such DP arm with a paired t-test p < 0.05 after Holm correction over the 9 mutation arms; if no DP arm is at least as private, X is not assessable under E",
+  "written_at": "2026-11-01 02:10:09",
+  "written_before_runs": true
+}

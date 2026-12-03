@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giao dịch ngẫu nhiên</title>
+<style>
+  /* Grafana light theme, same tokens as recovery.html */
+  :root {
+    --bg: #ffffff; --canvas: #f4f5f5; --text: #24292e; --muted: rgba(36, 41, 46, .62); --border: rgba(36, 41, 46, .14);
+    --primary: #3d71d9; --primary-hover: #2f5fc4; --danger: #d10e5c; --ok: #1a7f4b; --warn: #b35a00;
+    --ok-bg: rgba(26, 127, 75, .12); --bad-bg: rgba(209, 14, 92, .10); --block-bg: rgba(179, 90, 0, .10);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 400 13px/1.4 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { display: flex; flex-direction: column; gap: 10px; padding: 0 2px 6px; }
+  .form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field > label { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .grp { display: flex; gap: 6px; }
+  input[type=number], input[type=text] { height: 32px; border: 1px solid var(--border); border-radius: 4px; padding: 0 8px; background: var(--bg);
+    color: var(--text); font: 500 13px Inter, Helvetica, Arial, sans-serif; width: 110px; font-variant-numeric: tabular-nums; }
+  .btn { height: 32px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font: 500 13px Inter, Helvetica, Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: var(--primary); border-color: transparent; color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .sep { width: 1px; align-self: stretch; background: var(--border); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; min-height: 34px; border: 1px solid var(--border); border-radius: 4px; background: var(--canvas); }
+  .cell { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-right: 1px solid var(--border); white-space: nowrap; }
+  .cell:last-child { border-right: 0; }
+  .k { color: var(--muted); }
+  .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .scroll { overflow: auto; border: 1px solid var(--border); border-radius: 4px; max-height: 420px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th.l, td.l { text-align: left; }
+  thead th { background: var(--canvas); font-weight: 600; vertical-align: bottom; position: sticky; top: 0; z-index: 1; }
+  thead .sub { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+  td.m { text-align: center; min-width: 96px; }
+  .score { display: block; font-size: 11px; color: var(--muted); }
+  .verdict { font-weight: 600; }
+  td.block { background: var(--block-bg); }
+  td.block .verdict { color: var(--warn); }
+  td.ok { background: var(--ok-bg); }
+  td.ok .verdict { color: var(--ok); }
+  td.bad { background: var(--bad-bg); }
+  td.bad .verdict { color: var(--danger); }
+  tr.fraud td.truth { color: var(--danger); font-weight: 700; }
+  td.truth { color: var(--muted); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .note { font-size: 12px; color: var(--muted); }
+  .err { color: var(--danger); font-size: 12px; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; height: 32px; cursor: pointer; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="form">
+    <div class="field"><label for="n">Số giao dịch rút ngẫu nhiên</label>
+      <div class="grp"><input type="number" id="n" min="1" max="1000" value="10">
+        <input type="text" id="seed" placeholder="seed (tùy chọn)" title="Để trống: seed ngẫu nhiên. Nhập seed cũ để rút lại đúng các giao dịch đó.">
+        <button class="btn primary" id="draw">Rút ngẫu nhiên</button></div></div>
+    <div class="sep"></div>
+    <div class="field"><label for="line">Hoặc chấm một giao dịch theo số dòng trong file gốc</label>
+      <div class="grp"><input type="number" id="line" min="0" placeholder="vd 6039798" style="width:140px"><button class="btn" id="look">Chấm giao dịch này</button></div></div>
+    <div class="sep"></div>
+    <label class="chk" title="Rút đều ngẫu nhiên nhưng chỉ nhận những lượt có ít nhất 1 gian lận. Số gian lận theo đúng phân phối của dữ liệu (thường là 1), không ép tỷ lệ."><input type="checkbox" id="one" checked> Bảo đảm có ít nhất 1 gian lận</label>
+    <label class="chk"><input type="checkbox" id="reveal"> Hiện đáp án (nhãn thật)</label>
+  </div>
+  <div class="bar" id="bar"><div class="cell"><span class="k">Chưa rút giao dịch nào</span></div></div>
+  <div class="scroll"><table id="tbl"></table></div>
+  <div class="err" id="err" hidden></div>
+  <div class="note" id="note"></div>
+</div>
+<script src="/i18n.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const P = I18N.pick, tr = I18N.tr;
+const fmt = (n, d = 0) => Number(n).toLocaleString(I18N.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+I18N.statics({ "Giao dịch ngẫu nhiên": "Random transactions", "Số giao dịch rút ngẫu nhiên": "Number of random transactions",
+  "seed (tùy chọn)": "seed (optional)", "Để trống: seed ngẫu nhiên. Nhập seed cũ để rút lại đúng các giao dịch đó.": "Leave empty for a random seed. Enter an earlier seed to draw exactly the same transactions again.",
+  "Rút ngẫu nhiên": "Draw at random", "Hoặc chấm một giao dịch theo số dòng trong file gốc": "Or score one transaction by its row number in the raw file",
+  "vd 6039798": "e.g. 6039798", "Chấm giao dịch này": "Score this transaction",
+  "Rút đều ngẫu nhiên nhưng chỉ nhận những lượt có ít nhất 1 gian lận. Số gian lận theo đúng phân phối của dữ liệu (thường là 1), không ép tỷ lệ.": "Uniform random draws, keeping only draws with at least 1 fraud. The fraud count follows the data's own distribution (usually 1), no forced ratio.",
+  "Bảo đảm có ít nhất 1 gian lận": "Guarantee at least 1 fraud", "Hiện đáp án (nhãn thật)": "Show answers (true labels)",
+  "Chưa rút giao dịch nào": "No transactions drawn yet" });
+let R = null;
+
+async function call(url) {
+  $("#err").hidden = true;
+  for (const b of document.querySelectorAll("button")) b.disabled = true;
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.statusText);
+    R = j; render();
+  } catch (e) { $("#err").textContent = tr(e.message); $("#err").hidden = false; }
+  finally { for (const b of document.querySelectorAll("button")) b.disabled = false; }
+}
+
+function render() {
+  if (!R) return;
+  const show = $("#reveal").checked, M = R.models, rows = R.rows;
+  const fr = rows.filter((r) => r.fraud).length;
+  const per = M.map((m) => {
+    const blocked = rows.filter((r) => r.scores[m.key] >= m.threshold);
+    return { m, blocked: blocked.length, tp: blocked.filter((r) => r.fraud).length, fp: blocked.filter((r) => !r.fraud).length };
+  });
+  const rate = R.pool_frauds / R.pool_rows, atLeast = 1 - Math.pow(1 - rate, rows.length);
+  $("#bar").innerHTML = `<div class="cell"><span class="k">${R.seed == null ? P("Tra theo dòng", "Row lookup") : "Seed"}</span><span class="v">${R.seed ?? rows[0].line}</span></div>
+    <div class="cell"><span class="k">${P("Số giao dịch", "Transactions")}</span><span class="v">${fmt(rows.length)}</span></div>
+    <div class="cell"><span class="k">${P("Cách rút", "Draw")}</span><span class="v">${R.seed == null ? P("theo dòng", "by row") : R.at_least_one ? P("có ≥ 1 gian lận", "≥ 1 fraud") : P("ngẫu nhiên hoàn toàn", "fully random")}</span></div>`
+    + per.map((p) => `<div class="cell"><span class="k">${tr(p.m.name)}</span><span class="v">${P("chặn", "blocked")} ${p.blocked}${show ? ` · ${P("bắt đúng", "caught")} ${p.tp}/${fr} · ${P("báo nhầm", "false alarms")} ${p.fp}` : ""}</span></div>`).join("")
+    + `<div class="cell"><span class="k">${P("Gian lận thật", "Actual frauds")}</span><span class="v">${show ? fr : P("ẩn", "hidden")}</span></div>`;
+  $("#tbl").innerHTML = `<thead><tr><th class="l">#</th><th>${P("Dòng trong file", "Row in file")}</th><th class="l">${P("Loại", "Type")}</th><th>${P("Số tiền", "Amount")}</th>
+      <th>${P("Số dư gửi", "Sender balance")}<span class="sub">${P("trước → sau", "before → after")}</span></th><th>${P("Số dư nhận", "Recipient balance")}<span class="sub">${P("trước → sau", "before → after")}</span></th><th>${P("Giờ", "Hour")}</th>`
+    + M.map((m) => `<th style="text-align:center">${tr(m.name)}<span class="sub">${P("ngưỡng", "threshold")} ${fmt(m.threshold, 3)}</span></th>`).join("")
+    + `<th class="l">${P("Nhãn thật", "True label")}</th></tr></thead><tbody>`
+    + rows.map((r, i) => `<tr class="${show && r.fraud ? "fraud" : ""}"><td class="l">${i + 1}</td><td>${fmt(r.line)}</td><td class="l">${I18N.type(r.type)}</td>
+      <td>${fmt(r.amount, 2)}</td><td>${fmt(r.oldbalanceOrg, 2)} → ${fmt(r.newbalanceOrig, 2)}</td><td>${fmt(r.oldbalanceDest, 2)} → ${fmt(r.newbalanceDest, 2)}</td>
+      <td>${fmt(r.step)}</td>`
+      + M.map((m) => {
+        const s = r.scores[m.key], blk = s >= m.threshold;
+        const cls = show ? (blk === !!r.fraud ? (blk ? "ok" : "") : "bad") : (blk ? "block" : "");
+        const word = blk ? P("Chặn", "Block") : P("Cho qua", "Pass");
+        const tag = show && blk !== !!r.fraud ? (blk ? P(" · báo nhầm", " · false alarm") : P(" · bỏ sót", " · missed")) : (show && blk ? P(" · đúng", " · correct") : "");
+        return `<td class="m ${cls}"><span class="verdict">${word}${tag}</span><span class="score">${P("rủi ro", "risk")} ${fmt(s, 3)}</span></td>`;
+      }).join("")
+      + `<td class="l truth">${show ? (r.fraud ? P("GIAN LẬN", "FRAUD") : P("Bình thường", "Legitimate")) : P("ẩn", "hidden")}</td></tr>`).join("") + "</tbody>";
+  const n = fmt(rows.length), one = fmt(100 * (R.law.p_exactly_one_given_any ?? 1), 1), any = fmt(100 * R.law.p_any_fraud_uniform, 1);
+  const how = R.at_least_one
+    ? P(`Chế độ bảo đảm ≥ 1 gian lận: kết quả giống hệt việc rút ngẫu nhiên lặp lại cho tới khi gặp lượt có gian lận (số gian lận lấy theo phân phối siêu bội của dữ liệu, giới hạn ≥ 1; với ${n} giao dịch, ${one}% số lượt có đúng 1 gian lận). Rút thuần ngẫu nhiên thì chỉ ${any}% số lượt có gian lận. Vị trí gian lận được xáo trộn. `,
+        `At-least-one-fraud mode: identical to redrawing uniformly until a draw contains a fraud (the fraud count follows the data's hypergeometric law truncated to ≥ 1; with ${n} transactions, ${one}% of draws have exactly 1 fraud). A purely random draw contains a fraud only ${any}% of the time. Fraud positions are shuffled. `)
+    : P(`Không ép tỷ lệ: với ${n} giao dịch, xác suất có ít nhất 1 gian lận chỉ khoảng ${fmt(100 * atLeast, 1)}%. `,
+        `No forced ratio: with ${n} transactions, the chance of at least 1 fraud is only about ${fmt(100 * atLeast, 1)}%. `);
+  $("#note").textContent = P(`Rút đều ngẫu nhiên từ test 2 của PaySim (${fmt(R.pool_rows)} giao dịch, ${fmt(R.pool_frauds)} gian lận = ${fmt(100 * rate, 3)}%), mô hình chưa từng thấy các giao dịch này. `,
+      `Uniform random draw from PaySim test 2 (${fmt(R.pool_rows)} transactions, ${fmt(R.pool_frauds)} frauds = ${fmt(100 * rate, 3)}%), transactions the models have never seen. `)
+    + (R.seed == null ? "" : how)
+    + P(`Bốn mô hình demo (tổ chức 1, seed 321100) chấm ngay lúc này; điểm rủi ro ≥ ngưỡng (chọn trên tập validation) thì chặn. Trên toàn test 2 các mô hình bắt được khoảng 47–62% gian lận và báo nhầm khoảng 9–27 lần trên 100.000 giao dịch bình thường.`,
+        `The four demo models (organisation 1, seed 321100) score right now; a risk score ≥ the threshold (chosen on validation) is blocked. Over all of test 2 the models catch about 47–62% of frauds and raise about 9–27 false alarms per 100,000 legitimate transactions.`);
+}
+$("#draw").onclick = () => {
+  const n = +$("#n").value || 10, s = $("#seed").value.trim();
+  call(`/api/quiz/draw?n=${n}&at_least_one=${$("#one").checked ? 1 : 0}` + (s ? `&seed=${encodeURIComponent(s)}` : ""));
+};
+$("#look").onclick = () => { const l = $("#line").value.trim(); if (l) call(`/api/quiz/line?line=${encodeURIComponent(l)}`); };
+$("#reveal").onchange = render;
+</script>
+</body>
+</html>

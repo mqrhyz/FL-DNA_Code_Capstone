@@ -1,0 +1,197 @@
+{
+  "criteria": {
+    "grid": {
+      "baf": [
+        "dp_eps30",
+        "dp_eps100",
+        "dp_eps300"
+      ],
+      "ieee_cis": [
+        "dp_eps5000",
+        "dp_eps7000"
+      ],
+      "paysim": [
+        "dp_eps5000",
+        "dp_eps7000"
+      ]
+    },
+    "meaning": "if the optimum still wins, the coarse DP grid did not drive the RQ2 result; if not, RQ2 is reported with the narrower margin or as not concluded on that dataset",
+    "win_rule": "per dataset, the frozen ptune optimum (range/ptune/optimum.json); DP candidates = ptune DP grid + the fine eps above with aware TabLeak (max of plain and James-Stein) <= the optimum's aware TabLeak; the comparator is the candidate with the highest mean F1 on the selection seeds 321000-321010; win if the paired F1 difference on the fresh seeds 321100-321110 is > 0 with two-sided p < 0.05 (one test per dataset); the selection-seed difference is reported too",
+    "written_at": "2026-11-02 22:05:46",
+    "written_before_runs": true
+  },
+  "datasets": {
+    "baf": {
+      "aware_tableak": 40.956340956340966,
+      "best_dp": "dp_eps300",
+      "candidates": [
+        "dp_eps10",
+        "dp_eps30",
+        "dp_eps100",
+        "dp_eps300"
+      ],
+      "dp": {
+        "dp_eps10": {
+          "f1_selection": 0.03502098918524114,
+          "tableak": 33.54123354123355,
+          "tableak_aware": 36.79833679833681
+        },
+        "dp_eps100": {
+          "f1_selection": 0.039324439760025705,
+          "tableak": 34.58073458073459,
+          "tableak_aware": 37.491337491337504
+        },
+        "dp_eps1000": {
+          "f1_selection": 0.10354768019067548,
+          "tableak": 37.97643797643799,
+          "tableak_aware": 42.896742896742914
+        },
+        "dp_eps10000": {
+          "f1_selection": 0.20007690277521756,
+          "tableak": 50.311850311850314,
+          "tableak_aware": 51.48995148995149
+        },
+        "dp_eps100000": {
+          "f1_selection": 0.1999747642841047,
+          "tableak": 77.26957726957728,
+          "tableak_aware": 77.26957726957728
+        },
+        "dp_eps30": {
+          "f1_selection": 0.03369347121244949,
+          "tableak": 34.996534996535004,
+          "tableak_aware": 37.629937629937636
+        },
+        "dp_eps300": {
+          "f1_selection": 0.048197898190431715,
+          "tableak": 36.31323631323632,
+          "tableak_aware": 40.332640332640345
+        },
+        "dp_eps3000": {
+          "f1_selection": 0.16913648539938408,
+          "tableak": 42.48094248094248,
+          "tableak_aware": 45.94594594594595
+        }
+      },
+      "f1_diff_fresh": 0.15107583309091502,
+      "f1_diff_selection": 0.15893522483779315,
+      "optimum": "dnamut_r3_p0.55",
+      "p_two_sided_fresh": 3.7706602784552426e-10,
+      "wins": true
+    },
+    "ieee_cis": {
+      "aware_tableak": 68.42355175688509,
+      "best_dp": "dp_eps7000",
+      "candidates": [
+        "dp_eps10",
+        "dp_eps1000",
+        "dp_eps3000",
+        "dp_eps5000",
+        "dp_eps7000"
+      ],
+      "dp": {
+        "dp_eps10": {
+          "f1_selection": 0.13328002429071686,
+          "tableak": 36.799620132953464,
+          "tableak_aware": 42.83000949667616
+        },
+        "dp_eps1000": {
+          "f1_selection": 0.15907849723542264,
+          "tableak": 36.65716999050332,
+          "tableak_aware": 52.75403608736942
+        },
+        "dp_eps10000": {
+          "f1_selection": 0.1724482319581912,
+          "tableak": 41.16809116809117,
+          "tableak_aware": 70.79772079772079
+        },
+        "dp_eps100000": {
+          "f1_selection": 0.21121582268815245,
+          "tableak": 57.69230769230769,
+          "tableak_aware": 80.57929724596394
+        },
+        "dp_eps3000": {
+          "f1_selection": 0.16586056267457547,
+          "tableak": 38.84140550807217,
+          "tableak_aware": 55.50807217473884
+        },
+        "dp_eps5000": {
+          "f1_selection": 0.1665764275168722,
+          "tableak": 37.749287749287745,
+          "tableak_aware": 60.398860398860414
+        },
+        "dp_eps7000": {
+          "f1_selection": 0.16787810050256632,
+          "tableak": 37.654320987654316,
+          "tableak_aware": 65.24216524216526
+        }
+      },
+      "f1_diff_fresh": 0.10824980887341108,
+      "f1_diff_selection": 0.10249467265431488,
+      "optimum": "dnamut_r3_p0.30",
+      "p_two_sided_fresh": 2.1645724393504803e-06,
+      "wins": true
+    },
+    "paysim": {
+      "aware_tableak": 64.95726495726494,
+      "best_dp": "dp_eps5000",
+      "candidates": [
+        "dp_eps10",
+        "dp_eps1000",
+        "dp_eps3000",
+        "dp_eps5000"
+      ],
+      "dp": {
+        "dp_eps10": {
+          "f1_selection": 0.4894460537984991,
+          "tableak": 23.076923076923073,
+          "tableak_aware": 32.763532763532766
+        },
+        "dp_eps1000": {
+          "f1_selection": 0.6014711705334579,
+          "tableak": 36.18233618233617,
+          "tableak_aware": 46.15384615384615
+        },
+        "dp_eps10000": {
+          "f1_selection": 0.6560979976017421,
+          "tableak": 67.52136752136751,
+          "tableak_aware": 70.37037037037034
+        },
+        "dp_eps100000": {
+          "f1_selection": 0.7324153353169858,
+          "tableak": 97.15099715099716,
+          "tableak_aware": 97.15099715099716
+        },
+        "dp_eps1000000": {
+          "f1_selection": 0.7738649567838032,
+          "tableak": 100.0,
+          "tableak_aware": null
+        },
+        "dp_eps3000": {
+          "f1_selection": 0.6113280978156413,
+          "tableak": 51.56695156695156,
+          "tableak_aware": 57.83475783475782
+        },
+        "dp_eps30000": {
+          "f1_selection": 0.691712150402235,
+          "tableak": 84.90028490028489,
+          "tableak_aware": 85.47008547008544
+        },
+        "dp_eps5000": {
+          "f1_selection": 0.6182164969202552,
+          "tableak": 52.136752136752136,
+          "tableak_aware": 60.96866096866097
+        },
+        "dp_eps7000": {
+          "f1_selection": 0.6311475151879143,
+          "tableak": 57.549857549857556,
+          "tableak_aware": 66.66666666666666
+        }
+      },
+      "f1_diff_fresh": 0.1261468906613885,
+      "f1_diff_selection": 0.13117677655106677,
+      "optimum": "dnamut_r3_p0.35",
+      "p_two_sided_fresh": 1.958110737824905e-11,
+      "wins": true
+    }
+  }
+}

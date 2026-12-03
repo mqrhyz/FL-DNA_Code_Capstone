@@ -1,0 +1,13 @@
+{
+  "confirmed_paysim": "PRIMARY wins under both estimators against the filled grid on the original seeds AND, on 11 fresh seeds, its F1 exceeds each of those two best DP arms (paired t-test, p < 0.05 each)",
+  "generalizes": "per dataset: some DATASET_MUT arm wins under both estimators",
+  "kclients": "reported only: F1 of each arm at K = 10, 20 and its paired difference to local-only",
+  "primary_arm": "dnamut_r3_p0.30",
+  "protection": "mean ratio and mean TabLeak recovery <= data-free guess + 5 (paysim 66.7/66.7, baf 40.5/40.5, ieee_cis 78.6/66.7)",
+  "ratio_estimator": "per arm, the worse (higher) mean of the standard ratio and the least-squares ratio on the same payload",
+  "sideinfo_ok": "dnamut_q3_p0.30 is protected and wins under both estimators (same rule); F1 vs PRIMARY reported",
+  "vs_local_only": "reported for every protected arm (paired t-test against local_only, same seeds); not a pass/fail condition, but an arm below local-only is not a reason to federate",
+  "win_rule": "as capstone_range: X wins under E if mean F1 > best DP arm with recovery under E <= X's, paired t-test, Holm over the mutation arms of that dataset, p < 0.05; DP grid eps 10, 1000, 3000, 1e4, 3e4, 1e5, 1e6 on PaySim, eps 10, 1000, 1e4, 1e5 (+1e6 for ratio) on BAF/IEEE",
+  "written_at": "2026-11-01 03:58:22",
+  "written_before_runs": true
+}

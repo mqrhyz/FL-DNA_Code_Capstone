@@ -1,0 +1,33 @@
+{
+  "dataset": "paysim",
+  "definition": "rows of the original test partition not selected by capped_parts",
+  "split_contract": "stratified65/15/20",
+  "rows": 1172525,
+  "frauds": 1514,
+  "fraud_rate": 0.0012912304373458028,
+  "features": 13,
+  "original_test_rows": 1272525,
+  "thesis_test_rows": 100000,
+  "thesis_test_frauds": 129,
+  "checks": {
+    "raw_sha256_match": {
+      "datasets/creditcard.csv": true
+    },
+    "selection_reproduced": true,
+    "saved_preprocessing_reproduces_test_x_max_abs_diff": 0.0,
+    "overlap_with_thesis_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "preprocessing": "artifacts/priority32_multidataset/prepared/paysim/preprocessing.json",
+  "preprocessing_sha256": "d10d78f1fdcf685e38e094d498ab2eb790f0bb81cbc77a0d5d58e7614ed8c52f",
+  "files_sha256": {
+    "test2_x.npy": "569f4ffb5dbfd7a17f6db429cf20d994f9f500c51a44754e78af129283ca29a3",
+    "test2_y.npy": "bb11d13229756353be9476a7d99bb54925405f47f274d87994946904fd669972",
+    "test2_source_ids.npy": "89cf3d77a75bb600020e9641951b294fad3ca0e68a20af4d6c22e6aac1b77df1"
+  },
+  "seconds": 8.3,
+  "completed_at": "2026-12-01T14:33:18.638853+00:00"
+}

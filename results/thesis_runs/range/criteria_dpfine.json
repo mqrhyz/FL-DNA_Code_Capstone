@@ -1,0 +1,21 @@
+{
+  "grid": {
+    "baf": [
+      "dp_eps30",
+      "dp_eps100",
+      "dp_eps300"
+    ],
+    "ieee_cis": [
+      "dp_eps5000",
+      "dp_eps7000"
+    ],
+    "paysim": [
+      "dp_eps5000",
+      "dp_eps7000"
+    ]
+  },
+  "meaning": "if the optimum still wins, the coarse DP grid did not drive the RQ2 result; if not, RQ2 is reported with the narrower margin or as not concluded on that dataset",
+  "win_rule": "per dataset, the frozen ptune optimum (range/ptune/optimum.json); DP candidates = ptune DP grid + the fine eps above with aware TabLeak (max of plain and James-Stein) <= the optimum's aware TabLeak; the comparator is the candidate with the highest mean F1 on the selection seeds 321000-321010; win if the paired F1 difference on the fresh seeds 321100-321110 is > 0 with two-sided p < 0.05 (one test per dataset); the selection-seed difference is reported too",
+  "written_at": "2026-11-02 22:05:46",
+  "written_before_runs": true
+}

@@ -1,0 +1,237 @@
+{
+  "arms": {
+    "clip_only": {
+      "df1": -0.004888556567896976,
+      "f1": 0.7783367923431913,
+      "ratio": 100.0,
+      "tableak": null
+    },
+    "dnamut_r2_p0.10": {
+      "df1": -0.009575947126411936,
+      "f1": 0.7736494017846763,
+      "ratio": 76.92307692307692,
+      "tableak": 89.74358974358974
+    },
+    "dnamut_r2_p0.30": {
+      "df1": -0.019890671644017758,
+      "f1": 0.7633346772670706,
+      "ratio": 72.93447293447292,
+      "tableak": 69.51566951566952
+    },
+    "dnamut_r2_p0.50": {
+      "df1": -0.050050523194175287,
+      "f1": 0.7331748257169131,
+      "ratio": 64.67236467236467,
+      "tableak": 49.002849002849004
+    },
+    "dnamut_r3_p0.00": {
+      "df1": -0.004085974990443467,
+      "f1": 0.7791393739206449,
+      "ratio": 90.31339031339029,
+      "tableak": null
+    },
+    "dnamut_r3_p0.10": {
+      "df1": -0.01027844754779436,
+      "f1": 0.772946901363294,
+      "ratio": 76.35327635327636,
+      "tableak": 91.73789173789173
+    },
+    "dnamut_r3_p0.30": {
+      "df1": -0.024470664595335402,
+      "f1": 0.7587546843157529,
+      "ratio": 66.38176638176637,
+      "tableak": 68.66096866096865
+    },
+    "dnamut_r3_p0.50": {
+      "df1": -0.061221440684166954,
+      "f1": 0.7220039082269214,
+      "ratio": 61.53846153846155,
+      "tableak": 46.72364672364672
+    },
+    "dnamut_r5_p0.10": {
+      "df1": -0.013897632821878876,
+      "f1": 0.7693277160892095,
+      "ratio": 64.95726495726497,
+      "tableak": 84.04558404558405
+    },
+    "dnamut_r5_p0.30": {
+      "df1": -0.04504828943641023,
+      "f1": 0.738177059474678,
+      "ratio": 63.53276353276353,
+      "tableak": 59.82905982905983
+    },
+    "dnamut_r5_p0.50": {
+      "df1": -0.10296989918256573,
+      "f1": 0.6802554497285226,
+      "ratio": 64.1025641025641,
+      "tableak": 33.61823361823361
+    },
+    "dp_eps10": {
+      "df1": -0.2937792951125892,
+      "f1": 0.4894460537984991,
+      "ratio": 65.24216524216524,
+      "tableak": 23.076923076923073
+    },
+    "dp_eps1000": {
+      "df1": -0.18175417837763047,
+      "f1": 0.6014711705334579,
+      "ratio": 68.0911680911681,
+      "tableak": 36.18233618233617
+    },
+    "dp_eps1000000": {
+      "df1": -0.009360392127285172,
+      "f1": 0.7738649567838032,
+      "ratio": 67.52136752136751,
+      "tableak": 100.0
+    }
+  },
+  "criteria": {
+    "C": 1.0199140906333923,
+    "comparators": "DP at C_med with eps 10, 1000, 1e6 (same pipeline, same seeds)",
+    "dataset": "paysim",
+    "follow_up": {
+      "A": "fresh-seed confirmation + mechanism-aware recovery + BAF/IEEE + K=10 (ask user before running)",
+      "B": "stop direction 1",
+      "C": "stop direction 1, report as negative result",
+      "D": "analyse estimator disagreement from existing data; layer-1 targeting only if the cause is clear"
+    },
+    "outcome_A": "some arm wins under both estimators",
+    "outcome_B": "otherwise (mutation arms lie on or near the DP frontier)",
+    "outcome_C": "every assessable arm has F1 significantly lower (Holm p < 0.05) than its best at-least-as-private DP arm under both estimators, or no arm is protected",
+    "outcome_D": "no arm wins under both, but some arm wins under exactly one estimator",
+    "protection": "an arm counts only if mean ratio recovery <= 71.7 and mean TabLeak recovery <= 71.7",
+    "seeds": [
+      321000,
+      321001,
+      321002,
+      321003,
+      321004,
+      321005,
+      321006,
+      321007,
+      321008,
+      321009,
+      321010
+    ],
+    "targets": "priority34c paysim ratio_batch1 / tableak_batch1 n39",
+    "win_under_estimator": "for a protected mutation arm X and estimator E: the DP arms with mean recovery under E <= X's are 'at least as private'; X wins under E if its mean F1 is higher than the best such DP arm with a paired t-test p < 0.05 after Holm correction over the 9 mutation arms; if no DP arm is at least as private, X is not assessable under E",
+    "written_before_runs": true
+  },
+  "outcome": "A",
+  "tests": {
+    "dnamut_r2_p0.10": {
+      "protected": false,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": false
+      }
+    },
+    "dnamut_r2_p0.30": {
+      "protected": false,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": false
+      }
+    },
+    "dnamut_r2_p0.50": {
+      "protected": true,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": true,
+        "best_dp": "dp_eps1000",
+        "f1_diff": 0.1317036551834552,
+        "p_holm": 1.095592376965822e-06,
+        "p_two_sided": 3.9355324413222157e-07
+      }
+    },
+    "dnamut_r3_p0.10": {
+      "protected": false,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": false
+      }
+    },
+    "dnamut_r3_p0.30": {
+      "protected": true,
+      "ratio": {
+        "assessable": true,
+        "best_dp": "dp_eps10",
+        "f1_diff": 0.26930863051725384,
+        "p_holm": 4.692323876970203e-06,
+        "p_two_sided": 4.692323876970203e-06
+      },
+      "tableak": {
+        "assessable": true,
+        "best_dp": "dp_eps1000",
+        "f1_diff": 0.1572835137822951,
+        "p_holm": 3.913983186887727e-08,
+        "p_two_sided": 7.827966373775455e-09
+      }
+    },
+    "dnamut_r3_p0.50": {
+      "protected": true,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": true,
+        "best_dp": "dp_eps1000",
+        "f1_diff": 0.12053273769346352,
+        "p_holm": 1.095592376965822e-06,
+        "p_two_sided": 3.651974589886073e-07
+      }
+    },
+    "dnamut_r5_p0.10": {
+      "protected": false,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": false
+      }
+    },
+    "dnamut_r5_p0.30": {
+      "protected": true,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": true,
+        "best_dp": "dp_eps1000",
+        "f1_diff": 0.13670588894122027,
+        "p_holm": 3.8294796071674836e-07,
+        "p_two_sided": 9.573699017918709e-08
+      }
+    },
+    "dnamut_r5_p0.50": {
+      "protected": true,
+      "ratio": {
+        "assessable": false
+      },
+      "tableak": {
+        "assessable": true,
+        "best_dp": "dp_eps10",
+        "f1_diff": 0.19080939593002347,
+        "p_holm": 8.776570834019646e-05,
+        "p_two_sided": 8.776570834019646e-05
+      }
+    }
+  },
+  "winners_both": [
+    "dnamut_r3_p0.30"
+  ],
+  "winners_one": [
+    "dnamut_r2_p0.50",
+    "dnamut_r3_p0.50",
+    "dnamut_r5_p0.30",
+    "dnamut_r5_p0.50"
+  ]
+}

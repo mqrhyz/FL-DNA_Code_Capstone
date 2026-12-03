@@ -1,0 +1,6019 @@
+{
+  "accounting": {
+    "adjacency": "fixed-slot replace-one client/update-generating dataset",
+    "alpha": 24.51544096077069,
+    "certified_epsilon": 1.0,
+    "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+    "delta": 1e-05,
+    "q": 1,
+    "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+    "rho": 0.020819938339535462,
+    "rounds": 50,
+    "sigma_sensitivity": 34.652157913159385,
+    "target_epsilon": 1
+  },
+  "artifact_sha256": {
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/client0_test_probabilities.npy": "3876ded1d8f1a192bfefa53c5165aa047a6e767a308ac8f149834aeedb1c6707",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/client0_validation_probabilities.npy": "12127070a033cd3d5e8e07fcf77573704b5ce86b087d3b0a94208f3ae08730ef",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/client1_test_probabilities.npy": "d7275d43989ac9db0487c7d1e722998771bbf751e1c69bcc7b95e6da61214553",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/client1_validation_probabilities.npy": "9e54b324b9de10622c1a240a6a0347c4c2e79997920c8f97750694aac13bbe72",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/client2_test_probabilities.npy": "3188090d8245e8d4b5da4940154dea5013c73db9d91622f518612c3daa63f1e1",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/client2_validation_probabilities.npy": "bd5d5a2f1ba13b1a75cad0f45ea907ed71f90c587d446ff67d84bf829e2919ad",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/final_checkpoint.pt": "e42310b2f137297886932d4c810b9bc79153d4975bc72a3ea7ca76c301ddba7b",
+    "jobs/paysim/dp_global_eps1/321007.attempt_1791020926647654000/rounds.jsonl": "5c97f28c650885f34030570db44494b2e8cd5faf7669b75918d6f174d1878021"
+  },
+  "bn_keys": [
+    "network.1.bias",
+    "network.1.num_batches_tracked",
+    "network.1.running_mean",
+    "network.1.running_var",
+    "network.1.weight",
+    "network.5.bias",
+    "network.5.num_batches_tracked",
+    "network.5.running_mean",
+    "network.5.running_var",
+    "network.5.weight",
+    "network.9.bias",
+    "network.9.num_batches_tracked",
+    "network.9.running_mean",
+    "network.9.running_var",
+    "network.9.weight"
+  ],
+  "client_fraud_counts": [
+    140,
+    140,
+    139
+  ],
+  "client_rows": [
+    132013,
+    119130,
+    73857
+  ],
+  "clients": [
+    {
+      "bn_minima": {
+        "network.1": 139.57925415039062,
+        "network.5": 139.76165771484375,
+        "network.9": 59.46532440185547
+      },
+      "client": 0,
+      "test": {
+        "auc_roc": 0.9550049020600917,
+        "f1": 0.5294117647058824,
+        "fraud_rate": 0.001290000043809414,
+        "pr_auc": 0.5127519877034199,
+        "rows": 100000
+      },
+      "threshold": 0.996,
+      "validation": {
+        "auc_roc": 0.9516778469913872,
+        "f1": 0.5405405405405405,
+        "fraud_rate": 0.0012933333637192845,
+        "pr_auc": 0.4436528505948145,
+        "rows": 75000
+      }
+    },
+    {
+      "bn_minima": {
+        "network.1": 122.36177825927734,
+        "network.5": 163.13101196289062,
+        "network.9": 69.85746765136719
+      },
+      "client": 1,
+      "test": {
+        "auc_roc": 0.9564465292009636,
+        "f1": 0.5893719806763285,
+        "fraud_rate": 0.001290000043809414,
+        "pr_auc": 0.522529423873625,
+        "rows": 100000
+      },
+      "threshold": 0.756,
+      "validation": {
+        "auc_roc": 0.9559960091340127,
+        "f1": 0.5810810810810811,
+        "fraud_rate": 0.0012933333637192845,
+        "pr_auc": 0.4898278892128017,
+        "rows": 75000
+      }
+    },
+    {
+      "bn_minima": {
+        "network.1": 154.9232635498047,
+        "network.5": 129.45277404785156,
+        "network.9": 51.142642974853516
+      },
+      "client": 2,
+      "test": {
+        "auc_roc": 0.9225308399773692,
+        "f1": 0.44725738396624476,
+        "fraud_rate": 0.001290000043809414,
+        "pr_auc": 0.35362080466150764,
+        "rows": 100000
+      },
+      "threshold": 0.9500000000000001,
+      "validation": {
+        "auc_roc": 0.9342560020237859,
+        "f1": 0.45614035087719296,
+        "fraud_rate": 0.0012933333637192845,
+        "pr_auc": 0.3161597707902915,
+        "rows": 75000
+      }
+    }
+  ],
+  "completed_at": "2026-10-03T09:50:45.857556+00:00",
+  "config": {
+    "amendment_sha256": "085670106c6ecf9f16a9fd7b80db6cda53645475137da1b01f2d97a3c2bd99f0",
+    "audit_sha256": "df38b28559ea9eea12c4b58332e761d3df5f8c3d1d30ab16360d28ded300890c",
+    "batch_size": 1024,
+    "clients": 3,
+    "dataset": "paysim",
+    "device": "cpu",
+    "dp_job": {
+      "dataset": "paysim",
+      "epsilon": 1,
+      "mechanism": "global",
+      "method": "dp_global_eps1",
+      "result": "jobs/paysim/dp_global_eps1/321007.json",
+      "seed": 321007,
+      "stage": "tabular"
+    },
+    "evaluation": "mean_of_three_client_metrics_per_seed",
+    "focal_gamma": 2.0,
+    "local_epochs": 1,
+    "local_thresholds": "per_client_validation_F1",
+    "method": "dp_global_eps1",
+    "p34_protocol_sha256": "3ea6cc2394d14f662cc6f6c94162b1caee9556f69e94228ceb9c9f7a3f4e71c1",
+    "p34b_protocol_sha256": "67a646084289e1473904b718ea506de43acfc986969745e72d00f1ef313a1920",
+    "protocol_variant": "p34b_local_bn_central_DP",
+    "quality_validation_only": false,
+    "seed": 321007,
+    "selected_checkpoint": "final_round",
+    "source_sha256": {
+      "data/load_creditcard.py": "7de2d3a6d8875ebe24b1561b2e82556b973440f8375fbc3fa7513cdd23329d9a",
+      "dna_encoder/transform_defense.py": "f0be5c92c5c4210ef60618c031c41b5ee59b33060f1e560066cb7ec74a91d67e",
+      "dna_encoder/transform_defense_v2.py": "884d6b52dc149fcd9f8fe3d45e1a8e8b75a5d0ecf3b81d2ff1c1628584ec7c76",
+      "experiments/fraud_fl_common.py": "cfe0f18785b96003eaab7fec7bdc62c240217d24f702cae3219a2649a51abe6e",
+      "experiments/priority32_multidataset.py": "794bc7736ce3aa176d20d59b07d93dbb2210a8477e0ac1b02b565ae837ec3a05",
+      "experiments/priority34a_analysis.py": "0a4c7a703f04c02ce584ebc9341351cfdd6e24cc9bf44da71e5cfecd035bad95",
+      "experiments/priority34a_local_bn.py": "c7659ca4becde09e9e2c2888cc6642d81ed8672294628dee5e6ec0e38a675ab1",
+      "experiments/run_fraud_fl_dna_transform.py": "457da4ba7c88eb4daa79d195f74481e86fb3c3bddb3d6917e0591d6cdf788ce0",
+      "experiments/run_fraud_fl_dna_transform_v2.py": "14cac4d1e45174387f16f322bc929393394e1d998040313bd429a42554770184",
+      "models/fraud_mlp.py": "aebdb70ab0e88aea6da0230e5ac8d5fcbdfd33a6e476f53f832236b63e6ae3ca",
+      "privacy/seed_manager.py": "79206038888ec864580ad966feb13b7e709dda84ea0b5e58aa3c5a9a686f4778",
+      "protocols/amendments/2026-10-03_priority34a_local_bn.md": "3ea6cc2394d14f662cc6f6c94162b1caee9556f69e94228ceb9c9f7a3f4e71c1",
+      "tests/test_priority34a_local_bn.py": "a7a338d73f26aa08b21aa9a150b8847824310d1a77b096e8ee28a78b4ec5be85"
+    },
+    "torch_threads": 1,
+    "training": {
+      "alpha": 0.95,
+      "lr": 0.001,
+      "rounds": 50
+    }
+  },
+  "config_sha256": "96b4bc49aa22454a5b52607152d61f9a16ecfec62c7d9bc022def21c7549a872",
+  "dataset": "paysim",
+  "dp_round_audit": [
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230556015,
+          "before_norm": 2.452512535309951,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 1,
+          "tensor_after": [
+            0.005237641317145842,
+            3.739106708793018e-07,
+            0.0068127917582399364,
+            1.5742598478975977e-06,
+            0.004856685082574919,
+            1.1732574702415833e-05,
+            0.0015682119357038184,
+            0.0003256801574025303
+          ],
+          "tensor_before": [
+            1.2845387114547755,
+            9.170210580828834e-05,
+            1.6708465155775367,
+            0.00038608938114115715,
+            1.1911086722042192,
+            0.0028774300211957494,
+            0.38460612783553694,
+            0.07987350225448608
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995236416148,
+          "before_norm": 2.329000079580428,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 1,
+          "tensor_after": [
+            0.004976447766346431,
+            4.1461061797783357e-07,
+            0.006892665077559049,
+            2.3082098153277568e-06,
+            0.005048381504608184,
+            1.7336068341494862e-05,
+            0.001456717621159019,
+            0.0003428591589909047
+          ],
+          "tensor_before": [
+            1.1590152771288829,
+            9.656286223417588e-05,
+            1.6053025163451131,
+            0.0005375823364838489,
+            1.1757686513473316,
+            0.004037572438535945,
+            0.33926970822122104,
+            0.07985194027423859
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995221814476,
+          "before_norm": 1.7964456351185614,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 1,
+          "tensor_after": [
+            0.0044501574333894,
+            6.318583602209969e-07,
+            0.0073600751335436395,
+            5.550668046556925e-06,
+            0.004895147310860399,
+            1.4031792154779179e-05,
+            0.001398007269686627,
+            0.0003289037267677486
+          ],
+          "tensor_before": [
+            0.7994469722338551,
+            0.00011350997567654428,
+            1.322198115900015,
+            0.000997147847189817,
+            0.8793870228063961,
+            0.0025207364113133354,
+            0.25114452537181614,
+            0.05908579379320145
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 1,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995222217133,
+          "before_norm": 2.632021494714732,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 2,
+          "tensor_after": [
+            0.0033874325209541627,
+            4.103341991143014e-07,
+            0.007838055686451118,
+            1.1618101775618056e-06,
+            0.005061097375823882,
+            4.381117342197818e-06,
+            0.0011773261141114946,
+            0.00029877127963118255
+          ],
+          "tensor_before": [
+            0.8915799435642145,
+            0.00010800089533577642,
+            2.0629940904636843,
+            0.0003057910841429073,
+            1.332092345323472,
+            0.0011531200526584556,
+            0.3098749143130301,
+            0.07863727957010269
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522695159,
+          "before_norm": 2.609137068399159,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 2,
+          "tensor_after": [
+            0.0034031257207856828,
+            2.8894066414726194e-07,
+            0.007855460556184293,
+            9.508327488405517e-07,
+            0.0050351647655248405,
+            4.069629209777302e-06,
+            0.0011245833809973042,
+            0.00030461413552984595
+          ],
+          "tensor_before": [
+            0.8879225704831493,
+            7.538861556519771e-05,
+            2.0495983091430037,
+            0.00024808542025354355,
+            1.3137441336612028,
+            0.0010618225424174285,
+            0.2934193575026024,
+            0.07947804033756256
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228284991,
+          "before_norm": 1.9663740499696738,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 2,
+          "tensor_after": [
+            0.0034460585777869746,
+            4.470194620458947e-07,
+            0.007953875583336628,
+            1.8904569340243372e-06,
+            0.004873709971037458,
+            6.213400771590717e-06,
+            0.001008978380533272,
+            0.0002988635387737304
+          ],
+          "tensor_before": [
+            0.6776243405169257,
+            8.790079014253206e-05,
+            1.564030200547387,
+            0.00037173472861546167,
+            0.9583541380694963,
+            0.0012217875650710655,
+            0.1984029854410288,
+            0.05876778066158295
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 2,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234337984,
+          "before_norm": 2.296956859345053,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 3,
+          "tensor_after": [
+            0.0031869227898272826,
+            6.37548130968761e-07,
+            0.0076278304180761826,
+            3.449999474665553e-06,
+            0.0055405657073021395,
+            3.2459238531510664e-06,
+            0.0009314642290951443,
+            0.00030678024631924927
+          ],
+          "tensor_before": [
+            0.7320227653192701,
+            0.00014644212461467043,
+            1.7520805752986088,
+            0.0007924503930662269,
+            1.272644646622568,
+            0.0007455750566724537,
+            0.21395341762074385,
+            0.07046613097190857
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233378179,
+          "before_norm": 2.2976349506382223,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 3,
+          "tensor_after": [
+            0.0033886765826888383,
+            8.389555232659076e-07,
+            0.007611916608460985,
+            2.4155167438298664e-06,
+            0.005449600418044425,
+            5.512581010058096e-06,
+            0.0008820931202637227,
+            0.00031501002376899123
+          ],
+          "tensor_before": [
+            0.7785945459204471,
+            0.00019276144540169172,
+            1.7489413985676057,
+            0.0005549978315219035,
+            1.2521198347664089,
+            0.0012665904684385516,
+            0.20267289489592472,
+            0.07237783819437027
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233180462,
+          "before_norm": 1.9254938777466066,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 3,
+          "tensor_after": [
+            0.0034311507593898162,
+            1.0176066825057135e-06,
+            0.007794227682720438,
+            6.910947972235945e-06,
+            0.005162336892657727,
+            6.784371154600047e-06,
+            0.0008565473919839726,
+            0.00030599592719227076
+          ],
+          "tensor_before": [
+            0.6606662927276963,
+            0.00019593963677650783,
+            1.5007744839449106,
+            0.0013306994249871877,
+            0.9940052819589033,
+            0.0013063271256717917,
+            0.16492775570266816,
+            0.058919355273246765
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 3,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995227829895,
+          "before_norm": 2.204686925802149,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 4,
+          "tensor_after": [
+            0.003369258735485865,
+            7.412434200934086e-07,
+            0.008099895910380914,
+            2.2897239535714603e-06,
+            0.004740876779460633,
+            3.3398039905771717e-06,
+            0.0006381780375877699,
+            0.00039558258140459657
+          ],
+          "tensor_before": [
+            0.7428164219498791,
+            0.00016342104635414675,
+            1.785774313413971,
+            0.0005048126862059413,
+            1.0452154051516809,
+            0.0007363225724417366,
+            0.14069834557321967,
+            0.08721361309289932
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523231765,
+          "before_norm": 2.1858280869155267,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 4,
+          "tensor_after": [
+            0.0034005792766700596,
+            9.438749356538678e-07,
+            0.008146913674976743,
+            2.5952404797826717e-06,
+            0.0046287260708064845,
+            3.0463566682056385e-06,
+            0.0007033096605408313,
+            0.000379468547180295
+          ],
+          "tensor_before": [
+            0.7433085231024458,
+            0.00020631493359257272,
+            1.7807761230242618,
+            0.0005672752328362167,
+            1.0117604269804221,
+            0.000665881504762301,
+            0.15373147369605683,
+            0.0829453393816948
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995226405347,
+          "before_norm": 1.8188129861329514,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 4,
+          "tensor_after": [
+            0.0034620133962272957,
+            7.989788997966238e-07,
+            0.008060450002663738,
+            2.925653348455856e-06,
+            0.004737335738639214,
+            3.0929681592672123e-06,
+            0.0007208479871966973,
+            0.0002855224011000246
+          ],
+          "tensor_before": [
+            0.6296757936619592,
+            0.00014531938939220312,
+            1.4660458131734386,
+            0.0005321218820288736,
+            0.8616331877649197,
+            0.0005625533363665314,
+            0.1311088308440954,
+            0.05193120986223221
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 4,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230899695,
+          "before_norm": 2.70262897694461,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 5,
+          "tensor_after": [
+            0.0033527188688051964,
+            9.554638030355325e-07,
+            0.008072689471070638,
+            1.3802173476833202e-06,
+            0.004805457614499152,
+            2.2003517843054953e-06,
+            0.0006516935077666576,
+            0.000271533674094826
+          ],
+          "tensor_before": [
+            0.9061159491243095,
+            0.00025822654167131546,
+            2.1817494885697224,
+            0.0003730217137639204,
+            1.2987375197328388,
+            0.000594673729328197,
+            0.17612865908852723,
+            0.07338551431894302
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522997144,
+          "before_norm": 2.41825694946371,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 5,
+          "tensor_after": [
+            0.003313857158355107,
+            5.906740952852886e-07,
+            0.008111804818814877,
+            1.838884815568334e-06,
+            0.004754634900341315,
+            2.207951964524927e-06,
+            0.0007181357347387103,
+            0.00030756680644117296
+          ],
+          "tensor_before": [
+            0.801376192430384,
+            0.00014284024329647832,
+            1.9616437736289718,
+            0.00044468980934148067,
+            1.1497934366242477,
+            0.0005339397690769715,
+            0.1736637594175954,
+            0.07437758892774582
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995236363239,
+          "before_norm": 2.07652116104896,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 5,
+          "tensor_after": [
+            0.0033724906334888275,
+            1.0286938518589253e-06,
+            0.007909810474329456,
+            3.1009597141035614e-06,
+            0.005050374940172958,
+            4.611289586014884e-06,
+            0.0006958312588955185,
+            0.0002657250443007797
+          ],
+          "tensor_before": [
+            0.7003051508754565,
+            0.00021361055999170178,
+            1.6424896647953295,
+            0.000643921147757105,
+            1.0487215435117319,
+            0.0009575444917940284,
+            0.1444909013441983,
+            0.05517839640378952
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 5,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230468519,
+          "before_norm": 2.3183267476021547,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 6,
+          "tensor_after": [
+            0.0032592050624977854,
+            7.383340657301075e-07,
+            0.008185850590598374,
+            2.0735284353912115e-06,
+            0.00466769509663397,
+            4.4259920753944605e-06,
+            0.000753450411883337,
+            0.00011936333612538874
+          ],
+          "tensor_before": [
+            0.7555905878846427,
+            0.00017117004183797872,
+            1.8977485436031876,
+            0.00048071187169618305,
+            1.0821247539609307,
+            0.0010260900802189956,
+            0.17467450549073849,
+            0.027672335505485535
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233058456,
+          "before_norm": 1.941807848381854,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 6,
+          "tensor_after": [
+            0.0034671207466083365,
+            8.838898233879006e-07,
+            0.008294575018947408,
+            1.696172112933685e-06,
+            0.0043262659276896345,
+            6.242183899125982e-06,
+            0.0006711959411040443,
+            0.00010899611515924335
+          ],
+          "tensor_before": [
+            0.6732485499704107,
+            0.0001716345026967108,
+            1.6106478546376908,
+            0.0003293641861369909,
+            0.840078112931038,
+            0.0012121127758221752,
+            0.13033341777116114,
+            0.02116496115922928
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231759965,
+          "before_norm": 1.7707447962263179,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 6,
+          "tensor_after": [
+            0.0034260821538105862,
+            1.5565482510454042e-06,
+            0.008124421756861722,
+            2.902797229204299e-06,
+            0.004657468763275672,
+            4.806451440484912e-06,
+            0.0007484972272553584,
+            5.7788372942013666e-05
+          ],
+          "tensor_before": [
+            0.6066720033106903,
+            0.0002756251021101883,
+            1.438628441277738,
+            0.0005140115563666076,
+            0.8247192503813708,
+            0.0008511002951418783,
+            0.1325398203267007,
+            0.010232850909233093
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 6,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233602888,
+          "before_norm": 2.3786216658596366,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 7,
+          "tensor_after": [
+            0.0032779382612682525,
+            5.47493047396927e-07,
+            0.008024193220443801,
+            2.7784415793228526e-06,
+            0.004909424960647684,
+            4.174141575194128e-06,
+            0.0008123636627120363,
+            0.0003239366924390197
+          ],
+          "tensor_before": [
+            0.7796978688920003,
+            0.00013022794479875462,
+            1.908652894384574,
+            0.0006608864465991697,
+            1.1677670142723608,
+            0.00099287082947273,
+            0.1932306717706309,
+            0.07705231755971909
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229036655,
+          "before_norm": 2.173814663432007,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 7,
+          "tensor_after": [
+            0.0035020900264765434,
+            7.296698754210055e-07,
+            0.0079842531535525,
+            1.865246371526891e-06,
+            0.004846902080838473,
+            3.8686649790213495e-06,
+            0.0006280234753977946,
+            0.0003163532237522304
+          ],
+          "tensor_before": [
+            0.7612898274077307,
+            0.00015861678401073024,
+            1.735629486616481,
+            0.0004054701782059273,
+            1.0536271845644434,
+            0.0008409764765423022,
+            0.13652072865197545,
+            0.06876935809850693
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228933717,
+          "before_norm": 2.12115770264547,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 7,
+          "tensor_after": [
+            0.0035429041221970137,
+            8.489371065425437e-07,
+            0.00810379827253221,
+            2.333458067823376e-06,
+            0.004604401962027591,
+            3.6840123356774537e-06,
+            0.0007211789721182447,
+            0.00023569523182231933
+          ],
+          "tensor_before": [
+            0.7515061949175946,
+            0.00018007303502161405,
+            1.718944232800824,
+            0.0004949634888866966,
+            0.9766667348612788,
+            0.0007814374722016409,
+            0.15297350742992888,
+            0.04999469965696335
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 7,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232671196,
+          "before_norm": 2.397145283166343,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 8,
+          "tensor_after": [
+            0.0032679825323612198,
+            6.424089428153819e-07,
+            0.008077692540674019,
+            2.4002686014783526e-06,
+            0.004843940142136191,
+            3.011039235428298e-06,
+            0.0007479005097767192,
+            0.00021897836995776743
+          ],
+          "tensor_before": [
+            0.7833832641409023,
+            0.00015399483037459674,
+            1.9363411802086896,
+            0.0005753795210318365,
+            1.1611633806880073,
+            0.0007217901962272087,
+            0.17928270350288122,
+            0.05249232053756714
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523222673,
+          "before_norm": 2.103178496382036,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 8,
+          "tensor_after": [
+            0.0035505825618446798,
+            6.648116171941772e-07,
+            0.0082294522316137,
+            2.766151278596297e-06,
+            0.0043779389186941915,
+            2.1277250007747302e-06,
+            0.000686353430779691,
+            0.00017872116586659104
+          ],
+          "tensor_before": [
+            0.746751244821429,
+            0.00013982181573690718,
+            1.7308015220008377,
+            0.0005817712696303255,
+            0.9207591393026161,
+            0.00044749876304966995,
+            0.14435244590387208,
+            0.037588268518447876
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995227151993,
+          "before_norm": 1.8572044673993946,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 8,
+          "tensor_after": [
+            0.0034492350863935682,
+            6.648910672704033e-07,
+            0.008005926111239833,
+            3.3043940131449174e-06,
+            0.00484800413605547,
+            2.439267055995167e-06,
+            0.0006947545581669292,
+            0.00014826885308139026
+          ],
+          "tensor_before": [
+            0.6405937873467171,
+            0.00012348392529645965,
+            1.4868648836256768,
+            0.0006136938357114248,
+            0.900373923522717,
+            0.0004530219763707473,
+            0.12903018709198386,
+            0.02753657102584839
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 8,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234117705,
+          "before_norm": 2.9892098958473925,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 9,
+          "tensor_after": [
+            0.0028929020862062463,
+            5.282430334088482e-07,
+            0.008385932775605459,
+            1.4780110838923343e-06,
+            0.004582606717947149,
+            5.270290828538585e-06,
+            0.000553464147356852,
+            2.2727774194208905e-05
+          ],
+          "tensor_before": [
+            0.8647495655140539,
+            0.00015790300596039744,
+            2.5067325191015057,
+            0.0004418087488124567,
+            1.3698379876257167,
+            0.0015754012804011994,
+            0.16544212829230648,
+            0.006793811917304993
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995227230161,
+          "before_norm": 2.596339359446787,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 9,
+          "tensor_after": [
+            0.0030903529162395298,
+            7.088010599782494e-07,
+            0.008295534233108727,
+            1.572954275647928e-06,
+            0.004612693324268961,
+            2.5241392814594796e-06,
+            0.0005969860845381318,
+            1.9843091649818234e-05
+          ],
+          "tensor_before": [
+            0.802360874013824,
+            0.00018402889759053457,
+            2.153803231241869,
+            0.0004083924975641461,
+            1.197612295393365,
+            0.0006553525114380898,
+            0.15499792137591653,
+            0.0051519423723220825
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523181022,
+          "before_norm": 2.3267169415421356,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 9,
+          "tensor_after": [
+            0.0030349289964542127,
+            6.88652541756658e-07,
+            0.008443463973437012,
+            2.41740619977463e-06,
+            0.004387125021752771,
+            1.829802414309416e-06,
+            0.000500122900429838,
+            5.311655513651203e-06
+          ],
+          "tensor_before": [
+            0.7061424085339945,
+            0.0001602300291415168,
+            1.964556003543569,
+            0.0005624622738724786,
+            1.0207602984262647,
+            0.0004257434229135739,
+            0.11636449781120864,
+            0.001235872507095337
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 9,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228502822,
+          "before_norm": 2.3044634545536864,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 10,
+          "tensor_after": [
+            0.003107018588173308,
+            7.395470813512713e-07,
+            0.008185675856510454,
+            2.560590059629473e-06,
+            0.004800513646961838,
+            7.571217965428288e-06,
+            0.0005433137878383468,
+            2.9415325116133317e-05
+          ],
+          "tensor_before": [
+            0.7160014203673978,
+            0.0001704260037217371,
+            1.8863599866112692,
+            0.0005900788970449381,
+            1.106261353947847,
+            0.0017447603461807097,
+            0.1252047341571227,
+            0.00677865743637085
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233731901,
+          "before_norm": 2.403389747397915,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 10,
+          "tensor_after": [
+            0.0033888957246862826,
+            5.404044379412026e-07,
+            0.008343029694042233,
+            1.2930361858473171e-06,
+            0.004320363944072139,
+            2.8579678882899626e-06,
+            0.0004923402116701872,
+            3.4530290577095e-05
+          ],
+          "tensor_before": [
+            0.814484112505873,
+            0.00012988031100577007,
+            2.0051561588212476,
+            0.00031076713937862034,
+            1.0383523350493946,
+            0.0006868814000916359,
+            0.11832859806966776,
+            0.008298978209495544
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522749198,
+          "before_norm": 1.9634725464334823,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 10,
+          "tensor_after": [
+            0.0032201973757060584,
+            6.712765245012632e-07,
+            0.008155129089986423,
+            2.324462511333671e-06,
+            0.004778777117069274,
+            2.6852656397302846e-06,
+            0.000536071935972746,
+            2.4530518203391694e-06
+          ],
+          "tensor_before": [
+            0.6322772164404598,
+            0.0001318033642884363,
+            1.6012379716303127,
+            0.00045640204290384585,
+            0.9383002160197007,
+            0.0005272447877010185,
+            0.10525630311742562,
+            0.0004816502332687378
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 10,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995240286913,
+          "before_norm": 2.7377215652162357,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 11,
+          "tensor_after": [
+            0.0031624281943670373,
+            4.996818085756025e-07,
+            0.008037605966775984,
+            3.399660120157199e-06,
+            0.005009844542349142,
+            4.792790260050122e-06,
+            0.0005412970606675753,
+            6.529486563522369e-05
+          ],
+          "tensor_before": [
+            0.8657851998702891,
+            0.000136799032046955,
+            2.200473765461977,
+            0.0009307327201767024,
+            1.3715565974778696,
+            0.0013121331415289884,
+            0.14819213342567253,
+            0.017875924706459045
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995235677643,
+          "before_norm": 2.5810033176213856,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 11,
+          "tensor_after": [
+            0.0034055302002397323,
+            4.311094863041237e-07,
+            0.008053254771276531,
+            1.403414376436662e-06,
+            0.004815291246958513,
+            4.231325997122457e-06,
+            0.0005939511817909643,
+            8.676692232256755e-05
+          ],
+          "tensor_before": [
+            0.8789688922119996,
+            0.00011126955441033426,
+            2.0785487190259087,
+            0.000362221889943833,
+            1.2428288602364204,
+            0.0010921071697138707,
+            0.1532990713624389,
+            0.022394582629203796
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230375076,
+          "before_norm": 2.2882102017380483,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 11,
+          "tensor_after": [
+            0.0032841989571749668,
+            4.847363352917105e-07,
+            0.008025387020782314,
+            3.495570508968653e-06,
+            0.004946888282472386,
+            3.290289242166417e-06,
+            0.0005769718475356616,
+            4.981477468390949e-05
+          ],
+          "tensor_before": [
+            0.7514941148947866,
+            0.00011091791608349312,
+            1.836378120920905,
+            0.0007998603981427456,
+            1.1319525636252534,
+            0.0007528876961432415,
+            0.1320233489008963,
+            0.011398673057556152
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 11,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231510742,
+          "before_norm": 2.767359430191408,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 12,
+          "tensor_after": [
+            0.0030614630244634165,
+            5.098985980638237e-07,
+            0.008321355973492987,
+            1.1976969831239573e-06,
+            0.004593645909884589,
+            2.525876416329724e-06,
+            0.0005146156252296926,
+            0.00012634666927624494
+          ],
+          "tensor_before": [
+            0.8472172599823584,
+            0.00014110733702416735,
+            2.3028193910267705,
+            0.00033144595826584795,
+            1.271227539081113,
+            0.0006990011128574728,
+            0.14241270724706587,
+            0.034964680671691895
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230916185,
+          "before_norm": 2.4635797187805992,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 12,
+          "tensor_after": [
+            0.003214099219860945,
+            4.716776300146567e-07,
+            0.008159822677192289,
+            1.8272957794111183e-06,
+            0.004760656743301012,
+            3.8975072485097465e-06,
+            0.0006369420619028327,
+            0.00013114164175931364
+          ],
+          "tensor_before": [
+            0.7918193430617484,
+            0.00011620159944037491,
+            2.0102383241317416,
+            0.00045016909803352015,
+            1.1728262994675815,
+            0.0009601824579913669,
+            0.15691583071415674,
+            0.03230780363082886
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232110417,
+          "before_norm": 2.161949707615145,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 12,
+          "tensor_after": [
+            0.0030753658846915236,
+            8.196136085059641e-07,
+            0.008262409212565953,
+            1.8316108732944946e-06,
+            0.00467361745857673,
+            2.682488743237028e-06,
+            0.0006446110379120952,
+            0.0001280178112210706
+          ],
+          "tensor_before": [
+            0.6648789552072786,
+            0.00017719642831089369,
+            1.7862921697429228,
+            0.0003959852516874286,
+            1.0104130713571322,
+            0.0005799408461627453,
+            0.13936172998378554,
+            0.027676820755004883
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 12,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233268543,
+          "before_norm": 2.6748059925968426,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 13,
+          "tensor_after": [
+            0.0034645805797621195,
+            5.645125644229916e-07,
+            0.008215475189407814,
+            1.7498055040721643e-06,
+            0.004466188036703227,
+            2.2854381829461887e-06,
+            0.0007412585818799046,
+            7.90254125604406e-05
+          ],
+          "tensor_before": [
+            0.9267085314328455,
+            0.00015099623252840184,
+            2.1974812735512796,
+            0.00046803925161746255,
+            1.1946192228298325,
+            0.0006113106766885871,
+            0.19827238735594466,
+            0.021137773990631104
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995237161363,
+          "before_norm": 2.227095915473474,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 13,
+          "tensor_after": [
+            0.0034058809203743722,
+            5.600365965512884e-07,
+            0.007998035739599755,
+            1.400008390632345e-06,
+            0.004874477474421992,
+            2.335959563238934e-06,
+            0.0008066527542045556,
+            0.00014169390487950295
+          ],
+          "tensor_before": [
+            0.758522710572515,
+            0.00012472558114064544,
+            1.781240121756417,
+            0.0003117954445086914,
+            1.0855934029154466,
+            0.0005202408448788037,
+            0.17964939084750944,
+            0.03155660629272461
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230924137,
+          "before_norm": 2.1374857724097422,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 13,
+          "tensor_after": [
+            0.003505659754309926,
+            6.082957984787605e-07,
+            0.008243085920544513,
+            1.7561522942794412e-06,
+            0.00437663042670014,
+            4.946634278864513e-06,
+            0.0007652849139827468,
+            0.00014562279102392495
+          ],
+          "tensor_before": [
+            0.749330143048424,
+            0.00013002242253354787,
+            1.761948727907514,
+            0.000375375236362388,
+            0.9354989723623082,
+            0.0010573365487295467,
+            0.16357863873866255,
+            0.031126677989959717
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 13,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232151455,
+          "before_norm": 2.4206395698293384,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 14,
+          "tensor_after": [
+            0.0033081711002509685,
+            4.294989333889701e-07,
+            0.008130004286095262,
+            1.6360381237064712e-06,
+            0.00473505016764661,
+            2.835269693485836e-06,
+            0.0007290174031372757,
+            8.222869655583054e-05
+          ],
+          "tensor_before": [
+            0.8007893677488179,
+            0.00010396626082941857,
+            1.9679819463461192,
+            0.0003960260414363329,
+            1.146185526786772,
+            0.000686316926387691,
+            0.17646892148299187,
+            0.019904613494873047
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.0099999952274798,
+          "before_norm": 2.4005234413919947,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 14,
+          "tensor_after": [
+            0.0031523600395635754,
+            3.539823159652194e-07,
+            0.008290248720204289,
+            1.3462565823122286e-06,
+            0.004570307805986524,
+            2.4814263723454014e-06,
+            0.0006630210212828847,
+            8.359710773220286e-05
+          ],
+          "tensor_before": [
+            0.7567317787567562,
+            8.497432455676122e-05,
+            1.9900945882735621,
+            0.0003231722001433163,
+            1.0971136258820724,
+            0.0005956725109983295,
+            0.15915982715286323,
+            0.020067691802978516
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995226509038,
+          "before_norm": 2.0497994411777616,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 14,
+          "tensor_after": [
+            0.003350065411101498,
+            5.544674816071857e-07,
+            0.008199209636368603,
+            1.8819530793106312e-06,
+            0.004591496394381299,
+            2.8150919401658943e-06,
+            0.0006737388396857159,
+            0.00011896500654984266
+          ],
+          "tensor_before": [
+            0.6866965490628022,
+            0.00011365476696979409,
+            1.6806743353494746,
+            0.0003857628234388505,
+            0.9411651233267959,
+            0.0005770376595340663,
+            0.13810301482408283,
+            0.024385452270507812
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 14,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522629416,
+          "before_norm": 2.4171741408365737,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 15,
+          "tensor_after": [
+            0.003223760870492449,
+            4.4386362354959586e-07,
+            0.008115602081907211,
+            1.1764347181839582e-06,
+            0.004776726988894189,
+            1.745832334436591e-06,
+            0.0009200697581193824,
+            0.00028393574757501483
+          ],
+          "tensor_before": [
+            0.7792395128129886,
+            0.00010728961727254202,
+            1.9616832854523165,
+            0.0002843648925990953,
+            1.1546186466766084,
+            0.0004219982784166198,
+            0.2223969909962584,
+            0.06863224506378174
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995223466193,
+          "before_norm": 2.2743171583288118,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 15,
+          "tensor_after": [
+            0.003111929501816475,
+            3.9574125539368553e-07,
+            0.008149832407438991,
+            8.160337913559107e-07,
+            0.004810510199572699,
+            2.6755639001245665e-06,
+            0.000832549806358418,
+            0.0002487477322574705
+          ],
+          "tensor_before": [
+            0.7077518042808474,
+            9.00041553459032e-05,
+            1.8535312522004077,
+            0.0001855920539927355,
+            1.0940631133190604,
+            0.0006085083937343636,
+            0.1893483218327103,
+            0.05657315254211426
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231186989,
+          "before_norm": 1.862195836455979,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 15,
+          "tensor_after": [
+            0.0032218000192741187,
+            5.682495221788757e-07,
+            0.007999172018315579,
+            2.4333522966210387e-06,
+            0.004985296079916638,
+            5.310204948007038e-06,
+            0.0008352072027372585,
+            0.0002870082971639931
+          ],
+          "tensor_before": [
+            0.5999625437476133,
+            0.00010581924004940148,
+            1.4896031934265863,
+            0.00045313806721371393,
+            0.9283602024978063,
+            0.0009888646109205276,
+            0.1555320143941723,
+            0.05344659090042114
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 15,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995235901378,
+          "before_norm": 2.0626435280833895,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 16,
+          "tensor_after": [
+            0.0031891640822225855,
+            6.57663983103958e-07,
+            0.008189856762182507,
+            1.15183843556401e-06,
+            0.004729018444010798,
+            2.264730136632348e-06,
+            0.0006258702200070636,
+            6.8938597905798815e-06
+          ],
+          "tensor_before": [
+            0.657811178314252,
+            0.0001356526982838852,
+            1.689276309714306,
+            0.00023758331885830373,
+            0.9754283931003882,
+            0.00046713331985627585,
+            0.12909477903674796,
+            0.0014219582080841064
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228688982,
+          "before_norm": 1.9960561416103968,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 16,
+          "tensor_after": [
+            0.003274030331013305,
+            9.263959233001044e-07,
+            0.008361110704258788,
+            1.5089406133414956e-06,
+            0.004368627003757418,
+            3.6552241454638386e-06,
+            0.0005361843389463637,
+            6.761469649063656e-06
+          ],
+          "tensor_before": [
+            0.6535151464069892,
+            0.0001849139190236577,
+            1.6689254335298414,
+            0.0003011931576924175,
+            0.8720028923952168,
+            0.0007296036102406103,
+            0.1070254554826922,
+            0.00134962797164917
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523389104,
+          "before_norm": 1.4924800616680274,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 16,
+          "tensor_after": [
+            0.003297034274573161,
+            7.939295281030813e-07,
+            0.0081090040677017,
+            1.772399991874069e-06,
+            0.004794144457594464,
+            3.7278866110507967e-06,
+            0.0006239373022900651,
+            1.9651814000098966e-05
+          ],
+          "tensor_before": [
+            0.4920760258346386,
+            0.0001184924537086994,
+            1.210253266543149,
+            0.00026452729294636326,
+            0.7155168419182901,
+            0.0005563799139146806,
+            0.09312144216881746,
+            0.002932995557785034
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 16,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228216856,
+          "before_norm": 2.0025429536740145,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 17,
+          "tensor_after": [
+            0.0033816114818193935,
+            6.716301367654789e-07,
+            0.008154517626165182,
+            1.2883592325292592e-06,
+            0.004666634816133295,
+            3.1839069020873058e-06,
+            0.0004853724757465095,
+            0.00023531136685051024
+          ],
+          "tensor_before": [
+            0.6771825465169478,
+            0.00013449688152948077,
+            1.6329779609726511,
+            0.00025799959836304365,
+            0.934514112595853,
+            0.00063759133873248,
+            0.09719797057914326,
+            0.04712213575839996
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233540088,
+          "before_norm": 1.9015793098773355,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 17,
+          "tensor_after": [
+            0.003163481665906156,
+            7.42926970948529e-07,
+            0.008320667822060448,
+            1.2807111726351402e-06,
+            0.004511280723956154,
+            2.551133150560475e-06,
+            0.0006189358398761739,
+            0.00015502054884564131
+          ],
+          "tensor_before": [
+            0.6015614153442009,
+            0.00014127352422011675,
+            1.5822417320496733,
+            0.00024353750384679078,
+            0.8578562164157264,
+            0.0004851184329227307,
+            0.11769561550481666,
+            0.029478400945663452
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231632839,
+          "before_norm": 1.5701899514031001,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 17,
+          "tensor_after": [
+            0.0033894487397465173,
+            6.92138480537369e-07,
+            0.007896748174677377,
+            1.4519031023388926e-06,
+            0.005049640462867213,
+            3.347383771194533e-06,
+            0.0007702171244655608,
+            0.0002465626166667789
+          ],
+          "tensor_before": [
+            0.532208089539919,
+            0.00010867893933630085,
+            1.2399400547474082,
+            0.00022797647425545648,
+            0.7928898485301401,
+            0.0005256030933212622,
+            0.12093877661760921,
+            0.03871503472328186
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 17,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995226660053,
+          "before_norm": 2.54409934200947,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 18,
+          "tensor_after": [
+            0.0030084768374601502,
+            3.5208891004588075e-07,
+            0.008461932553268787,
+            6.962296911966251e-07,
+            0.004375584664684927,
+            1.937975868011959e-06,
+            0.0004450359041842684,
+            2.9438704586937092e-05
+          ],
+          "tensor_before": [
+            0.7653867605095572,
+            8.957495867180197e-05,
+            2.152800731813523,
+            0.00017712783349497092,
+            1.1131927373130104,
+            0.0004930405591739138,
+            0.11322160753516575,
+            0.007489502429962158
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228063071,
+          "before_norm": 2.31898915718011,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 18,
+          "tensor_after": [
+            0.0033019351462616063,
+            3.1089873384775173e-07,
+            0.008479362763700538,
+            1.5808189178025837e-06,
+            0.004116465359057291,
+            1.5679763731614646e-06,
+            0.0005005099822473246,
+            4.163680932833813e-05
+          ],
+          "tensor_before": [
+            0.765715545337368,
+            7.209711350182305e-05,
+            1.9663559689248322,
+            0.00036659036474420654,
+            0.9546043097098345,
+            0.00036361219544577575,
+            0.11606777737161218,
+            0.009655535221099854
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232153802,
+          "before_norm": 1.851767563340116,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 18,
+          "tensor_after": [
+            0.0031623461031562235,
+            5.152351030795127e-07,
+            0.00815650359475781,
+            1.4408630064738045e-06,
+            0.004811449267783135,
+            2.2696718561060223e-06,
+            0.0005606220698122525,
+            8.106923633022234e-05
+          ],
+          "tensor_before": [
+            0.5855932729329112,
+            9.540961133372838e-05,
+            1.5103955983034558,
+            0.0002668144583918297,
+            0.8909689944759714,
+            0.00042029067866283684,
+            0.10381422545275541,
+            0.015012145042419434
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 18,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231085596,
+          "before_norm": 2.4172279450032725,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 19,
+          "tensor_after": [
+            0.0026226886922852896,
+            1.475089211139697e-06,
+            0.008323805244363694,
+            1.144674093600936e-06,
+            0.004821757582043881,
+            1.9877101115124816e-06,
+            0.0007408028821634898,
+            0.0001937327324412763
+          ],
+          "tensor_before": [
+            0.6339639428719733,
+            0.0003565628549309139,
+            2.0120544241850506,
+            0.00027669395158751295,
+            1.1655292723444952,
+            0.0004804750676708795,
+            0.1790690281761804,
+            0.04682964086532593
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523666226,
+          "before_norm": 2.3129006494837596,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 19,
+          "tensor_after": [
+            0.0032563381023836694,
+            3.0317129601950486e-07,
+            0.008321206298260603,
+            8.652927019496246e-07,
+            0.004417871989900493,
+            1.8250819121912144e-06,
+            0.0007630967297000391,
+            0.00023190284264273942
+          ],
+          "tensor_before": [
+            0.7531590099108757,
+            7.012054239016692e-05,
+            1.924613261729451,
+            0.00020013370081562552,
+            1.0218103863098134,
+            0.0004221235207662452,
+            0.17649677803165445,
+            0.05363684892654419
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995226890285,
+          "before_norm": 1.933761785035894,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 19,
+          "tensor_after": [
+            0.0030663023591814354,
+            5.636553934775907e-07,
+            0.008215278673035285,
+            1.1497547548413682e-06,
+            0.004744075165638346,
+            2.049002500882796e-06,
+            0.0007405257345857589,
+            0.0002285986120114103
+          ],
+          "tensor_before": [
+            0.5929501153991563,
+            0.00010899757959130858,
+            1.5886399536560245,
+            0.00022233528856918276,
+            0.917391563475503,
+            0.00039622846758727417,
+            0.14320010539090125,
+            0.044205546379089355
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 19,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231209651,
+          "before_norm": 2.545839561955591,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 20,
+          "tensor_after": [
+            0.003083843493763777,
+            2.7136708079463826e-07,
+            0.008235199415687774,
+            4.862038209426257e-07,
+            0.004709612870882145,
+            9.829337491208103e-07,
+            0.0006787372810901294,
+            0.00017368231783621013
+          ],
+          "tensor_before": [
+            0.7850974496915241,
+            6.908573831832136e-05,
+            2.0965506471830206,
+            0.00012377975125884555,
+            1.1989924495430453,
+            0.00025023928281637614,
+            0.17279570470733846,
+            0.04421675205230713
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230908795,
+          "before_norm": 2.239878296891073,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 20,
+          "tensor_after": [
+            0.0031482089001766355,
+            4.7480619617307527e-07,
+            0.008094904462054624,
+            8.974486294925403e-07,
+            0.004906426462256164,
+            1.0048562278046248e-06,
+            0.0006824581488849913,
+            0.00014978415856603533
+          ],
+          "tensor_before": [
+            0.705160816253113,
+            0.00010635086214784943,
+            1.8131609460987312,
+            0.0002010176643453046,
+            1.0989803392148412,
+            0.00022507567002956637,
+            0.15286239293765025,
+            0.03354984521865845
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229248961,
+          "before_norm": 1.6652017718335737,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 20,
+          "tensor_after": [
+            0.0032696875727666118,
+            7.905195550592806e-07,
+            0.008185616616338364,
+            2.2423149089653003e-06,
+            0.004672477479617556,
+            3.5435889295178677e-06,
+            0.0006693867503682451,
+            0.0001567984145367518
+          ],
+          "tensor_before": [
+            0.5444692140434763,
+            0.00013163751917138995,
+            1.363070979759281,
+            0.0003733908496874457,
+            0.7780621483469903,
+            0.0005900793361717288,
+            0.11146645413763705,
+            0.02611011266708374
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 20,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232557247,
+          "before_norm": 2.116166599063986,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 21,
+          "tensor_after": [
+            0.00339439020181382,
+            5.061623689844985e-07,
+            0.008209087450408926,
+            1.1523829429998321e-06,
+            0.0045539233592674306,
+            1.5137351556828997e-06,
+            0.00059183521132925,
+            2.0304814825067297e-05
+          ],
+          "tensor_before": [
+            0.718309858880713,
+            0.00010711244066073957,
+            1.737180495178552,
+            0.000243863547211365,
+            0.9636865107756336,
+            0.0003203317327493805,
+            0.12524225072529643,
+            0.004296839237213135
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995237576833,
+          "before_norm": 2.190187361503917,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 21,
+          "tensor_after": [
+            0.00334093347740527,
+            4.0740114096169274e-07,
+            0.00822666785309794,
+            9.541452410576916e-07,
+            0.004557344949822689,
+            2.2403618908292938e-06,
+            0.0006238401274829408,
+            3.779806866077706e-05
+          ],
+          "tensor_before": [
+            0.7317273765452774,
+            8.922852503520607e-05,
+            1.8017952542833113,
+            0.0002089757884259029,
+            0.9981444057056553,
+            0.000490681460228502,
+            0.13663274176931317,
+            0.008278489112854004
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995236893697,
+          "before_norm": 1.7384064942484556,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 21,
+          "tensor_after": [
+            0.0031701499457406964,
+            5.211093651353183e-07,
+            0.008433019083929693,
+            1.371409084707169e-06,
+            0.004306219580988766,
+            1.8730210050226494e-06,
+            0.0005390890967094831,
+            9.66411334957229e-06
+          ],
+          "tensor_before": [
+            0.5511011877814112,
+            9.059003381136104e-05,
+            1.4660022127423025,
+            0.0002384067590736264,
+            0.7485963645253613,
+            0.00032560734328159293,
+            0.0937156433325311,
+            0.0016800165176391602
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 21,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231876883,
+          "before_norm": 2.1956479994573006,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 22,
+          "tensor_after": [
+            0.0035179386099354936,
+            6.405935220581679e-07,
+            0.008086860524719358,
+            1.4329445793692557e-06,
+            0.004667941630009782,
+            2.339653538625787e-06,
+            0.0006300009667578966,
+            0.00020027783466503024
+          ],
+          "tensor_before": [
+            0.7724158567425597,
+            0.00014065185652584807,
+            1.7755907595728346,
+            0.0003146243410349445,
+            1.0249161584985718,
+            0.0005137058158782459,
+            0.1383261022157061,
+            0.04397398233413696
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232415956,
+          "before_norm": 1.9312382168292626,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 22,
+          "tensor_after": [
+            0.003723117484597482,
+            5.482087083305127e-07,
+            0.008189111845738896,
+            1.4164211701779966e-06,
+            0.004338033503101945,
+            3.065961326535585e-06,
+            0.0005039610834857392,
+            6.49989815428853e-05
+          ],
+          "tensor_before": [
+            0.7190230204249296,
+            0.00010587221105104229,
+            1.581513330216009,
+            0.00027354480074013253,
+            0.8377780069484104,
+            0.0005921104530113264,
+            0.09732693771072924,
+            0.012552857398986816
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231015009,
+          "before_norm": 1.8087550631972704,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 22,
+          "tensor_after": [
+            0.0035185332521803225,
+            4.765666448214794e-07,
+            0.008237229612600148,
+            1.4712381633256167e-06,
+            0.004412126424392974,
+            2.02943524391904e-06,
+            0.0005311514113328332,
+            0.00013743640738539398
+          ],
+          "tensor_before": [
+            0.6364167866962495,
+            8.61992749716342e-05,
+            1.4899137877921573,
+            0.00026611107184723603,
+            0.7980459810675596,
+            0.00036707529785294713,
+            0.09607232589230161,
+            0.02485889196395874
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 22,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233751188,
+          "before_norm": 2.1488573068290897,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 23,
+          "tensor_after": [
+            0.0033675623894981643,
+            4.736814923504649e-07,
+            0.008373203472974978,
+            9.823034970053899e-07,
+            0.004290228164986354,
+            2.939034489489744e-06,
+            0.0003350206655345474,
+            0.0001748869544826448
+          ],
+          "tensor_before": [
+            0.7236414503940138,
+            0.00010178744110793548,
+            1.7992828041674258,
+            0.00021108310658661,
+            0.9219092525922422,
+            0.0006315568777333261,
+            0.07199119431480298,
+            0.03758072853088379
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233143768,
+          "before_norm": 2.341123494688152,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 23,
+          "tensor_after": [
+            0.003410563608509787,
+            3.1881158872881814e-07,
+            0.008247403008664124,
+            7.604231701107005e-07,
+            0.004487585324557792,
+            1.7493982119167005e-06,
+            0.00045179668355593367,
+            7.58822716306895e-05
+          ],
+          "tensor_before": [
+            0.7984554392668137,
+            7.463776565136755e-05,
+            1.9308198161034031,
+            0.00017802453921745656,
+            1.050599644529108,
+            0.0004095559161332938,
+            0.10577123348179872,
+            0.01776498556137085
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995224957042,
+          "before_norm": 1.790038428373741,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 23,
+          "tensor_after": [
+            0.0031568309343318352,
+            5.440724486174216e-07,
+            0.00824703062412407,
+            1.7528285058445826e-06,
+            0.004663789158902769,
+            1.7462363944813423e-06,
+            0.0005060774902301479,
+            0.00011729737161658704
+          ],
+          "tensor_before": [
+            0.5650851378276398,
+            9.739110525876743e-05,
+            1.4762508784448267,
+            0.0003137631871134192,
+            0.834836580909894,
+            0.00031258317144253303,
+            0.09058985872377405,
+            0.020996689796447754
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 23,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523050141,
+          "before_norm": 2.26312451813972,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 24,
+          "tensor_after": [
+            0.0033900446686964407,
+            7.347759780036356e-07,
+            0.00821231696969056,
+            1.5348582347525176e-06,
+            0.0045323684052139095,
+            3.840121757301936e-06,
+            0.0006654970469498064,
+            0.00028299191035330296
+          ],
+          "tensor_before": [
+            0.7672096860653033,
+            0.00016628903344850367,
+            1.8585504753077184,
+            0.00034735769578114826,
+            1.025731895227626,
+            0.00086906778354497,
+            0.15061034006587518,
+            0.06404462456703186
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229897722,
+          "before_norm": 2.2535376086314796,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 24,
+          "tensor_after": [
+            0.003457236456334406,
+            9.026166179207654e-07,
+            0.008303787738954224,
+            1.2079382847043448e-06,
+            0.004337592675264929,
+            2.144224119060597e-06,
+            0.0004774288807873457,
+            0.0002277596213389188
+          ],
+          "tensor_before": [
+            0.779101609755191,
+            0.00020340814696664285,
+            1.8712906884963647,
+            0.000272213560487954,
+            0.9774932891548079,
+            0.00048320920134615575,
+            0.10759044597312409,
+            0.05132651329040527
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523012461,
+          "before_norm": 1.9501504768695073,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 24,
+          "tensor_after": [
+            0.0035779300260426494,
+            5.720611857783635e-07,
+            0.008271838864322872,
+            1.551621143138699e-06,
+            0.004296097006842902,
+            2.5005344532179907e-06,
+            0.000517657973821029,
+            0.00022488858667202294
+          ],
+          "tensor_before": [
+            0.6977505265926994,
+            0.00011156059152460773,
+            1.6131338205365833,
+            0.00030258961185613246,
+            0.8378039620093339,
+            0.0004876420787050086,
+            0.10095114234290757,
+            0.043856680393218994
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 24,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995237339661,
+          "before_norm": 2.6825112209478625,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 25,
+          "tensor_after": [
+            0.0033992755873912136,
+            5.146549295115876e-07,
+            0.008253069842819719,
+            1.920766858422926e-06,
+            0.004455111417607964,
+            4.1420863733789415e-06,
+            0.0006468320519418409,
+            0.00025541699142195284
+          ],
+          "tensor_before": [
+            0.911859924042416,
+            0.00013805682875824214,
+            2.213896300657492,
+            0.0005152481207545709,
+            1.195089206784257,
+            0.0011111198462929674,
+            0.17351350343412997,
+            0.06851592659950256
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234315323,
+          "before_norm": 2.6102766446887378,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 25,
+          "tensor_after": [
+            0.003229780357462165,
+            4.188973359098712e-07,
+            0.008251702857229303,
+            9.596511433307964e-07,
+            0.004589121194968429,
+            2.204954739133112e-06,
+            0.0005989911970482634,
+            0.00024288624990731478
+          ],
+          "tensor_before": [
+            0.8430624260042555,
+            0.00010934384389862614,
+            2.1539237518099545,
+            0.0002504956136865303,
+            1.1978881566986832,
+            0.000575554457097046,
+            0.15635334831724867,
+            0.06340005993843079
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233474864,
+          "before_norm": 1.9388243836672745,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 25,
+          "tensor_after": [
+            0.00362330689608378,
+            5.107035322140427e-07,
+            0.007935682715428804,
+            3.083948854015367e-06,
+            0.004829349402645266,
+            3.1661602269618464e-06,
+            0.0007120179123607705,
+            0.00025862461188808084
+          ],
+          "tensor_before": [
+            0.7024959108601888,
+            9.901649376702887e-05,
+            1.538590248456585,
+            0.0005979237958977194,
+            0.9363264842799127,
+            0.0006138631580591633,
+            0.138047832643607,
+            0.0501427948474884
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 25,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995239417622,
+          "before_norm": 2.552552422865068,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 26,
+          "tensor_after": [
+            0.0031581229937374454,
+            4.2694398840883257e-07,
+            0.007981101856345362,
+            1.185873400957843e-06,
+            0.0050888150164850165,
+            3.2639803044492097e-06,
+            0.0006388684721271703,
+            0.00015483431343454868
+          ],
+          "tensor_before": [
+            0.8061278348645524,
+            0.00010897974332635406,
+            2.0372190577633607,
+            0.0003027005447313564,
+            1.298947327798038,
+            0.0008331484930712883,
+            0.16307460426870368,
+            0.03952229022979736
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995225342555,
+          "before_norm": 2.6533834226276123,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 26,
+          "tensor_after": [
+            0.003175718714893919,
+            2.435483339376979e-07,
+            0.008023181357508683,
+            1.5192413314501592e-06,
+            0.005001029696756915,
+            2.065613486670821e-06,
+            0.0007242236307161992,
+            9.20408929232508e-05
+          ],
+          "tensor_before": [
+            0.8426403420719564,
+            6.462274118815272e-05,
+            2.128858658645362,
+            0.0004031131651746749,
+            1.3269655607659625,
+            0.000548086719910229,
+            0.19216438997042304,
+            0.024421989917755127
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523112145,
+          "before_norm": 2.0676905077559042,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 26,
+          "tensor_after": [
+            0.002947076534769244,
+            4.621909561304792e-07,
+            0.008072204128911777,
+            1.2114703464289523e-06,
+            0.005080161512275978,
+            3.406692146917035e-06,
+            0.0005734799349875497,
+            0.0001312688400503248
+          ],
+          "tensor_before": [
+            0.6093645090304539,
+            9.556683078616875e-05,
+            1.669082781439138,
+            0.0002504946921812519,
+            1.050420674072692,
+            0.0007043988360553662,
+            0.11857795824870336,
+            0.027142345905303955
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 26,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523482842,
+          "before_norm": 2.770590553127219,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 27,
+          "tensor_after": [
+            0.0032462513562823334,
+            5.151516705319079e-07,
+            0.008014284815737944,
+            1.3023810792161828e-06,
+            0.004991994259336414,
+            4.624346828878168e-06,
+            0.0005553405057140033,
+            6.754710921086371e-05
+          ],
+          "tensor_before": [
+            0.89940376445462,
+            0.00014272750236436218,
+            2.220431238504032,
+            0.00036083665124265004,
+            1.3830778709988596,
+            0.0012812177776859203,
+            0.1538621884116964,
+            0.018714547157287598
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522975469,
+          "before_norm": 2.293926012420929,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 27,
+          "tensor_after": [
+            0.003041637368947287,
+            4.600089370679893e-07,
+            0.007717911730800404,
+            1.847648344345675e-06,
+            0.00554359387845217,
+            3.4922817759249346e-06,
+            0.0006679892007731156,
+            6.728107837261632e-05
+          ],
+          "tensor_before": [
+            0.6977294389213091,
+            0.00010552269694692737,
+            1.7704326925783338,
+            0.0004238370646452201,
+            1.2716600276096595,
+            0.00080110397219319,
+            0.15323185501658515,
+            0.015433788299560547
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523190318,
+          "before_norm": 2.212993552667336,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 27,
+          "tensor_after": [
+            0.003113242173278421,
+            4.505951962938031e-07,
+            0.007923206724330478,
+            2.2475197578199974e-06,
+            0.005211123744787234,
+            3.7598299953275494e-06,
+            0.0006071393351070591,
+            7.729660865152255e-05
+          ],
+          "tensor_before": [
+            0.6889588146783842,
+            9.971647486348694e-05,
+            1.7534013754540687,
+            0.0004973749182505618,
+            1.1532188751057706,
+            0.0008320483463785161,
+            0.13435960674986785,
+            0.017105698585510254
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 27,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229534023,
+          "before_norm": 2.6007802663395276,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 28,
+          "tensor_after": [
+            0.0027823049127145573,
+            4.237804807440817e-07,
+            0.007937275194218626,
+            1.0339789607056162e-06,
+            0.0053690455400560244,
+            4.6947020697487e-06,
+            0.0006525680371284254,
+            7.634206849616021e-05
+          ],
+          "tensor_before": [
+            0.7236167157858476,
+            0.00011021604393489984,
+            2.0643118530247397,
+            0.00026891533650655347,
+            1.3963714369204985,
+            0.0012209894304988848,
+            0.16971868951418542,
+            0.01985490322113037
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995225863045,
+          "before_norm": 2.6789318990141147,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 28,
+          "tensor_after": [
+            0.0027628189257703807,
+            5.098484753456242e-07,
+            0.007752782603322691,
+            7.970083146304959e-07,
+            0.005642105726759126,
+            4.791342493023829e-06,
+            0.0006481687276605313,
+            8.714598516235128e-05
+          ],
+          "tensor_before": [
+            0.7401407286466829,
+            0.0001365850000616517,
+            2.0769186538188396,
+            0.0002135132007941474,
+            1.5114824223619492,
+            0.001283568623489472,
+            0.17364007079164007,
+            0.02334582805633545
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233968287,
+          "before_norm": 2.326782312099139,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 28,
+          "tensor_after": [
+            0.002772477972637326,
+            5.619131271498601e-07,
+            0.008094861144745958,
+            1.589881513721715e-06,
+            0.005150586010749677,
+            4.899911004131229e-06,
+            0.0005015755498181441,
+            7.970244041644037e-05
+          ],
+          "tensor_before": [
+            0.6450955784363898,
+            0.00013074501387979,
+            1.8834988698606367,
+            0.0003699309919042336,
+            1.1984298150085737,
+            0.0011401031694216863,
+            0.11670576822900487,
+            0.018545031547546387
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 28,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523288012,
+          "before_norm": 2.989993140758915,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 29,
+          "tensor_after": [
+            0.0029046045119977978,
+            3.356327123338089e-07,
+            0.008069783169900275,
+            1.122394881234415e-06,
+            0.00510736853881235,
+            5.39334530726329e-06,
+            0.0005943688096173651,
+            5.7085406297119334e-05
+          ],
+          "tensor_before": [
+            0.8684751705315071,
+            0.00010035399882409145,
+            2.4128607835272007,
+            0.0003355954568144036,
+            1.5271004166259574,
+            0.0016126073374856662,
+            0.17771595241441632,
+            0.01706850528717041
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233921612,
+          "before_norm": 2.9744575592457725,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 29,
+          "tensor_after": [
+            0.00294255508211239,
+            3.4941591488883123e-07,
+            0.00787486742138812,
+            1.0439094661955813e-06,
+            0.005360407703621502,
+            4.81270271892403e-06,
+            0.0007655351583725925,
+            8.77391648828052e-05
+          ],
+          "tensor_before": [
+            0.875250937822245,
+            0.00010393232920263407,
+            2.3423470106046413,
+            0.00031050658137960206,
+            1.5944312795474613,
+            0.0014315186679996286,
+            0.22770529250286659,
+            0.026097655296325684
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523371158,
+          "before_norm": 2.4783451690003457,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 29,
+          "tensor_after": [
+            0.0028414617304162687,
+            4.386988484466558e-07,
+            0.007957307384803774,
+            1.1869988071704457e-06,
+            0.005305788072024374,
+            4.443775495824365e-06,
+            0.000666381926874204,
+            0.00010856245353352278
+          ],
+          "tensor_before": [
+            0.7042126313257767,
+            0.00010872476754632088,
+            1.9720963718133315,
+            0.00029417941345274496,
+            1.3149580496002728,
+            0.0011013214990835815,
+            0.16515252188979995,
+            0.026905536651611328
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 29,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995238045322,
+          "before_norm": 2.5272263419109113,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 30,
+          "tensor_after": [
+            0.003121488265802493,
+            4.5136007021013964e-07,
+            0.007974071532438502,
+            1.1796585127443247e-06,
+            0.005116444274519802,
+            6.402558216765183e-06,
+            0.0006789507921770629,
+            0.0001771445240592584
+          ],
+          "tensor_before": [
+            0.7888711113093662,
+            0.00011406896147881718,
+            2.0152293241087764,
+            0.0002981265507331462,
+            1.293041888929159,
+            0.001618072143443255,
+            0.17158631447679137,
+            0.044768452644348145
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232670826,
+          "before_norm": 2.3350331006643303,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 30,
+          "tensor_after": [
+            0.003139688444725109,
+            5.110098992312601e-07,
+            0.007849595925534558,
+            1.5384704506896425e-06,
+            0.005307032734789382,
+            7.240380987570811e-06,
+            0.0005869947546655734,
+            0.0001299637951888144
+          ],
+          "tensor_before": [
+            0.7331279947431859,
+            0.00011932256023185656,
+            1.8329075049814605,
+            0.0003592381149522316,
+            1.2392103006163309,
+            0.0016906537142909943,
+            0.1370652843405261,
+            0.030346989631652832
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995226651657,
+          "before_norm": 1.995279173086874,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 30,
+          "tensor_after": [
+            0.0030850812906305924,
+            6.695442141076965e-07,
+            0.007958803170718298,
+            1.943592703913332e-06,
+            0.00517004657503394,
+            6.25556514844479e-06,
+            0.0006247379937778982,
+            0.00014109410403762013
+          ],
+          "tensor_before": [
+            0.6155601385282397,
+            0.00013359282596340504,
+            1.5880041787789327,
+            0.0003878011947555403,
+            1.0315691179710091,
+            0.0012481604673040948,
+            0.12465273117527238,
+            0.0281522274017334
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 30,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229368041,
+          "before_norm": 2.23166067990259,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 31,
+          "tensor_after": [
+            0.0030459363507075463,
+            4.1669547189888804e-07,
+            0.007937868325540396,
+            7.04603834899935e-07,
+            0.0052311242931502,
+            3.5972406977419587e-06,
+            0.0005852601351588508,
+            7.223831926239654e-05
+          ],
+          "tensor_before": [
+            0.6797499613676378,
+            9.299233348702191e-05,
+            1.7714637078184745,
+            0.0001572437420666662,
+            1.1674099971176441,
+            0.0008027824355903869,
+            0.1306102655837895,
+            0.01612114906311035
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523183516,
+          "before_norm": 2.1478950339742946,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 31,
+          "tensor_after": [
+            0.003046021665158935,
+            4.348056763126473e-07,
+            0.007890265377022901,
+            1.9125520357667832e-06,
+            0.005298340371309295,
+            5.3235010934500205e-06,
+            0.0006228918247398714,
+            7.022698991931975e-05
+          ],
+          "tensor_before": [
+            0.6542537930676035,
+            9.339173977553148e-05,
+            1.6947469904045755,
+            0.00041079630344600005,
+            1.1380284391249786,
+            0.0011434327164617862,
+            0.13379068974867206,
+            0.015084028244018555
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233893272,
+          "before_norm": 2.154737832666205,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 31,
+          "tensor_after": [
+            0.00290107243454709,
+            5.056706070781681e-07,
+            0.008151196472990443,
+            1.0551559197930034e-06,
+            0.004982048946581916,
+            3.4834224386025e-06,
+            0.0005634171472898625,
+            5.8441208238946274e-05
+          ],
+          "tensor_before": [
+            0.625105351374448,
+            0.00010895880979306154,
+            1.7563699788387197,
+            0.00022735854830850097,
+            1.0735014470404702,
+            0.0007505865689195384,
+            0.12140168235851075,
+            0.012592554092407227
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 31,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233925793,
+          "before_norm": 2.2753765688383547,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 32,
+          "tensor_after": [
+            0.003501725853433479,
+            3.661331715130868e-07,
+            0.007896073625058987,
+            1.2082441514175425e-06,
+            0.004990688686630981,
+            3.1587912272517384e-06,
+            0.000676224712693314,
+            0.0001599282113602385
+          ],
+          "tensor_before": [
+            0.7967748751712038,
+            8.330912257964656e-05,
+            1.7966549479325757,
+            0.00027492117444669707,
+            1.135570150937704,
+            0.0007187442966170342,
+            0.15386665877215228,
+            0.036389708518981934
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523356875,
+          "before_norm": 2.658009047830865,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 32,
+          "tensor_after": [
+            0.0035995858594041652,
+            4.954791533378822e-07,
+            0.008015523084966874,
+            1.0830256518234791e-06,
+            0.004725091567976053,
+            2.041983914607051e-06,
+            0.0006752318764048852,
+            0.00010882088827202097
+          ],
+          "tensor_before": [
+            0.9567736344727864,
+            0.00013169887249064055,
+            2.1305343037750926,
+            0.00028786933093689237,
+            1.2559342123144142,
+            0.0005427614376401552,
+            0.17947733066511323,
+            0.02892470359802246
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995227296228,
+          "before_norm": 1.9015695319765753,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 32,
+          "tensor_after": [
+            0.0035226244099705083,
+            4.875267709189659e-07,
+            0.00806218356330041,
+            1.0898672725991015e-06,
+            0.0047058304249209355,
+            2.8566015047861294e-06,
+            0.0006458218025357805,
+            0.00017401904915459454
+          ],
+          "tensor_before": [
+            0.6698518443579513,
+            9.27066505484463e-05,
+            1.5330809940284265,
+            0.0002072459387900402,
+            0.8948468036233287,
+            0.0005432028961346111,
+            0.12280756418642477,
+            0.033090949058532715
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 32,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995235026319,
+          "before_norm": 2.6403011682087114,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 33,
+          "tensor_after": [
+            0.0033254773412462416,
+            2.5698573605533334e-07,
+            0.00818136823361773,
+            6.67531336186117e-07,
+            0.004673451065099692,
+            1.9780294683125565e-06,
+            0.0004063974300931676,
+            3.290296263003256e-06
+          ],
+          "tensor_before": [
+            0.8780265890450555,
+            6.78520058364629e-05,
+            2.160128639595124,
+            0.00017624845849410753,
+            1.2339324190716625,
+            0.000522259597763925,
+            0.10730121253451903,
+            0.0008687376976013184
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228453306,
+          "before_norm": 2.386038269564222,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 33,
+          "tensor_after": [
+            0.003031972371417279,
+            3.6783251400365483e-07,
+            0.007901099711049079,
+            1.198562304549265e-06,
+            0.005302369962090827,
+            1.7087759898384238e-06,
+            0.0005123906836922531,
+            4.467152029974386e-05
+          ],
+          "tensor_before": [
+            0.7234405558213675,
+            8.776628739822155e-05,
+            1.885233527169139,
+            0.00028598169329490725,
+            1.265166369776684,
+            0.00040772067951189964,
+            0.12225843564563052,
+            0.010658800601959229
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230140134,
+          "before_norm": 2.1101952428851942,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 33,
+          "tensor_after": [
+            0.003254588362976406,
+            4.310646770023498e-07,
+            0.008069432715518802,
+            1.0073854585927976e-06,
+            0.004905080967705644,
+            3.6452164890473375e-06,
+            0.00048103629276572584,
+            2.418960866634734e-05
+          ],
+          "tensor_before": [
+            0.6867820151366713,
+            9.09631061062333e-05,
+            1.7028086648575027,
+            0.00021257810237556307,
+            1.0350683469057753,
+            0.0007692122192555726,
+            0.10150809825148567,
+            0.005104482173919678
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 33,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232131654,
+          "before_norm": 2.968473569351959,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 34,
+          "tensor_after": [
+            0.0031703905652129944,
+            1.5115711162812825e-07,
+            0.008167579272204286,
+            4.214559546121537e-07,
+            0.004782493913144312,
+            1.6486944536280392e-06,
+            0.0005896468263186777,
+            0.00013871846022084355
+          ],
+          "tensor_before": [
+            0.941122508101576,
+            4.4870610460885756e-05,
+            2.4245254749472243,
+            0.0001251081455153877,
+            1.4196713555628024,
+            0.0004894108171829572,
+            0.17503518700109272,
+            0.041178226470947266
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232694604,
+          "before_norm": 2.6900436584029808,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 34,
+          "tensor_after": [
+            0.0031716525444973934,
+            2.416798107720641e-07,
+            0.007825191543606188,
+            4.731103131795518e-07,
+            0.005304586716195313,
+            1.796236090104464e-06,
+            0.0007369125582017895,
+            0.00015880251885391772
+          ],
+          "tensor_before": [
+            0.8531887863376001,
+            6.501295577904873e-05,
+            2.10501169279579,
+            0.00012726880140168147,
+            1.4269576664721069,
+            0.0004831955816479225,
+            0.19823278865279217,
+            0.042718589305877686
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523088958,
+          "before_norm": 2.362945391070321,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 34,
+          "tensor_after": [
+            0.0031008668459771927,
+            1.9866636487551513e-07,
+            0.008162272309397586,
+            6.59731968756914e-07,
+            0.004835680924107207,
+            2.0860076837016724e-06,
+            0.0005946625235939274,
+            0.0001562108373036608
+          ],
+          "tensor_before": [
+            0.7327182526986682,
+            4.694379980474499e-05,
+            1.9287012929896723,
+            0.00015589113584963925,
+            1.1426455401146183,
+            0.0004929124621025529,
+            0.14051557221172764,
+            0.03691178560256958
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 34,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228318358,
+          "before_norm": 2.9244291612911364,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 35,
+          "tensor_after": [
+            0.0032258592574560267,
+            2.795029966705137e-07,
+            0.00813301828645327,
+            5.226989178182677e-07,
+            0.004808674512073076,
+            2.1430458895184735e-06,
+            0.0005566141062623112,
+            0.00012072861863998696
+          ],
+          "tensor_before": [
+            0.9433801399002851,
+            8.173870931695234e-05,
+            2.378444719661327,
+            0.0001528596681899536,
+            1.4062634669630731,
+            0.0006267189010361769,
+            0.162777929356889,
+            0.03530624508857727
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229620562,
+          "before_norm": 2.660543331530633,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 35,
+          "tensor_after": [
+            0.003421156622464156,
+            2.6300924264941775e-07,
+            0.007984429856909841,
+            8.068388972150871e-07,
+            0.00490840031702248,
+            2.6793809171331106e-06,
+            0.0006520882017014061,
+            0.00016386342758778483
+          ],
+          "tensor_before": [
+            0.9102139785982639,
+            6.997478176857463e-05,
+            2.124293174381596,
+            0.00021466308864338465,
+            1.3059017961974677,
+            0.0007128612388331777,
+            0.1734909732266618,
+            0.04359659552574158
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228069736,
+          "before_norm": 2.3368279957011757,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 35,
+          "tensor_after": [
+            0.0031712863619757386,
+            1.979858143559453e-07,
+            0.007985566753885832,
+            1.0179915878879244e-06,
+            0.005079089109480771,
+            3.0732867063249893e-06,
+            0.0005978875495201511,
+            0.00013763998867943883
+          ],
+          "tensor_before": [
+            0.741075428151833,
+            4.626590154926866e-05,
+            1.8660904850762539,
+            0.00023788723557727562,
+            1.1868963300521842,
+            0.0007181745892349305,
+            0.1397161046897131,
+            0.032164111733436584
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 35,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995229597098,
+          "before_norm": 2.5354487068896523,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 36,
+          "tensor_after": [
+            0.003470257537850364,
+            1.927109424337201e-07,
+            0.00802095278525324,
+            6.471564562645524e-07,
+            0.004817340078351775,
+            3.397560038299842e-06,
+            0.0006421160497077936,
+            4.942851956002414e-05
+          ],
+          "tensor_before": [
+            0.87986641991703,
+            4.886089417209936e-05,
+            2.0336724054921,
+            0.0001640832745568625,
+            1.221412451248408,
+            0.0008614343481487741,
+            0.1628053076054765,
+            0.012532353401184082
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.0099999952267727,
+          "before_norm": 2.501525851436156,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 36,
+          "tensor_after": [
+            0.003252659967851228,
+            2.512408026390475e-07,
+            0.00808124840024391,
+            8.5647665089342e-07,
+            0.004865891276554385,
+            3.3937075829124446e-06,
+            0.0006607719180691586,
+            1.4851558489681338e-06
+          ],
+          "tensor_before": [
+            0.8136616870875104,
+            6.284856611751488e-05,
+            2.0215461431968826,
+            0.00021424995269171297,
+            1.2172158639771224,
+            0.0008489451287403449,
+            0.1652938812925523,
+            0.00037151575088500977
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522940043,
+          "before_norm": 2.0069188261546755,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 36,
+          "tensor_after": [
+            0.0033278999854980482,
+            3.4127330887306356e-07,
+            0.00805566272898876,
+            1.4375339161895037e-06,
+            0.004861604010385776,
+            3.7901761478883933e-06,
+            0.0006262173829249113,
+            6.265746924327686e-05
+          ],
+          "tensor_before": [
+            0.6678828311964166,
+            6.849081531662257e-05,
+            1.6167068903435946,
+            0.0002885015290993532,
+            0.9756849269460945,
+            0.0007606579419379047,
+            0.12567680453312358,
+            0.012574851512908936
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 36,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230118026,
+          "before_norm": 2.4138487036513774,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 37,
+          "tensor_after": [
+            0.0033741941777851955,
+            2.4947736479975835e-07,
+            0.008307182891595228,
+            8.886075503421896e-07,
+            0.004372565535017422,
+            2.9335311057690666e-06,
+            0.0006965993648242416,
+            2.9002896553720348e-05
+          ],
+          "tensor_before": [
+            0.8144798123877128,
+            6.0220089836708286e-05,
+            2.005229222673241,
+            0.00021449651876519882,
+            1.0554716669364215,
+            0.0007081103634653043,
+            0.168148627761439,
+            0.007000863552093506
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232738836,
+          "before_norm": 2.1957203854794773,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 37,
+          "tensor_after": [
+            0.0033175704030941125,
+            4.1047141670025373e-07,
+            0.008337929193012152,
+            7.228221437742622e-07,
+            0.004374582894072703,
+            3.649349608729988e-06,
+            0.0005792098231348364,
+            9.722272807266563e-06
+          ],
+          "tensor_before": [
+            0.7284460438131286,
+            9.012808821409694e-05,
+            1.830776982405055,
+            0.00015871160522179376,
+            0.9605365427515022,
+            0.0008012955208530393,
+            0.12717834208169287,
+            0.0021347403526306152
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230097912,
+          "before_norm": 1.8430215373078982,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 37,
+          "tensor_after": [
+            0.0031168417925055707,
+            4.359675118854341e-07,
+            0.008212690479028057,
+            1.1137564100383715e-06,
+            0.004727131006260198,
+            2.9946867223527573e-06,
+            0.0006998185639784105,
+            3.732246841536835e-05
+          ],
+          "tensor_before": [
+            0.5744409289175764,
+            8.034978876515352e-05,
+            1.513617265413121,
+            0.00020526780108521175,
+            0.8712208408432035,
+            0.0005519274705604053,
+            0.12897812968693384,
+            0.00687861442565918
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 37,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231588414,
+          "before_norm": 1.8205062500231866,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 38,
+          "tensor_after": [
+            0.0036394098558709853,
+            3.231961708154529e-07,
+            0.008042820756186219,
+            1.1328286383961348e-06,
+            0.0046465511597484545,
+            4.8751344986110535e-06,
+            0.0006898430053924185,
+            3.5897210182156414e-05
+          ],
+          "tensor_before": [
+            0.6625571542381465,
+            5.883809258211851e-05,
+            1.4642012440033172,
+            0.00020623226055188398,
+            0.84590794616053,
+            0.0008875217075427159,
+            0.12558640863737608,
+            0.0065351128578186035
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234003122,
+          "before_norm": 1.926368397394214,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 38,
+          "tensor_after": [
+            0.0034255744159372567,
+            4.425485773433107e-07,
+            0.008307597297942438,
+            1.1481799859349236e-06,
+            0.004349830296480075,
+            4.7389847517701665e-06,
+            0.0005723164227432235,
+            2.404304723313544e-05
+          ],
+          "tensor_before": [
+            0.6598921438690174,
+            8.52512010747791e-05,
+            1.6003500525979575,
+            0.00022118186681578206,
+            0.8379379602946369,
+            0.0009129034965109404,
+            0.11024927972912107,
+            0.0046315789222717285
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232370475,
+          "before_norm": 1.7893607363951112,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 38,
+          "tensor_after": [
+            0.0035706453029322096,
+            4.483999399683818e-07,
+            0.008050014866599037,
+            1.407602931221342e-06,
+            0.004692357673951694,
+            4.132880156850441e-06,
+            0.0006549922106489579,
+            2.0070281607331708e-05
+          ],
+          "tensor_before": [
+            0.6389175551423386,
+            8.023496296862807e-05,
+            1.4404387402890548,
+            0.0002518710660810461,
+            0.8396324578339002,
+            0.0007395216953652804,
+            0.11720179056541158,
+            0.003591299057006836
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 38,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523985041,
+          "before_norm": 2.231580106914352,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 39,
+          "tensor_after": [
+            0.003180417161459368,
+            5.686013533549075e-07,
+            0.008323786564385297,
+            7.026325132110092e-07,
+            0.004491148335052653,
+            3.2782197256693446e-06,
+            0.0006501557718943513,
+            7.9380399256479e-05
+          ],
+          "tensor_before": [
+            0.709735905004789,
+            0.0001268880102565886,
+            1.8575205351668533,
+            0.00015679814963924738,
+            1.0022362051802185,
+            0.0007315613454138925,
+            0.1450875391346232,
+            0.017714381217956543
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231742744,
+          "before_norm": 2.2540864453472507,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 39,
+          "tensor_after": [
+            0.003135199457729589,
+            2.287129918668016e-07,
+            0.008124560968268364,
+            6.167174679820534e-07,
+            0.004876552381588611,
+            2.526867722977087e-06,
+            0.0006170892703198347,
+            1.9208133380743675e-05
+          ],
+          "tensor_before": [
+            0.7067013964613625,
+            5.1553910360530685e-05,
+            1.8313471490589002,
+            0.00013901351459074025,
+            1.0992175857417366,
+            0.0005695780854008101,
+            0.13909732429114716,
+            0.004329681396484375
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523249037,
+          "before_norm": 1.818345223173349,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 39,
+          "tensor_after": [
+            0.003323995293830011,
+            4.2099543618462013e-07,
+            0.008143809017735933,
+            9.926456722625625e-07,
+            0.004713245548741108,
+            3.7114079869398065e-06,
+            0.0006439156348254103,
+            2.95540803563199e-06
+          ],
+          "tensor_before": [
+            0.6044173843552666,
+            7.655153984818065e-05,
+            1.4808263294056176,
+            0.00018049733805328283,
+            0.8570311602031169,
+            0.0006748624129944825,
+            0.11708614791620976,
+            0.0005373954772949219
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 39,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231882755,
+          "before_norm": 2.3126248163409753,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 40,
+          "tensor_after": [
+            0.0031356449426934,
+            3.6395609144490135e-07,
+            0.008384847394962005,
+            9.281448386077915e-07,
+            0.0044106782460918426,
+            3.2487691430360863e-06,
+            0.000624428078629082,
+            0.00013403368939179927
+          ],
+          "tensor_before": [
+            0.7251573769292851,
+            8.416943080747482e-05,
+            1.9391015410781463,
+            0.00021464518226993172,
+            1.0200248832220729,
+            0.0007513187696163154,
+            0.14440685765471822,
+            0.030996978282928467
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232075275,
+          "before_norm": 1.9753345304432524,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 40,
+          "tensor_after": [
+            0.0031644970152553105,
+            2.7197332934527585e-07,
+            0.008241644669572348,
+            9.363417239813477e-07,
+            0.004652352611754517,
+            4.7966324510054465e-06,
+            0.0006345893431751545,
+            0.00011850740702357143
+          ],
+          "tensor_before": [
+            0.6250943205920217,
+            5.3723856481479794e-05,
+            1.628001306788926,
+            0.00018495890219145358,
+            0.9189957137766216,
+            0.0009474958179760791,
+            0.12535268549685835,
+            0.02340918779373169
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995227496583,
+          "before_norm": 1.6624742328563693,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 40,
+          "tensor_after": [
+            0.003172261843734475,
+            5.22265239809991e-07,
+            0.008265674281486677,
+            2.4850562167441952e-06,
+            0.004612905744526638,
+            3.651226183314265e-06,
+            0.00057359581646749,
+            8.57710256241262e-05
+          ],
+          "tensor_before": [
+            0.5273806097572826,
+            8.682529254759708e-05,
+            1.3741477067737549,
+            0.00041313439648339137,
+            0.7668840596472296,
+            0.0006070072270529747,
+            0.09535887154881555,
+            0.0142592191696167
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 40,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228288625,
+          "before_norm": 2.1164113413581074,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 41,
+          "tensor_after": [
+            0.003217848686698248,
+            2.7319742544706104e-07,
+            0.008122717117081093,
+            7.692629034951473e-07,
+            0.004808881785525682,
+            2.7979668398498754e-06,
+            0.0007287601297102092,
+            0.0001018684561131522
+          ],
+          "tensor_before": [
+            0.6810294700843481,
+            5.7819839644828786e-05,
+            1.7191018820894097,
+            0.00016280775031424062,
+            1.0177576826622103,
+            0.0005921651621602448,
+            0.15423569521411595,
+            0.021559566259384155
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995230514445,
+          "before_norm": 2.2785795754725875,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 41,
+          "tensor_after": [
+            0.0033064120258607336,
+            2.261972397101359e-07,
+            0.008245718771433668,
+            6.622275190516021e-07,
+            0.00454799856194447,
+            2.1103923153400176e-06,
+            0.0006203579634205984,
+            8.078491373453289e-05
+          ],
+          "tensor_before": [
+            0.7533926510971728,
+            5.154086616072758e-05,
+            1.878853533695953,
+            0.00015089388137658918,
+            1.0362981571929923,
+            0.0004808699008772547,
+            0.14135356684523548,
+            0.018407493829727173
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233838592,
+          "before_norm": 1.730952721852285,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 41,
+          "tensor_after": [
+            0.0030866750184777745,
+            6.196359542680737e-07,
+            0.00828959837169825,
+            1.3570298684890245e-06,
+            0.00460596773278898,
+            3.3905846192496934e-06,
+            0.0007284395360735827,
+            9.656194015406072e-05
+          ],
+          "tensor_before": [
+            0.5342891068141925,
+            0.00010725610255795614,
+            1.4348909707752096,
+            0.00023489556791618534,
+            0.7972716178283225,
+            0.0005868944563533784,
+            0.1260894996804771,
+            0.016714423894882202
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 41,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995235786728,
+          "before_norm": 2.19560712820731,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 42,
+          "tensor_after": [
+            0.0034465596334709216,
+            2.3951603611325565e-07,
+            0.008180008910582164,
+            1.0011818687166599e-06,
+            0.0045449406700844,
+            2.565970200785806e-06,
+            0.0006999362102136895,
+            0.00024936237605288625
+          ],
+          "tensor_before": [
+            0.7567294502539806,
+            5.258833597213164e-05,
+            1.7960094435933636,
+            0.00021982031205101195,
+            0.9978908881114942,
+            0.0005633865098826649,
+            0.15367856442007488,
+            0.05475020408630371
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234417214,
+          "before_norm": 2.1222124226745716,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 42,
+          "tensor_after": [
+            0.0035338330864174245,
+            2.694784973275472e-07,
+            0.007940542336137604,
+            9.692163045618455e-07,
+            0.0048835980371969775,
+            2.612802849218605e-06,
+            0.0007433350785537543,
+            0.00024006488092709333
+          ],
+          "tensor_before": [
+            0.7499548045186375,
+            5.718908918918559e-05,
+            1.68515256202506,
+            0.00020568838574174577,
+            1.0364037363889294,
+            0.0005544925289540984,
+            0.15775156816630292,
+            0.05094689130783081
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995235992968,
+          "before_norm": 1.7751960684018073,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 42,
+          "tensor_after": [
+            0.0034359342534516484,
+            5.679721300767359e-07,
+            0.007828017008325609,
+            2.525253598983798e-06,
+            0.005116312054949184,
+            2.5737373857475705e-06,
+            0.0008299272385250765,
+            0.00022576238552574068
+          ],
+          "tensor_before": [
+            0.6099459882339587,
+            0.00010082623749360294,
+            1.3896271638975957,
+            0.0004482822374389075,
+            0.9082461370098917,
+            0.00045688907056149207,
+            0.14732842666592172,
+            0.040077269077301025
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 42,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233259102,
+          "before_norm": 2.2054353063866947,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 43,
+          "tensor_after": [
+            0.0036525286275147263,
+            1.9057761980290835e-07,
+            0.00806913256622199,
+            5.580219842030665e-07,
+            0.004584491526696593,
+            2.171402116777892e-06,
+            0.0007091481874560332,
+            0.0001660727139096707
+          ],
+          "tensor_before": [
+            0.8055419428807239,
+            4.203068090391443e-05,
+            1.7795958338205449,
+            0.000123068197066775,
+            1.011080429436919,
+            0.00047888892191509744,
+            0.15639811951828517,
+            0.03662627935409546
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228792354,
+          "before_norm": 2.22445405515487,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 43,
+          "tensor_after": [
+            0.0035497417746006925,
+            2.497273590486761e-07,
+            0.008210312652103702,
+            4.3609538077031587e-07,
+            0.0044196527346390966,
+            2.0496998451142226e-06,
+            0.0006639153534986744,
+            0.00012603856157511473
+          ],
+          "tensor_before": [
+            0.7896241262485829,
+            5.555073003726445e-05,
+            1.826347197682473,
+            9.700746064767234e-05,
+            0.9831319146772424,
+            0.00045594652456307894,
+            0.14768499215723968,
+            0.02803671360015869
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233536422,
+          "before_norm": 1.9872050150040717,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 43,
+          "tensor_after": [
+            0.00331192982323903,
+            2.8434270190788784e-07,
+            0.008122628657334912,
+            4.944313255569622e-07,
+            0.00474242477297795,
+            2.137971327966938e-06,
+            0.0007420300610184633,
+            0.00011279617319814861
+          ],
+          "tensor_before": [
+            0.6581486689432015,
+            5.650475087717747e-05,
+            1.6141336095378866,
+            9.82536877606073e-05,
+            0.9424174788858525,
+            0.0004248589428856683,
+            0.14745665520508466,
+            0.0224149227142334
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 43,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995224096921,
+          "before_norm": 2.194943492395396,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 44,
+          "tensor_after": [
+            0.003409879134914982,
+            1.955453398983714e-07,
+            0.008297373233070738,
+            8.267357333827879e-07,
+            0.004377242756831923,
+            2.8487403809092245e-06,
+            0.0005973383036372753,
+            9.565646905684844e-05
+          ],
+          "tensor_before": [
+            0.7484495586761889,
+            4.292111805994497e-05,
+            1.8212274083861124,
+            0.00018146390777109734,
+            0.9607805089975696,
+            0.0006252827148491719,
+            0.1311124439126617,
+            0.020996063947677612
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232237135,
+          "before_norm": 2.1263433128757923,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 44,
+          "tensor_after": [
+            0.003478957361294428,
+            4.903343098676637e-07,
+            0.00826234719701646,
+            8.299674016119069e-07,
+            0.004389920424281241,
+            3.817725101735617e-06,
+            0.0005921944526537436,
+            9.092861728277057e-05
+          ],
+          "tensor_before": [
+            0.7397461258596306,
+            0.00010426195635285579,
+            1.7568595086888832,
+            0.00017647964739008287,
+            0.9334482379885871,
+            0.0008117798112785847,
+            0.1259209323594247,
+            0.01933455467224121
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234363665,
+          "before_norm": 1.6762807487270126,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 44,
+          "tensor_after": [
+            0.003453523627447819,
+            3.1041364066242117e-07,
+            0.008048118232948275,
+            1.2137505060165188e-06,
+            0.004784431803483818,
+            3.2922084257561022e-06,
+            0.0006389693135549496,
+            4.231165803503245e-05
+          ],
+          "tensor_before": [
+            0.578907792715179,
+            5.2034065679061186e-05,
+            1.3490912090050144,
+            0.00020345875871798007,
+            0.8020054742152598,
+            0.0005518668205076024,
+            0.10710924895903684,
+            0.00709262490272522
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 44,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523640011,
+          "before_norm": 2.2607021191988568,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 45,
+          "tensor_after": [
+            0.003162750226456957,
+            2.776191481523983e-07,
+            0.00816415983631498,
+            1.0725778618890983e-06,
+            0.004801132870119506,
+            4.474494965143162e-06,
+            0.0005407262776068988,
+            1.1265333341725636e-05
+          ],
+          "tensor_before": [
+            0.7150039550029234,
+            6.276144901696111e-05,
+            1.8456742241769284,
+            0.00024247801998180928,
+            1.0853936409961695,
+            0.0010115504987455095,
+            0.12224216306901782,
+            0.002546757459640503
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234415082,
+          "before_norm": 2.201712555059071,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 45,
+          "tensor_after": [
+            0.0029116602641178855,
+            2.559063387812541e-07,
+            0.008021134410668134,
+            7.433171489181765e-07,
+            0.005162286041147956,
+            4.779041681356482e-06,
+            0.000728838316325817,
+            5.582151425187476e-05
+          ],
+          "tensor_before": [
+            0.6410642015257746,
+            5.634324638375443e-05,
+            1.7660240757283823,
+            0.0001636571455477325,
+            1.1365875400845296,
+            0.0010522081013969332,
+            0.1604693233956536,
+            0.01229029893875122
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.0099999952359748,
+          "before_norm": 2.0014961830390505,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 45,
+          "tensor_after": [
+            0.0032914382831207355,
+            5.0753199342046e-07,
+            0.008263438821211238,
+            1.612805580766638e-06,
+            0.00453896580501201,
+            3.879139066273355e-06,
+            0.0005267224708900114,
+            4.74610278615728e-05
+          ],
+          "tensor_before": [
+            0.6587804300837046,
+            0.00010158238108646215,
+            1.653924913825909,
+            0.00032280257482802705,
+            0.9084727060084036,
+            0.0007764085781694818,
+            0.10542335260090276,
+            0.009499311447143555
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 45,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234408234,
+          "before_norm": 2.197282381936874,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 46,
+          "tensor_after": [
+            0.003262889931996398,
+            4.680931614340971e-07,
+            0.007936486608694882,
+            5.810631218619889e-07,
+            0.005091825138159705,
+            4.2041701826399e-06,
+            0.0006616447548191918,
+            3.4044660424115136e-05
+          ],
+          "tensor_before": [
+            0.7169493977785134,
+            0.00010285333341230509,
+            1.7438710513285482,
+            0.000127676038045785,
+            1.1188182998332286,
+            0.0009237753495932379,
+            0.1453821035206881,
+            0.0074805766344070435
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995232043774,
+          "before_norm": 2.1426378544863445,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 46,
+          "tensor_after": [
+            0.0034109663817688605,
+            3.002811190032456e-07,
+            0.007982102614393199,
+            6.304120249515453e-07,
+            0.004931866506432981,
+            5.652131274577399e-06,
+            0.0005686993691096276,
+            6.702382233925164e-05
+          ],
+          "tensor_before": [
+            0.7308469180324902,
+            6.433939988455117e-05,
+            1.710276337499561,
+            0.00013507453052543934,
+            1.0567208901855125,
+            0.0012110476263872912,
+            0.1218517391509613,
+            0.014360785484313965
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995235034623,
+          "before_norm": 1.837809031246374,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 46,
+          "tensor_after": [
+            0.003445701340593219,
+            3.0490032216946227e-07,
+            0.008078311298493924,
+            1.3002917082664063e-06,
+            0.00475113031736392,
+            4.268485406948267e-06,
+            0.0005393329521403889,
+            6.15971366642043e-05
+          ],
+          "tensor_before": [
+            0.6332544062783111,
+            5.60348831720956e-05,
+            1.484640053486365,
+            0.00023896889776550565,
+            0.8731674367135596,
+            0.000784466479383763,
+            0.09911914354207134,
+            0.011320382356643677
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 46,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995236061487,
+          "before_norm": 2.341286136112384,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 47,
+          "tensor_after": [
+            0.003220784500228683,
+            2.9420020405392675e-07,
+            0.00833751204107384,
+            6.873204655416141e-07,
+            0.004449364152620448,
+            3.0252662078799105e-06,
+            0.0005552646972870629,
+            8.470496686641127e-05
+          ],
+          "tensor_before": [
+            0.7540781696080963,
+            6.888071959050004e-05,
+            1.9520510654319476,
+            0.0001609214650477173,
+            1.0417239559473421,
+            0.0007083017099267575,
+            0.13000341373334778,
+            0.019831866025924683
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995233005226,
+          "before_norm": 2.198344182810321,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 47,
+          "tensor_after": [
+            0.0032916586753877495,
+            3.3090377994917557e-07,
+            0.008390585208642302,
+            9.523849829234135e-07,
+            0.004307290698619494,
+            4.319423513454567e-06,
+            0.00045061799946415786,
+            8.44882451929152e-05
+          ],
+          "tensor_before": [
+            0.7236202145737226,
+            7.274407575724639e-05,
+            1.844540298163943,
+            0.0002093670978838593,
+            0.9468911958255487,
+            0.0009495584131277687,
+            0.09906139342222944,
+            0.01857343316078186
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999522785034,
+          "before_norm": 1.7774813372609106,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 47,
+          "tensor_after": [
+            0.003188482765321542,
+            3.373966540402933e-07,
+            0.00798095526271365,
+            1.5961200320733987e-06,
+            0.005070450267981614,
+            4.304375456921664e-06,
+            0.0006473609985129425,
+            9.629088890505955e-05
+          ],
+          "tensor_before": [
+            0.5667471311327954,
+            5.9971654373172286e-05,
+            1.4186005811005256,
+            0.0002837074885493047,
+            0.9012635013912186,
+            0.0007650950742645168,
+            0.1150672633112566,
+            0.017115533351898193
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 47,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995231566028,
+          "before_norm": 2.2808988344459213,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 48,
+          "tensor_after": [
+            0.003195506579844511,
+            2.850595326869603e-07,
+            0.00820185575890009,
+            6.262522204708676e-07,
+            0.004713749960999475,
+            2.9698783510539916e-06,
+            0.0005463460140497032,
+            1.6201363905565813e-05
+          ],
+          "tensor_before": [
+            0.7288630711706131,
+            6.50192273068013e-05,
+            1.8707612161805316,
+            0.00014284186394589044,
+            1.0751591915434864,
+            0.0006773995195940485,
+            0.1246160586885603,
+            0.003695368766784668
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995220803571,
+          "before_norm": 2.3293488331364696,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 48,
+          "tensor_after": [
+            0.00335748765347511,
+            1.5904183684996709e-07,
+            0.008208568284855952,
+            4.587042097865812e-07,
+            0.004573589463169228,
+            3.164461986253829e-06,
+            0.0006517642956644486,
+            6.372018106048927e-05
+          ],
+          "tensor_before": [
+            0.7820763703457487,
+            3.704640930334135e-05,
+            1.9120628091074832,
+            0.000106848261225188,
+            1.065349036374039,
+            0.0007371139236621326,
+            0.15181871243976633,
+            0.01484265923500061
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.00999999523335629,
+          "before_norm": 1.8716733662013838,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 48,
+          "tensor_after": [
+            0.003345077161352782,
+            2.724682626873564e-07,
+            0.008132545364567808,
+            7.443980424882015e-07,
+            0.00472740935087082,
+            2.653454489513816e-06,
+            0.0005686258254501348,
+            1.8087999706040137e-05
+          ],
+          "tensor_before": [
+            0.6260894811715585,
+            5.099718339897612e-05,
+            1.522147581413375,
+            0.00013932706717932137,
+            0.8848170391628172,
+            0.0004966402655885494,
+            0.10642823286522737,
+            0.003385484218597412
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 48,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234425654,
+          "before_norm": 2.293311852399547,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 49,
+          "tensor_after": [
+            0.0033910264967527428,
+            2.3092042466149335e-07,
+            0.00808614285730402,
+            5.370756640671702e-07,
+            0.004756319632352211,
+            4.179908486660645e-06,
+            0.0006845119293053428,
+            0.0001548768486827612
+          ],
+          "tensor_before": [
+            0.7776684970739023,
+            5.295728014934921e-05,
+            1.8544056098788382,
+            0.0001231682581238028,
+            1.090772936840732,
+            0.0009585838146691893,
+            0.15698000617696922,
+            0.035518109798431396
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995234251739,
+          "before_norm": 1.8265151948873943,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 49,
+          "tensor_after": [
+            0.003197285439977242,
+            3.038798586113179e-07,
+            0.008179703750816138,
+            5.043940638059558e-07,
+            0.004727932002715854,
+            5.056113966224827e-06,
+            0.0006943077885790417,
+            0.00018516698037274182
+          ],
+          "tensor_before": [
+            0.5839893217801412,
+            5.55041435893276e-05,
+            1.4940360308349823,
+            9.212838585439873e-05,
+            0.863564376451914,
+            0.0009235073263246134,
+            0.1268164337965475,
+            0.033821046352386475
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228122165,
+          "before_norm": 1.778475877644583,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 49,
+          "tensor_after": [
+            0.003205245095633065,
+            3.778155880229454e-07,
+            0.007974597900390859,
+            1.0992756514109631e-06,
+            0.005073028702317095,
+            3.5170123953185536e-06,
+            0.0006190351263780822,
+            0.00011514488141983747
+          ],
+          "tensor_before": [
+            0.5700453807343416,
+            6.719362362639147e-05,
+            1.4182636766209458,
+            0.00019550361591013404,
+            0.9022263480307192,
+            0.0006254924841428009,
+            0.11009395587786182,
+            0.020478248596191406
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 49,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    },
+    {
+      "adjacency": "fixed-slot replace-one client/update-generating dataset",
+      "alpha": 24.51544096077069,
+      "certified_epsilon": 1.0,
+      "client_clip_audits": [
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995228930296,
+          "before_norm": 1.8554223784204615,
+          "client": 0,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 50,
+          "tensor_after": [
+            0.003197360198093172,
+            3.635040359696075e-07,
+            0.008216545815057017,
+            6.025372159621687e-07,
+            0.00466751757767712,
+            3.2484767906768193e-06,
+            0.0006923913512414644,
+            5.481091193360044e-06
+          ],
+          "tensor_before": [
+            0.593245649868974,
+            6.74453856866023e-05,
+            1.524517024899698,
+            0.00011179615625202816,
+            0.866022069986931,
+            0.000602729939561126,
+            0.12846790172582173,
+            0.0010169744491577148
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995226637947,
+          "before_norm": 1.8361209633906324,
+          "client": 1,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 50,
+          "tensor_after": [
+            0.0032703035423440516,
+            2.721602318855588e-07,
+            0.008390996886706909,
+            6.118757092613494e-07,
+            0.004307198298361202,
+            4.417455398702384e-06,
+            0.0005856402970585437,
+            3.51968701579608e-05
+          ],
+          "tensor_before": [
+            0.6004675755674141,
+            4.9971935109293384e-05,
+            1.5406892643555368,
+            0.00011234783523943672,
+            0.7908540861132786,
+            0.0008110986340882934,
+            0.10753069426570648,
+            0.006462574005126953
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        },
+        {
+          "C": 0.01,
+          "after_norm": 0.009999995227004184,
+          "before_norm": 1.6386718778973752,
+          "client": 2,
+          "mechanism": "global",
+          "no_bn_transmitted": true,
+          "round": 50,
+          "tensor_after": [
+            0.0033401238252941043,
+            3.680733770356916e-07,
+            0.007917174023455044,
+            6.812819740377071e-07,
+            0.005069260236957016,
+            3.381216274857196e-06,
+            0.0006808643361824648,
+            2.907279849750921e-05
+          ],
+          "tensor_before": [
+            0.5473369595794128,
+            6.0315178375161295e-05,
+            1.2973656612606745,
+            0.00011163981515994926,
+            0.830685816286931,
+            0.0005540706612683174,
+            0.11157137687183115,
+            0.004764080047607422
+          ],
+          "tensor_count": 8,
+          "tensor_radius": 0.01
+        }
+      ],
+      "conversion": "Gaussian RDP composed at q=1, standard delta conversion",
+      "delta": 1e-05,
+      "noise_sd": 0.2815098660055329,
+      "q": 1,
+      "release": "50 noisy non-BN global broadcasts; trusted central aggregation",
+      "rho": 0.020819938339535462,
+      "round": 50,
+      "rounds": 50,
+      "sensitivity": 0.008123876923076923,
+      "sigma_sensitivity": 34.652157913159385,
+      "target_epsilon": 1,
+      "weights": [
+        0.4061938461538461,
+        0.3665538461538462,
+        0.2272523076923077
+      ]
+    }
+  ],
+  "elapsed_seconds": 119.41200184822083,
+  "job": {
+    "dataset": "paysim",
+    "epsilon": 1,
+    "mechanism": "global",
+    "method": "dp_global_eps1",
+    "result": "jobs/paysim/dp_global_eps1/321007.json",
+    "seed": 321007,
+    "stage": "tabular"
+  },
+  "job_sha256": "4d17ad5989fc67dde02b5aecbd1f0b43bab4360149d34f3d18cf493e078dea9f",
+  "method": "dp_global_eps1",
+  "no_bn_transmitted": true,
+  "partition_sha256": [
+    "fb9cf2dc96b6719fb4658a0fe558ef60c3cd81818545ab324c19c097e1715830",
+    "32d3b679fa196e3b70dd490132506225ecd0378f5d9d07dfe7769c9454dd3700",
+    "26f044d1bfe6e3d493b79dbe8bbba60961e7165a10a98f0cfb81e02dab36cddb"
+  ],
+  "payload_assertions": 150,
+  "payload_keys": [
+    "network.0.weight",
+    "network.0.bias",
+    "network.4.weight",
+    "network.4.bias",
+    "network.8.weight",
+    "network.8.bias",
+    "network.12.weight",
+    "network.12.bias"
+  ],
+  "seed": 321007,
+  "status": "COMPLETED",
+  "test": {
+    "auc_roc": 0.9446607570794748,
+    "f1": 0.5220137097828185,
+    "pr_auc": 0.4629674054128508
+  },
+  "torch_threads": 1,
+  "validation": {
+    "auc_roc": 0.9473099527163953,
+    "f1": 0.5259206574996048,
+    "pr_auc": 0.4165468368659692
+  }
+}

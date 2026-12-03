@@ -1,0 +1,273 @@
+{
+  "criteria": {
+    "confirm": "the optimum arm and the DP grid trained on FRESH_SEEDS 321100-321110; win if the paired F1 difference to the best DP arm whose aware TabLeak <= the arm's aware TabLeak is > 0 with two-sided p < 0.05 (one test per dataset, no further correction); the 39 recovery targets are the same as in selection",
+    "confirm_amendment": "amended 2026-11-02 10:26:53 before the confirm step ran (after an external review): the best DP comparator is chosen by F1 on the selection seeds 321000-321010, not on the fresh seeds, so the fresh-seed test is independent of the comparator choice",
+    "optimum": "per dataset, the smallest p on the r3 grid with ratio standard and least-squares <= ratio guess + 5 and plain and aware TabLeak (max of plain, James-Stein, posterior-mean decoder) <= TabLeak guess + 5; none if no grid point qualifies; the bracket (largest unprotected p, optimum) is reported with it",
+    "post_hoc": "BAF dnamut_r5_p0.50 aware TabLeak; added after the final summary, reported as post hoc, not part of the pre-registered rq2_aware verdict",
+    "written_at": "2026-11-02 10:17:34",
+    "written_before_runs": true
+  },
+  "datasets": {
+    "baf": {
+      "bracket": [
+        0.5,
+        0.55
+      ],
+      "confirm": {
+        "aware_tableak": 40.956340956340966,
+        "best_dp": "dp_eps10",
+        "candidates": [
+          "dp_eps10"
+        ],
+        "f1_diff": 0.1687702068498627,
+        "f1_dp_fresh": 0.03810587245658273,
+        "f1_fresh": 0.20687607930644542,
+        "local_only_f1_selection_seeds": 0.2156620616376716,
+        "p_two_sided": 3.40338252132537e-11,
+        "wins": true
+      },
+      "grid": {
+        "dnamut_r3_p0.10": {
+          "f1": 0.22081824983875678,
+          "p": 0.1,
+          "protected": false,
+          "ratio": 62.370062370062364,
+          "ratio_ls": 62.231462231462245,
+          "tableak": 75.60637560637562,
+          "tableak_aware": null
+        },
+        "dnamut_r3_p0.20": {
+          "f1": 0.21485704714949996,
+          "p": 0.2,
+          "protected": false,
+          "ratio": 51.004851004851,
+          "ratio_ls": 54.60845460845459,
+          "tableak": 65.41926541926543,
+          "tableak_aware": null
+        },
+        "dnamut_r3_p0.30": {
+          "f1": 0.21099064500434628,
+          "p": 0.3,
+          "protected": false,
+          "ratio": 42.134442134442146,
+          "ratio_ls": 50.03465003465002,
+          "tableak": 58.62785862785862,
+          "tableak_aware": 58.83575883575884
+        },
+        "dnamut_r3_p0.40": {
+          "f1": 0.21540830389159443,
+          "p": 0.4,
+          "protected": false,
+          "ratio": 39.708939708939724,
+          "ratio_ls": 47.124047124047124,
+          "tableak": 48.717948717948715,
+          "tableak_aware": 50.38115038115038
+        },
+        "dnamut_r3_p0.45": {
+          "f1": 0.20078048632011258,
+          "p": 0.45,
+          "protected": false,
+          "ratio": 40.81774081774082,
+          "ratio_ls": 46.29244629244629,
+          "tableak": 43.45114345114345,
+          "tableak_aware": 44.698544698544694
+        },
+        "dnamut_r3_p0.50": {
+          "f1": 0.19868360979065436,
+          "p": 0.5,
+          "protected": false,
+          "ratio": 36.036036036036045,
+          "ratio_ls": 44.421344421344415,
+          "tableak": 43.86694386694388,
+          "tableak_aware": 45.80734580734582
+        },
+        "dnamut_r3_p0.55": {
+          "f1": 0.2071331230282249,
+          "p": 0.55,
+          "protected": true,
+          "ratio": 38.045738045738055,
+          "ratio_ls": 43.52044352044352,
+          "tableak": 38.87733887733889,
+          "tableak_aware": 40.956340956340966
+        },
+        "dnamut_r3_p0.60": {
+          "f1": 0.20840654328631938,
+          "p": 0.6,
+          "protected": true,
+          "ratio": 37.837837837837846,
+          "ratio_ls": 44.490644490644485,
+          "tableak": 38.53083853083855,
+          "tableak_aware": 41.92654192654194
+        }
+      },
+      "optimum": "dnamut_r3_p0.55"
+    },
+    "ieee_cis": {
+      "bracket": [
+        0.25,
+        0.3
+      ],
+      "confirm": {
+        "aware_tableak": 68.42355175688509,
+        "best_dp": "dp_eps3000",
+        "candidates": [
+          "dp_eps10",
+          "dp_eps1000",
+          "dp_eps3000"
+        ],
+        "f1_diff": 0.11023905805569591,
+        "f1_dp_fresh": 0.1660427851312199,
+        "f1_fresh": 0.2762818431869158,
+        "local_only_f1_selection_seeds": 0.3345604018931048,
+        "p_two_sided": 2.513149217738438e-06,
+        "wins": true
+      },
+      "grid": {
+        "dnamut_r3_p0.10": {
+          "f1": 0.29708399416001163,
+          "p": 0.1,
+          "protected": false,
+          "ratio": 64.73748473748472,
+          "ratio_ls": 57.17948717948717,
+          "tableak": 91.50047483380817,
+          "tableak_aware": null
+        },
+        "dnamut_r3_p0.20": {
+          "f1": 0.28893401547930525,
+          "p": 0.2,
+          "protected": false,
+          "ratio": 57.57020757020755,
+          "ratio_ls": 55.09768009768009,
+          "tableak": 77.06552706552708,
+          "tableak_aware": 78.34757834757836
+        },
+        "dnamut_r3_p0.25": {
+          "f1": 0.28701364652187566,
+          "p": 0.25,
+          "protected": false,
+          "ratio": 54.2979242979243,
+          "ratio_ls": 54.28571428571428,
+          "tableak": 71.17758784425452,
+          "tableak_aware": 73.45679012345678
+        },
+        "dnamut_r3_p0.30": {
+          "f1": 0.2703727731568812,
+          "p": 0.3,
+          "protected": true,
+          "ratio": 52.34432234432235,
+          "ratio_ls": 54.54822954822954,
+          "tableak": 64.38746438746439,
+          "tableak_aware": 68.42355175688509
+        },
+        "dnamut_r3_p0.40": {
+          "f1": 0.2532912906443144,
+          "p": 0.4,
+          "protected": false,
+          "ratio": 49.15140415140415,
+          "ratio_ls": 53.43711843711846,
+          "tableak": 61.72839506172837,
+          "tableak_aware": null
+        },
+        "dnamut_r3_p0.50": {
+          "f1": 0.23110848849816312,
+          "p": 0.5,
+          "protected": true,
+          "ratio": 46.75213675213675,
+          "ratio_ls": 52.97313797313798,
+          "tableak": 55.17568850902184,
+          "tableak_aware": 58.54700854700854
+        }
+      },
+      "optimum": "dnamut_r3_p0.30"
+    },
+    "paysim": {
+      "bracket": [
+        0.3,
+        0.35
+      ],
+      "confirm": {
+        "aware_tableak": 64.95726495726494,
+        "best_dp": "dp_eps3000",
+        "candidates": [
+          "dp_eps10",
+          "dp_eps1000",
+          "dp_eps3000"
+        ],
+        "f1_diff": 0.13514465730609257,
+        "f1_dp_fresh": 0.6084524970287372,
+        "f1_fresh": 0.7435971543348295,
+        "local_only_f1_selection_seeds": 0.7739461701075533,
+        "p_two_sided": 2.0415270798583838e-10,
+        "wins": true
+      },
+      "grid": {
+        "dnamut_r3_p0.10": {
+          "f1": 0.772946901363294,
+          "p": 0.1,
+          "protected": false,
+          "ratio": 76.35327635327636,
+          "ratio_ls": 80.9116809116809,
+          "tableak": 91.73789173789173,
+          "tableak_aware": null
+        },
+        "dnamut_r3_p0.30": {
+          "f1": 0.7587546843157529,
+          "p": 0.3,
+          "protected": false,
+          "ratio": 66.38176638176637,
+          "ratio_ls": 73.78917378917377,
+          "tableak": 68.66096866096865,
+          "tableak_aware": 70.37037037037037
+        },
+        "dnamut_r3_p0.35": {
+          "f1": 0.749393273471322,
+          "p": 0.35,
+          "protected": true,
+          "ratio": 65.24216524216524,
+          "ratio_ls": 70.94017094017093,
+          "tableak": 62.962962962962955,
+          "tableak_aware": 64.95726495726494
+        },
+        "dnamut_r3_p0.40": {
+          "f1": 0.7384066257492706,
+          "p": 0.4,
+          "protected": true,
+          "ratio": 65.8119658119658,
+          "ratio_ls": 69.51566951566949,
+          "tableak": 58.404558404558394,
+          "tableak_aware": 62.3931623931624
+        },
+        "dnamut_r3_p0.45": {
+          "f1": 0.7254759002353857,
+          "p": 0.45,
+          "protected": true,
+          "ratio": 62.67806267806269,
+          "ratio_ls": 68.94586894586894,
+          "tableak": 50.142450142450144,
+          "tableak_aware": 55.84045584045584
+        },
+        "dnamut_r3_p0.50": {
+          "f1": 0.7220039082269214,
+          "p": 0.5,
+          "protected": true,
+          "ratio": 61.53846153846155,
+          "ratio_ls": 67.8062678062678,
+          "tableak": 46.72364672364672,
+          "tableak_aware": 54.41595441595442
+        }
+      },
+      "optimum": "dnamut_r3_p0.35"
+    }
+  },
+  "post_hoc_baf": {
+    "dnamut_r5_p0.50": {
+      "best_dp": "dp_eps1000",
+      "f1_diff": 0.10929698718238877,
+      "p_two_sided": 3.266107674036699e-07,
+      "protected": true,
+      "ratio_worst": 43.38184338184339,
+      "tableak": 41.99584199584201,
+      "tableak_aware": 44.62924462924463
+    }
+  }
+}

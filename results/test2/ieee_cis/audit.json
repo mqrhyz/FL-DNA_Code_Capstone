@@ -1,0 +1,34 @@
+{
+  "dataset": "ieee_cis",
+  "definition": "rows of the original test partition not selected by capped_parts",
+  "split_contract": "stable TransactionDT65/15/20; left join identity",
+  "rows": 18108,
+  "frauds": 623,
+  "fraud_rate": 0.034404683858156204,
+  "features": 476,
+  "original_test_rows": 118108,
+  "thesis_test_rows": 100000,
+  "thesis_test_frauds": 3441,
+  "checks": {
+    "raw_sha256_match": {
+      "datasets/ieee-fraud-detection/train_identity.csv": true,
+      "datasets/ieee-fraud-detection/train_transaction.csv": true
+    },
+    "selection_reproduced": true,
+    "saved_preprocessing_reproduces_test_x_max_abs_diff": 0.0,
+    "overlap_with_thesis_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "preprocessing": "artifacts/priority32_multidataset/prepared/ieee_cis/preprocessing.json",
+  "preprocessing_sha256": "9c86f8b7c76f8261bcb550f9986c6b754e132f7743a9015c67a6af279bf51194",
+  "files_sha256": {
+    "test2_x.npy": "40d216e7705ba8d28c32774acc9b9285c389b08f11ef9b6bc43ed7cb9751bacf",
+    "test2_y.npy": "f6764b84721c17e91b6110f9b297b46bef27478cfaba0dbc6f25076064bf2928",
+    "test2_source_ids.npy": "3bb24c4e7179e40d818ba88829d1d186c477a4ea711c7b731e568afd56f0943a"
+  },
+  "seconds": 23.6,
+  "completed_at": "2026-12-01T14:33:42.269416+00:00"
+}

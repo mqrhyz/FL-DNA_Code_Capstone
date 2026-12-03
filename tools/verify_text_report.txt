@@ -1,0 +1,181 @@
+
+== method
+  OK       u for 0.137 in [-0.3, 0.3]                                               thesis 185.7      data 185.725
+  OK       probability of rounding up to 186                                        thesis 0.73       data 0.725
+  OK       186 in base 4 = 2322                                                     thesis 2322       data 2322
+  OK       GTGG decodes to 0.104 at p = 0.3                                         thesis 0.104      data 0.103922
+  OK       epsilon_0 at p = 0.3                                                     thesis 1.95       data 1.94591
+  OK       epsilon_0 at p = 0.5                                                     thesis 1.1        data 1.09861
+  OK       encoding + mutation time per PaySim update (ms)                          thesis 1.3        data 1.28119
+
+== setup
+  OK       paysim fraud rate (%)                                                    thesis 0.13       data 0.129082
+  OK       ieee_cis fraud rate (%)                                                  thesis 3.5        data 3.499
+  OK       baf fraud rate (%)                                                       thesis 1.1        data 1.1029
+  OK       paysim train rows                                                        thesis 325000     data 325000
+  OK       paysim validation rows                                                   thesis 75000      data 75000
+  OK       paysim test rows                                                         thesis 100000     data 100000
+  OK       ieee_cis train rows                                                      thesis 325000     data 325000
+  OK       ieee_cis validation rows                                                 thesis 75000      data 75000
+  OK       ieee_cis test rows                                                       thesis 100000     data 100000
+  OK       baf train rows                                                           thesis 337833     data 337833
+  OK       baf validation rows                                                      thesis 59662      data 59662
+  OK       baf test rows                                                            thesis 102505     data 102505
+  OK       paysim input features                                                    thesis 13         data 13
+  OK       ieee_cis input features                                                  thesis 476        data 476
+  OK       baf input features                                                       thesis 58         data 58
+  OK       paysim clip norm C                                                       thesis 1.02       data 1.01991
+  OK       baf clip norm C                                                          thesis 1.48       data 1.48415
+  OK       ieee_cis clip norm C                                                     thesis 3.49       data 3.49259
+  OK       IEEE-CIS TabLeak feature subset                                          thesis 54         data 54
+  OK       primary client share of legitimate rows (%)                              thesis 55         data 55
+  OK       P(|N(0,1)| < 0.319) (%)                                                  thesis 25         data 25.0273
+  OK       paysim guess ratio                                                       thesis 66.7       data 66.7
+  OK       paysim guess TabLeak                                                     thesis 66.7       data 66.7
+  OK       baf guess ratio                                                          thesis 40.5       data 40.5
+  OK       baf guess TabLeak                                                        thesis 40.5       data 40.5
+  OK       ieee_cis guess ratio                                                     thesis 78.6       data 78.6
+  OK       ieee_cis guess TabLeak                                                   thesis 66.7       data 66.7
+  NOTE     standard error over 39 records (selected p)                              thesis 3-4        data 1.0-4.0
+           note: BAF is 1.2; the 3-4 holds for PaySim and IEEE-CIS
+
+== rq1-text
+  OK       TabLeak at p = 0 (abstract, RQ1, conclusion) %                           thesis 87-98      data 87.0-98.0
+  OK       BAF ratio p = 0.50                                                       thesis 36.0       data 36.036
+  OK       BAF ratio p = 0.55                                                       thesis 38.0       data 38.0457
+  NOTE     aware gain for mutation (points), Table RQ1 rows                         thesis 1-8        data 0.0-8.0
+           note: smallest gain is 0.2 (BAF p = 0.30), so '1-8' is slightly loose
+  OK       IEEE-CIS DP 1e4 plain                                                    thesis 41.2       data 41.1681
+  OK       IEEE-CIS DP 1e4 aware                                                    thesis 70.8       data 70.7977
+  OK       paysim bootstrap 95% CI low end                                          thesis 56.4       data 55.8..56.7 over 20 resampling seeds
+  OK       paysim bootstrap 95% CI high end                                         thesis 69.5       data 69.2..70.1 over 20 resampling seeds
+  OK       baf bootstrap 95% CI low end                                             thesis 36.6       data 36.4..36.7 over 20 resampling seeds
+  OK       baf bootstrap 95% CI high end                                            thesis 41.3       data 41.2..41.4 over 20 resampling seeds
+  OK       ieee_cis bootstrap 95% CI low end                                        thesis 56.7       data 56.2..57.0 over 20 resampling seeds
+  OK       ieee_cis bootstrap 95% CI high end                                       thesis 72.2       data 71.5..72.5 over 20 resampling seeds
+  OK       paysim share of records recovered >= 80% (selected p)                    thesis 18         data 17.9487
+  OK       baf share of records recovered >= 80% (selected p)                       thesis 0          data 0
+  OK       ieee_cis share of records recovered >= 80% (selected p)                  thesis 44         data 43.5897
+  OK       paysim share >= 80% for the data-free guess                              thesis 21         data 20.5128
+  OK       baf share >= 80% for the data-free guess                                 thesis 0          data 0
+  OK       ieee_cis share >= 80% for the data-free guess                            thesis 0          data 0
+  OK       recomputed guess within 2.2 points of the stated guess                   thesis 2.2        data 2.24587
+  OK       IEEE-CIS p = 0.3 share >= 80%                                            thesis 44         data 43.5897
+  OK       IEEE-CIS p = 0.3 mean TabLeak                                            thesis 64.4       data 64.3875
+  OK       IEEE-CIS p = 0.4 share >= 80%                                            thesis 49         data 48.7179
+  OK       IEEE-CIS p = 0.4 mean TabLeak                                            thesis 61.7       data 61.7284
+  OK       IEEE-CIS p = 0.5 share >= 80%                                            thesis 26         data 25.641
+  OK       IEEE-CIS p = 0.5 mean TabLeak                                            thesis 55.2       data 55.1757
+  OK       IEEE-CIS p = 0.6 share >= 80%                                            thesis 13         data 12.8205
+  OK       IEEE-CIS p = 0.6 mean TabLeak                                            thesis 47.3       data 47.3409
+  OK       IEEE-CIS p = 0.3 selection F1                                            thesis 0.27       data 0.270373
+  OK       IEEE-CIS p = 0.4 selection F1                                            thesis 0.253      data 0.253291
+  OK       IEEE-CIS p = 0.5 selection F1                                            thesis 0.231      data 0.231108
+  OK       IEEE-CIS p = 0.60 selection F1                                           thesis 0.213      data 0.213163
+
+== rq2-text
+  OK       paysim mutation keeps % of unprotected F1 (figure RQ2)                   thesis 96         data 95.5367
+  OK       paysim DP keeps % of unprotected F1 (figure RQ2)                         thesis 79         data 79.3294
+  OK       baf mutation keeps % of unprotected F1 (figure RQ2)                      thesis 92         data 91.5803
+  OK       baf DP keeps % of unprotected F1 (figure RQ2)                            thesis 25         data 24.7018
+  OK       ieee_cis mutation keeps % of unprotected F1 (figure RQ2)                 thesis 80         data 80.2908
+  OK       ieee_cis DP keeps % of unprotected F1 (figure RQ2)                       thesis 49         data 48.8321
+  OK       finer DP grid narrowed the gap by                                        thesis 0.002-0.018 data 0.002-0.018
+  OK       abstract: F1 advantage on fresh seeds                                    thesis 0.11-0.15  data 0.11-0.15
+  OK       paysim DP comparator changed with the finer grid                         thesis 1          data 1
+  OK       baf DP comparator changed with the finer grid                            thesis 1          data 1
+  OK       ieee_cis DP comparator changed with the finer grid                       thesis 1          data 1
+
+== robust-text
+  OK       paysim win kept when aware variant is chosen by objective (dnamut_r3_p0.50) thesis 1          data 1
+  OK       baf win kept when aware variant is chosen by objective (dnamut_r3_p0.50) thesis 1          data 1
+  OK       ieee_cis win kept when aware variant is chosen by objective (dnamut_r3_p0.30) thesis 1          data 1
+  OK       u3 clipped coordinates (%)                                               thesis 0.3-1.7    data 0.3-1.7
+  OK       u3 clipped update energy (%)                                             thesis 33-36      data 33.0-36.0
+  OK       r3 clipped coordinates, 'about 3%'                                       thesis 3-3        data 3.0-3.0
+  OK       r3 clipped update energy (%)                                             thesis 4-7        data 4.0-7.0
+  OK       paysim data-free guess on batches of eight                               thesis 65.8       data 65.7639
+  OK       baf data-free guess on batches of eight                                  thesis 38.6       data 38.598
+  OK       ieee_cis data-free guess on batches of eight                             thesis 63.0       data 63.0324
+  OK       BAF trained, selected p = 0.55: mean                                     thesis 40.7       data 40.6791
+  OK       BAF trained, selected p: CI low                                          thesis 36.7       data 36.729
+  OK       BAF trained, selected p: CI high                                         thesis 44.9       data 44.9064
+  OK       IEEE-CIS trained, selected p = 0.30: mean                                thesis 48.6       data 48.5755
+  OK       IEEE-CIS trained, selected p: CI low                                     thesis 36.8       data 36.7996
+  OK       IEEE-CIS trained, selected p: CI high                                    thesis 59.7       data 59.6866
+  OK       IEEE-CIS trained, share >= 80%                                           thesis 33         data 33.3333
+  OK       paysim multi-step update, unprotected                                    thesis 49.2       data 49.1667
+  OK       paysim multi-step update, selected p                                     thesis 46.7       data 46.7361
+  OK       baf multi-step update, unprotected                                       thesis 45.1       data 45.1351
+  OK       baf multi-step update, selected p                                        thesis 42.6       data 42.5845
+  OK       ieee_cis multi-step update, unprotected                                  thesis 53.9       data 53.8889
+  OK       ieee_cis multi-step update, selected p                                   thesis 51.6       data 51.6204
+  OK       BAF multi-step unprotected above guess + 5 by                            thesis 1.5        data 1.53716
+
+== bases-text
+  OK       paysim p = 0.6: base 256 has the lowest F1                               thesis 1          data 1
+  OK       baf p = 0.6: base 256 has the lowest F1                                  thesis 1          data 1
+  OK       ieee_cis p = 0.6: base 256 has the lowest F1                             thesis 1          data 1
+  OK       base 256 below base 4 at p = 0.6 (F1)                                    thesis 0.05-0.07  data 0.05-0.07
+  OK       max p-value base 4 vs base 256 at p = 0.6 (<= 0.003)                     thesis 1          data 1
+  NOTE     base 256 recovery within 2.6 of base 4 at p = 0.6                        thesis 2.6        data 2.65907
+           note: exact gap is 2.66 (IEEE-CIS); 2.6 comes from the rounded table values 52.5 - 49.9
+  OK       PaySim p = 0.5: base 256 loses F1                                        thesis 0.05       data 0.050056
+  OK       BAF p = 0.5: base 256 nominally better, not significant                  thesis 1          data 1
+  OK       IEEE-CIS p = 0.6: base 4 beats bases 2 and 16 (Holm p <= 0.021)          thesis 1          data 1
+  NOTE     PaySim p = 0.5: base 4 beats base 2 (Holm p)                             thesis 0.009      data 0.00849688
+           note: exact Holm p is 0.0085, which rounds to 0.008; still significant
+  OK       PaySim: base 4 vs base 16, smallest p (>= 0.11)                          thesis 0.11       data 0.108792
+  OK       epsilon per coordinate at p = 0.5                                        thesis 4.39       data 4.39445
+  OK       epsilon per coordinate at p = 0.6                                        thesis 2.77       data 2.77259
+
+== rq3-figure
+  OK       paysim K=3 'FL alone' gain (FedAvg clipped at C minus local)             thesis 0.004      data 0.00439062
+  NOTE     paysim K=10 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.036      data 0.0398371
+           note: the figure value equals FedAvg WITHOUT clipping (+0.036); clipped at C it is +0.040
+  NOTE     paysim K=20 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.031      data 0.0327268
+           note: the figure value equals FedAvg WITHOUT clipping (+0.031); clipped at C it is +0.033
+  OK       baf K=3 'FL alone' gain (FedAvg clipped at C minus local)                thesis 0.01       data 0.0102337
+  OK       baf K=10 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.008      data 0.00823767
+  OK       baf K=20 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.006      data 0.00619163
+  OK       ieee_cis K=3 'FL alone' gain (FedAvg clipped at C minus local)           thesis 0.01       data 0.00954096
+  OK       ieee_cis K=10 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.014      data 0.0141132
+  NOTE     ieee_cis K=20 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.016      data 0.0234168
+           note: the figure value equals FedAvg WITHOUT clipping (+0.016); clipped at C it is +0.023
+  OK       paysim K=3 mutation minus local                                          thesis -0.025     data -0.0245529
+  OK       paysim K=3 verdict                                                       thesis worse      data worse
+  OK       paysim K=10 mutation minus local                                         thesis 0.027      data 0.0265113
+  OK       paysim K=10 verdict                                                      thesis better     data better
+  OK       paysim K=20 mutation minus local                                         thesis 0.004      data 0.00359021
+  OK       paysim K=20 verdict                                                      thesis tie        data tie
+  OK       baf K=3 mutation minus local                                             thesis -0.011     data -0.0109511
+  OK       baf K=3 verdict                                                          thesis tie        data tie
+  OK       baf K=10 mutation minus local                                            thesis -0.002     data -0.00187439
+  OK       baf K=10 verdict                                                         thesis tie        data tie
+  OK       baf K=20 mutation minus local                                            thesis 0.0        data -2.60696e-05
+  OK       baf K=20 verdict                                                         thesis tie        data tie
+  OK       ieee_cis K=3 mutation minus local                                        thesis -0.064     data -0.0641876
+  OK       ieee_cis K=3 verdict                                                     thesis worse      data worse
+  OK       ieee_cis K=10 mutation minus local                                       thesis -0.025     data -0.0254566
+  OK       ieee_cis K=10 verdict                                                    thesis worse      data worse
+  OK       ieee_cis K=20 mutation minus local                                       thesis -0.011     data -0.0110422
+  OK       ieee_cis K=20 verdict                                                    thesis worse      data worse
+
+== rq3-text
+  OK       PaySim, 10-20 clients: federation gain (as in figure)                    thesis 0.031-0.036 data 0.031-0.036
+  OK       PaySim mutation cost (clipped FedAvg minus mutation)                     thesis 0.01-0.03  data 0.01-0.03
+  OK       IEEE-CIS mutation cost                                                   thesis 0.03-0.07  data 0.03-0.07
+  OK       earlier run, PaySim K=20 at p = 0.30                                     thesis 0.022      data 0.0219101
+
+== rq1-figure
+  OK       paysim p = 0.00                                                          thesis 98.0       data 98.0057
+  OK       paysim p = 0.30                                                          thesis 68.7       data 68.661
+  OK       paysim p = 0.50                                                          thesis 46.7       data 46.7236
+  OK       baf p = 0.00                                                             thesis 87.3       data 87.3181
+  OK       baf p = 0.30                                                             thesis 58.6       data 58.6279
+  OK       baf p = 0.50                                                             thesis 43.9       data 43.8669
+  OK       ieee_cis p = 0.00                                                        thesis 97.9       data 97.8632
+  OK       ieee_cis p = 0.30                                                        thesis 64.4       data 64.3875
+  OK       ieee_cis p = 0.50                                                        thesis 55.2       data 55.1757
+
+147 OK, 7 NOTE, 0 MISMATCH out of 154 checks.

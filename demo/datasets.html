@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tập dữ liệu</title>
+<style>
+  /* Grafana light theme, same tokens as recovery.html */
+  :root {
+    --bg: #ffffff; --canvas: #f4f5f5; --text: #24292e; --muted: rgba(36, 41, 46, .62); --border: rgba(36, 41, 46, .14);
+    --primary: #3d71d9; --primary-hover: #2f5fc4; --danger: #d10e5c; --ok: #1a7f4b; --warn: #b35a00;
+    --c-train: #3d71d9; --c-validation: #8e5cd9; --c-test: #1a7f4b; --c-test2: #b35a00; --c-none: #d9dbdd;
+    --bad-bg: rgba(209, 14, 92, .08); --ok-bg: rgba(26, 127, 75, .10); --warn-bg: rgba(179, 90, 0, .10);
+    --m-central: #6e7781; --m-plain: #3d71d9; --m-local: #8e5cd9; --m-dna: #1a7f4b; --m-dp: #d10e5c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 400 13px/1.4 Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { display: flex; flex-direction: column; gap: 12px; padding: 0 2px 8px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .radio { display: inline-flex; padding: 2px; gap: 2px; background: var(--canvas); border: 1px solid var(--border); border-radius: 4px; height: 32px; }
+  .radio button { border: 0; background: transparent; color: var(--muted); padding: 0 12px; border-radius: 3px; font: 500 13px Inter, Helvetica, Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+  .radio button.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(24, 26, 27, .2); }
+  .radio button:disabled { opacity: .4; cursor: not-allowed; }
+  .about { color: var(--muted); font-size: 12px; flex: 1 1 360px; }
+  .lang { margin-left: auto; }
+  .strip { display: flex; height: 22px; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+  .strip div { height: 100%; min-width: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .card { border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+  .card.on { outline: 2px solid var(--primary); outline-offset: -1px; }
+  .card .t { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .card .t i { width: 10px; height: 10px; border-radius: 2px; }
+  .card .r { color: var(--muted); font-size: 12px; }
+  .card .n { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .card .f { font-variant-numeric: tabular-nums; }
+  .card .f b { color: var(--danger); font-weight: 600; }
+  .mix { font-size: 11px; color: var(--muted); }
+  .bar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .scroll { overflow: auto; border: 1px solid var(--border); border-radius: 4px; max-height: 330px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; color: var(--muted); }
+  thead th { background: var(--canvas); font-weight: 600; position: sticky; top: 0; }
+  tr.fraud td { background: var(--bad-bg); }
+  tr.fraud td.lab { color: var(--danger); font-weight: 600; }
+  .note { font-size: 12px; color: var(--muted); }
+  h3 { margin: 4px 0 0; font-size: 13px; font-weight: 600; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  /* run panel */
+  .run { border: 1px solid var(--border); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .run .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .k { color: var(--muted); font-size: 12px; font-weight: 500; }
+  .btn { height: 32px; padding: 0 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font: 500 13px Inter, Helvetica, Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: var(--primary); border-color: transparent; color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .prog { height: 8px; border-radius: 4px; background: var(--canvas); border: 1px solid var(--border); overflow: hidden; }
+  .prog div { height: 100%; width: 0; background: var(--primary); transition: width .15s linear; }
+  .ptext { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .mcard { border: 1px solid var(--border); border-radius: 4px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .mcard .h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-weight: 600; }
+  .mcard .h span { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .mcard .big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-variant-numeric: tabular-nums; }
+  .grid2 div { border-radius: 3px; padding: 5px 7px; display: flex; flex-direction: column; }
+  .grid2 b { font-size: 14px; }
+  .grid2 small { font-size: 10.5px; color: var(--muted); }
+  .q-tp { background: var(--ok-bg); } .q-tp b { color: var(--ok); }
+  .q-fn { background: var(--bad-bg); } .q-fn b { color: var(--danger); }
+  .q-fp { background: var(--warn-bg); } .q-fp b { color: var(--warn); }
+  .q-tn { background: var(--canvas); }
+  .rbar { height: 6px; border-radius: 3px; background: var(--bad-bg); overflow: hidden; }
+  .rbar div { height: 100%; background: var(--ok); }
+  svg text { font: 11px Inter, Helvetica, Arial, sans-serif; fill: var(--muted); }
+  svg .lbl { fill: var(--text); font-weight: 500; font-size: 12px; }
+  .ok-msg { color: var(--ok); font-weight: 500; }
+  @media (max-width: 900px) { .cards, .cm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="radio" id="ds"></div><div class="about" id="about"></div>
+    <div class="radio lang" id="lang"><button data-l="vi">Tiếng Việt</button><button data-l="en">English</button></div></div>
+  <div><div class="strip" id="strip"></div><div class="legend" id="legend" style="margin-top:6px"></div></div>
+  <div class="cards" id="cards"></div>
+  <div class="bar2"><h3 id="stitle"></h3>
+    <label class="chk"><input type="checkbox" id="onlyFraud"> <span id="onlyFraudL"></span></label>
+    <span class="note" id="srule"></span></div>
+  <div class="scroll"><table id="tbl"></table></div>
+
+  <h3 id="runTitle"></h3>
+  <div class="run">
+    <div class="ctl">
+      <span class="k" id="splitK"></span><div class="radio" id="rsplit"></div>
+      <span class="k" id="modeK"></span><div class="radio" id="rmode"></div>
+      <button class="btn primary" id="go"></button><button class="btn" id="stop" disabled></button>
+    </div>
+    <div class="note" id="modeNote"></div>
+    <div class="prog"><div id="pbar"></div></div>
+    <div class="ptext" id="ptext"></div>
+    <div id="viz"></div>
+    <div class="note" id="vizNote"></div>
+  </div>
+
+  <h3 id="resTitle"></h3>
+  <div class="scroll" style="max-height:none"><table id="res"></table></div>
+  <div class="note" id="foot"></div>
+</div>
+<script src="/i18n.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const T = {
+  vi: {
+    about_paysim: "Mô phỏng giao dịch ví điện tử (6.362.620 dòng, 744 giờ). Chia ngẫu nhiên phân tầng 65/15/20, rồi lấy mẫu phân tầng 500.000 dòng.",
+    about_baf: "Hồ sơ mở tài khoản ngân hàng (1.000.000 dòng, 8 tháng). Chia theo thời gian: tháng 0–4 train, tháng 5 validation, tháng 6–7 test, rồi lấy mẫu phân tầng 500.000 dòng.",
+    about_ieee_cis: "Giao dịch thẻ thương mại điện tử của Vesta (590.540 dòng, 476 thuộc tính sau xử lý; ở đây chỉ hiện 10 cột). Chia theo thời gian TransactionDT 65/15/20, rồi lấy mẫu phân tầng 500.000 dòng.",
+    features: (n) => `Sau xử lý còn ${n} thuộc tính.`,
+    s_train_bank1: "Train · tổ chức 1", s_train: "Train · cả 3", s_validation: "Validation",
+    h_train_bank1: "132.013 giao dịch mà mô hình tổ chức 1 đã học", h_train: "325.000 giao dịch train của cả 3 tổ chức",
+    n_train_bank1: "Đây là dữ liệu mô hình đã học. F1 ở đây gần bằng trên test thì mô hình không học vẹt (overfit); học vẹt sẽ cho F1 trên train cao hơn hẳn.",
+    n_train: "Toàn bộ train của 3 tổ chức. Mô hình FedAvg đã học gián tiếp tất cả qua liên kết; mô hình Tự huấn luyện chỉ học phần của tổ chức 1, 2/3 còn lại nó chưa thấy.",
+    n_validation: "Tập dùng để chọn ngưỡng cảnh báo, nên F1 ở đây hơi được lợi. Chỉ có 97 gian lận nên dao động lớn.",
+    note_live_split: "Train và Validation chỉ có ở Chấm trực tiếp (bước 3 không lưu điểm trên hai tập này).",
+    t_train: "Train", t_validation: "Validation", t_test: "Test (luận văn)", t_test2: "Test 2 (mới)", t_none: "Không dùng",
+    r_train: "Huấn luyện mô hình (chia cho 3 tổ chức)", r_validation: "Chọn ngưỡng cảnh báo",
+    r_test: "Chấm điểm một lần sau 50 vòng", r_test2: "Phần còn lại của khối test gốc, chưa từng dùng",
+    rows: "dòng", total: (n) => `Tổng file gốc: ${n} dòng`,
+    card_f: (f, r) => `giao dịch, trong đó <b>${f}</b> gian lận (${r})`,
+    sample_title: (t) => `Mẫu dữ liệu gốc · ${t}`, only_fraud: "Chỉ hiện gian lận",
+    sample_rule: (ieee) => `40 gian lận + 260 hợp lệ mỗi tập, rút ngẫu nhiên với seed 20261201; cột đầu là vị trí dòng trong file gốc (đếm từ 0, không tính dòng tiêu đề)${ieee ? " (TransactionID)" : ""}.`,
+    col_row: "Dòng",
+    run_title: "Chạy đánh giá trực tiếp", split_k: "Tập chấm", mode_k: "Cách chạy",
+    m_live: "Chấm trực tiếp · 4 mô hình demo", m_seeds: "Phát lại 11 seed · 5 phương pháp",
+    go: "▶ Chạy", stop: "Dừng", running: "Đang chạy…",
+    note_live: "Bốn mô hình đã huấn luyện của tổ chức 1 (seed 321100) chấm từng khối giao dịch ngay bây giờ, mỗi mô hình dùng ngưỡng đã chọn trên validation. Ma trận nhầm lẫn và F1 cộng dồn theo số giao dịch đã chấm.",
+    note_live_off: "Chấm trực tiếp chỉ có cho PaySim (chỉ PaySim có mô hình demo đã lưu). Với BAF và IEEE-CIS hãy dùng Phát lại 11 seed.",
+    note_seeds: "Dùng điểm rủi ro mà từng mô hình của 11 seed mới (321100–321110) đã tạo ra ở bước 3, tính lại F1 ngay bây giờ từ điểm đó, nhãn thật và ngưỡng chọn trên validation, rồi đối chiếu với file kết quả. Không huấn luyện lại (165 lượt huấn luyện mất nhiều giờ).",
+    idle: "Bấm Chạy để bắt đầu.",
+    p_live: (a, b, s) => `đã chấm ${a} / ${b} giao dịch · thời gian tính thật ${s} giây`,
+    p_seeds: (a, b, s) => `đã tính ${a} / ${b} lượt chạy (11 seed × 5 phương pháp) · thời gian tính thật ${s} giây`,
+    done: "xong", cancelled: "đã dừng",
+    tp: "Bắt đúng", fn: "Bỏ sót", fp: "Báo nhầm", tn: "Bình thường, cho qua", thr: (t) => `ngưỡng ${t}`,
+    caught: (a, b) => `bắt ${a}/${b} gian lận`,
+    f1_axis: "F1 cộng dồn", rows_axis: "số giao dịch đã chấm",
+    live_ok: (ok) => ok ? "✓ Kết quả cuối khớp đúng con số đã lưu ở bước 2 (results/test2/demo_models/paysim.json)." : "Kết quả cuối KHÁC con số đã lưu ở bước 2.",
+    seeds_ok: (d) => `✓ Mỗi chấm là một seed; vạch đậm là trung bình, dải mờ là khoảng tin cậy 95%. So với file kết quả, F1 từng lượt lệch tối đa ${d} (do điểm được lưu ở dạng float16).`,
+    data_run: (ds, sp) => `${ds} · ${sp}`,
+    res_title: "Kết quả trên hai tập test · trung bình 11 seed mới (321100–321110)",
+    res_head: ["Phương pháp", "F1 · test luận văn", "F1 · test 2", "Khoảng tin cậy 95% (test 2)", "PR-AUC · test 2", "Recall khi báo nhầm 5% · test 2"],
+    no_res: "Chưa có kết quả chạy lại.",
+    foot: (sha, rep, ov) => `Kiểm tra test 2: SHA-256 file gốc khớp (${sha ? "có" : "KHÔNG"}), tái tạo đúng cách chia của luận văn (${rep ? "có" : "KHÔNG"}), trùng với train/validation/test: ${ov} dòng. Tiền xử lý dùng lại đúng tham số học trên train, không học lại. Ngưỡng cảnh báo chọn trên validation, không chỉnh theo test.`,
+    arm: { noclip: "FedAvg không bảo vệ", local_only: "Chỉ cục bộ", centralized: "Tập trung (gộp dữ liệu)", dna: (p) => `Đột biến DNA (p = ${p})`, dp: (e) => `Gaussian DP (ε = ${e})`,
+      unprotected: "FedAvg không bảo vệ", dnaDemo: "FedAvg + đột biến DNA", dpDemo: "FedAvg + Gaussian DP", local: "Tự huấn luyện" },
+    err: "Lỗi: ",
+  },
+  en: {
+    about_paysim: "Simulated mobile-money transactions (6,362,620 rows, 744 hours). Stratified random split 65/15/20, then a stratified sample of 500,000 rows.",
+    about_baf: "Bank account opening applications (1,000,000 rows, 8 months). Time split: months 0–4 train, month 5 validation, months 6–7 test, then a stratified sample of 500,000 rows.",
+    about_ieee_cis: "Vesta e-commerce card transactions (590,540 rows, 476 features after preprocessing; only 10 columns shown here). Time split on TransactionDT 65/15/20, then a stratified sample of 500,000 rows.",
+    features: (n) => `${n} features after preprocessing.`,
+    s_train_bank1: "Train · organisation 1", s_train: "Train · all 3", s_validation: "Validation",
+    h_train_bank1: "The 132,013 transactions organisation 1's models trained on", h_train: "All 325,000 train transactions of the 3 organisations",
+    n_train_bank1: "This is data the models trained on. F1 close to the test F1 means no overfitting; an overfitted model scores far higher on train.",
+    n_train: "All train data of the 3 organisations. The FedAvg models learned from all of it indirectly through the federation; the Local only model learned only organisation 1's part and has never seen the other 2/3.",
+    n_validation: "The set used to choose the alert threshold, so F1 here is slightly favoured. Only 97 frauds, so it varies a lot.",
+    note_live_split: "Train and Validation are only available in Live scoring (step 3 saved no scores on these sets).",
+    t_train: "Train", t_validation: "Validation", t_test: "Test (thesis)", t_test2: "Test 2 (new)", t_none: "Not used",
+    r_train: "Model training (split across 3 organisations)", r_validation: "Alert threshold selection",
+    r_test: "Scored once after 50 rounds", r_test2: "Rest of the original test block, never used",
+    rows: "rows", total: (n) => `Raw file total: ${n} rows`,
+    card_f: (f, r) => `transactions, of which <b>${f}</b> fraud (${r})`,
+    sample_title: (t) => `Raw data sample · ${t}`, only_fraud: "Fraud only",
+    sample_rule: (ieee) => `40 fraud + 260 legitimate per split, drawn at random with seed 20261201; first column is the row position in the raw file (from 0, header excluded)${ieee ? " (TransactionID)" : ""}.`,
+    col_row: "Row",
+    run_title: "Run the evaluation live", split_k: "Scored on", mode_k: "Mode",
+    m_live: "Live scoring · 4 demo models", m_seeds: "Replay 11 seeds · 5 methods",
+    go: "▶ Run", stop: "Stop", running: "Running…",
+    note_live: "The four trained models of organisation 1 (seed 321100) score the transactions block by block right now, each with the threshold it chose on validation. Confusion counts and F1 accumulate as rows are scored.",
+    note_live_off: "Live scoring is only available for PaySim (the only dataset with saved demo models). For BAF and IEEE-CIS use Replay 11 seeds.",
+    note_seeds: "Uses the risk scores that each model of the 11 fresh seeds (321100–321110) produced in step 3, recomputes F1 now from those scores, the true labels and the validation threshold, and checks it against the stored result files. No retraining (165 training runs take hours).",
+    idle: "Press Run to start.",
+    p_live: (a, b, s) => `scored ${a} / ${b} transactions · actual compute time ${s} s`,
+    p_seeds: (a, b, s) => `computed ${a} / ${b} runs (11 seeds × 5 methods) · actual compute time ${s} s`,
+    done: "done", cancelled: "stopped",
+    tp: "Caught", fn: "Missed", fp: "False alarm", tn: "Legitimate, passed", thr: (t) => `threshold ${t}`,
+    caught: (a, b) => `caught ${a}/${b} frauds`,
+    f1_axis: "cumulative F1", rows_axis: "transactions scored",
+    live_ok: (ok) => ok ? "✓ Final results match the values stored in step 2 exactly (results/test2/demo_models/paysim.json)." : "Final results DIFFER from the values stored in step 2.",
+    seeds_ok: (d) => `✓ Each dot is one seed; the bold tick is the mean, the shaded band the 95% confidence interval. Against the stored result files, per-run F1 differs by at most ${d} (scores are stored as float16).`,
+    data_run: (ds, sp) => `${ds} · ${sp}`,
+    res_title: "Results on both test sets · mean of 11 fresh seeds (321100–321110)",
+    res_head: ["Method", "F1 · thesis test", "F1 · test 2", "95% confidence interval (test 2)", "PR-AUC · test 2", "Recall at 5% FPR · test 2"],
+    no_res: "No rerun results yet.",
+    foot: (sha, rep, ov) => `Test 2 checks: raw file SHA-256 matches (${sha ? "yes" : "NO"}), thesis split reproduced (${rep ? "yes" : "NO"}), overlap with train/validation/test: ${ov} rows. Preprocessing reuses the parameters fitted on train, not refitted. Alert thresholds chosen on validation, never tuned on test.`,
+    arm: { noclip: "FedAvg, unprotected", local_only: "Local only", centralized: "Centralised (pooled data)", dna: (p) => `DNA mutation (p = ${p})`, dp: (e) => `Gaussian DP (ε = ${e})`,
+      unprotected: "FedAvg, unprotected", dnaDemo: "FedAvg + DNA mutation", dpDemo: "FedAvg + Gaussian DP", local: "Local only" },
+    err: "Error: ",
+  },
+};
+const lang = I18N.lang;
+const L = () => T[lang];
+const loc = () => lang === "vi" ? "vi-VN" : "en-US";
+const fmt = (n, d = 0) => n == null ? "–" : Number(n).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 2) => fmt(100 * x, d) + "%";
+const dec = (p) => lang === "vi" ? String(p).replace(".", ",") : String(p);
+function ARM(a) {
+  const A = L().arm;
+  if (a.startsWith("dnamut")) return A.dna(dec(a.split("_p")[1]));
+  if (a.startsWith("dp_eps")) return A.dp(a.slice(6));
+  return { dna: A.dnaDemo, dp: A.dpDemo }[a] || A[a] || a;
+}
+const MCOL = (a) => a === "centralized" ? "var(--m-central)" : a === "noclip" || a === "unprotected" ? "var(--m-plain)"
+  : a === "local_only" || a === "local" ? "var(--m-local)" : a.startsWith("dna") ? "var(--m-dna)" : "var(--m-dp)";
+const TCRIT = [0, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228];
+const LIVE_SPLITS = ["train_bank1", "train", "validation"];
+let DATA, cur = 0, split = "train", rsplit = "test2", rmode = "live", S = null, timer = null;
+
+function render() {
+  document.documentElement.lang = lang; document.title = lang === "en" ? "Datasets" : "Tập dữ liệu";
+  for (const b of document.querySelectorAll("#lang button")) b.classList.toggle("on", b.dataset.l === lang);
+  const d = DATA.datasets[cur], t = L();
+  $("#ds").innerHTML = DATA.datasets.map((x, i) => `<button data-i="${i}" class="${i === cur ? "on" : ""}">${x.name}</button>`).join("");
+  $("#about").textContent = `${t["about_" + d.key]} ${t.features(fmt(d.features_after_preprocessing))}`;
+  const parts = d.splits.map((s) => [s.key, t["t_" + s.key], s.rows]).concat([["none", t.t_none, d.not_used]]);
+  $("#strip").innerHTML = parts.map(([k, ti, n]) => `<div title="${ti}: ${fmt(n)} ${t.rows}" style="flex:${n};background:var(--c-${k})"></div>`).join("");
+  $("#legend").innerHTML = parts.map(([k, ti, n]) => `<span><i style="background:var(--c-${k})"></i>${ti}: ${fmt(n)} (${pct(n / d.raw_rows, 1)})</span>`).join("")
+    + `<span>${t.total(fmt(d.raw_rows))}</span>`;
+  $("#cards").innerHTML = d.splits.map((s) => {
+    const mix = Object.entries(s.mix).map(([k, v]) => `${k} ${pct(v / s.rows, 0)}`).join(" · ");
+    return `<div class="card ${s.key === split ? "on" : ""}" data-k="${s.key}"><div class="t"><i style="background:var(--c-${s.key})"></i>${t["t_" + s.key]}</div>
+      <div class="r">${t["r_" + s.key]}</div><div class="n">${fmt(s.rows)}</div>
+      <div class="f">${t.card_f(fmt(s.frauds), pct(s.fraud_rate))}</div>
+      <div class="mix">${d.category}: ${mix}</div></div>`;
+  }).join("");
+  const s = d.splits.find((x) => x.key === split);
+  const only = $("#onlyFraud").checked, li = d.columns.indexOf(d.label);
+  $("#stitle").textContent = t.sample_title(t["t_" + split]);
+  $("#onlyFraudL").textContent = t.only_fraud;
+  $("#srule").textContent = t.sample_rule(d.key === "ieee_cis");
+  const rows = s.sample.map((r, i) => [s.sample_ids[i], r]).filter(([, r]) => !only || r[li] === 1);
+  $("#tbl").innerHTML = `<thead><tr><th>${d.key === "ieee_cis" ? "ID" : t.col_row}</th>${d.columns.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`
+    + rows.map(([id, r]) => `<tr class="${r[li] === 1 ? "fraud" : ""}"><td>${fmt(id)}</td>${r.map((v, j) =>
+      `<td class="${j === li ? "lab" : ""}">${typeof v === "number" ? fmt(v, Number.isInteger(v) ? 0 : 2) : (v ?? "–")}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  renderRunControls();
+  renderRun();
+  $("#resTitle").textContent = t.res_title;
+  const R = d.results;
+  if (!R) { $("#res").innerHTML = `<tbody><tr><td>${t.no_res}</td></tr></tbody>`; }
+  else $("#res").innerHTML = `<thead><tr>${t.res_head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>`
+    + Object.entries(R).map(([a, r]) => `<tr><td style="color:var(--text);font-weight:500">${ARM(a)}</td><td>${fmt(r.test_f1, 3)}</td><td>${fmt(r.test2_f1, 3)}</td>
+      <td>${fmt(r.ci_test2_f1[0], 3)} – ${fmt(r.ci_test2_f1[1], 3)}</td><td>${fmt(r.test2_pr_auc, 3)}</td><td>${fmt(r.test2_recall_at_fpr5, 3)}</td></tr>`).join("") + "</tbody>";
+  const c = d.test2_checks;
+  $("#foot").textContent = t.foot(Object.values(c.raw_sha256_match).every(Boolean), c.selection_reproduced,
+    Object.values(c.overlap_with_thesis_split).reduce((a, b) => a + b, 0));
+}
+
+function renderRunControls() {
+  const t = L(), d = DATA.datasets[cur], liveOk = d.key === "paysim";
+  if (!liveOk && rmode === "live") rmode = "seeds";
+  const busy = S && S.running;
+  $("#runTitle").textContent = t.run_title;
+  $("#splitK").textContent = t.split_k; $("#modeK").textContent = t.mode_k;
+  if (rmode !== "live" && LIVE_SPLITS.includes(rsplit)) rsplit = "test2";
+  $("#rsplit").innerHTML = ["train_bank1", "train", "validation", "test", "test2"].map((k) => `<button data-s="${k}" class="${k === rsplit ? "on" : ""}" `
+    + `${busy || (rmode !== "live" && LIVE_SPLITS.includes(k)) ? "disabled" : ""} title="${t["h_" + k] || ""}">${t["s_" + k] || t["t_" + k]}</button>`).join("");
+  $("#rmode").innerHTML = [["live", t.m_live, !liveOk], ["seeds", t.m_seeds, false]].map(([k, n, off]) =>
+    `<button data-m="${k}" class="${k === rmode ? "on" : ""}" ${off || busy ? "disabled" : ""}>${n}</button>`).join("");
+  $("#go").textContent = busy ? t.running : t.go; $("#go").disabled = !!busy;
+  $("#stop").textContent = t.stop; $("#stop").disabled = !busy;
+  $("#modeNote").textContent = rmode === "live" ? t.note_live : `${t.note_seeds} ${liveOk ? t.note_live_split : t.note_live_off}`;
+}
+
+function renderRun() {
+  const t = L();
+  if (!S || !S.mode) { $("#pbar").style.width = "0"; $("#ptext").textContent = t.idle; $("#viz").innerHTML = ""; $("#vizNote").textContent = ""; return; }
+  if (S.error) { $("#ptext").textContent = t.err + S.error; return; }
+  const ds = DATA.datasets.find((x) => x.key === S.dataset);
+  $("#pbar").style.width = `${100 * S.done / S.total}%`;
+  const state = S.running ? "" : ` · ${S.cancelled ? t.cancelled : t.done}`;
+  const head = `${t.data_run(ds.name, t["s_" + S.split] || t["t_" + S.split])} · `;
+  const secs = fmt(S.compute_seconds, 2);
+  if (S.mode === "live") {
+    $("#ptext").textContent = head + t.p_live(fmt(S.done), fmt(S.total), secs) + state;
+    $("#viz").innerHTML = S.models ? liveCards() + liveChart() : "";
+    const ok = S.reference && S.models && S.models.every((m) => Math.abs(f1(m) - S.reference[m.key]) < 1e-6);
+    $("#vizNote").innerHTML = S.reference ? `<span class="ok-msg">${t.live_ok(ok)}</span>` : (!S.running && t["n_" + S.split] ? t["n_" + S.split] : "");
+  } else {
+    $("#ptext").textContent = head + t.p_seeds(fmt(S.done), fmt(S.total), secs) + state;
+    $("#viz").innerHTML = S.arms ? seedsPlot() : "";
+    $("#vizNote").innerHTML = !S.running && !S.cancelled ? `<span class="ok-msg">${t.seeds_ok(fmt(S.max_diff, 4))}</span>` : "";
+  }
+}
+
+const f1 = (m) => m.tp ? 2 * m.tp / (2 * m.tp + m.fp + m.fn) : 0;
+function liveCards() {
+  const t = L();
+  return `<div class="cm">` + S.models.map((m) => {
+    const fr = m.tp + m.fn, rec = fr ? m.tp / fr : 0;
+    return `<div class="mcard" style="border-top:3px solid ${MCOL(m.key)}"><div class="h">${ARM(m.key)}<span>${t.thr(fmt(m.threshold, 3))}</span></div>
+      <div class="big">F1 ${fmt(f1(m), 3)}</div>
+      <div class="rbar" title="${t.caught(fmt(m.tp), fmt(fr))}"><div style="width:${100 * rec}%"></div></div>
+      <div class="note">${t.caught(fmt(m.tp), fmt(fr))}</div>
+      <div class="grid2"><div class="q-tp"><small>${t.tp}</small><b>${fmt(m.tp)}</b></div><div class="q-fn"><small>${t.fn}</small><b>${fmt(m.fn)}</b></div>
+        <div class="q-fp"><small>${t.fp}</small><b>${fmt(m.fp)}</b></div><div class="q-tn"><small>${t.tn}</small><b>${fmt(m.tn)}</b></div></div></div>`;
+  }).join("") + `</div>`;
+}
+
+function liveChart() {
+  const t = L(), H = S.history || [];
+  if (!H.length) return "";
+  const W = 900, Ht = 220, pl = 44, pr = 190, pt = 16, pb = 30;
+  const vals = H.flatMap((h) => Object.values(h.f1));
+  let lo = Math.max(0, Math.floor((Math.min(...vals) - 0.03) * 20) / 20), hi = Math.min(1, Math.ceil((Math.max(...vals) + 0.03) * 20) / 20);
+  if (hi - lo < 0.1) hi = Math.min(1, lo + 0.1);
+  const X = (r) => pl + (W - pl - pr) * r / S.total, Y = (v) => pt + (Ht - pt - pb) * (1 - (v - lo) / (hi - lo));
+  let g = "";
+  for (let v = lo; v <= hi + 1e-9; v += 0.05) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v, 2)}</text>`;
+  for (let i = 0; i <= 4; i++) { const r = S.total * i / 4; g += `<text x="${X(r)}" y="${Ht - 10}" text-anchor="${i === 4 ? "end" : "middle"}">${fmt(r)}</text>`; }
+  const last = H[H.length - 1];
+  const ly = {};   // end labels pushed apart so close lines stay readable
+  S.models.map((m) => [m.key, Y(last.f1[m.key])]).sort((a, b) => a[1] - b[1])
+    .reduce((prev, [k, y]) => (ly[k] = Math.max(y, prev + 14), ly[k]), -1e9);
+  const lines = S.models.map((m) => {
+    const pts = H.map((h) => `${X(h.rows).toFixed(1)},${Y(h.f1[m.key]).toFixed(1)}`).join(" ");
+    return `<polyline points="${pts}" fill="none" stroke="${MCOL(m.key)}" stroke-width="2"/>
+      <circle cx="${X(last.rows)}" cy="${Y(last.f1[m.key])}" r="3.5" fill="${MCOL(m.key)}"/>
+      <text class="lbl" x="${X(last.rows) + 8}" y="${ly[m.key] + 4}" style="fill:${MCOL(m.key)}">${fmt(last.f1[m.key], 3)} ${ARM(m.key).replace(/^FedAvg \+ /, "+ ")}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;margin-top:10px">${g}${lines}
+    <text x="${pl}" y="${pt - 4}">${t.f1_axis}</text><text x="${W - pr + 8}" y="${Ht - 10}">${t.rows_axis}</text></svg>`;
+}
+
+function seedsPlot() {
+  const arms = S.arms, runs = S.runs, d = DATA.datasets.find((x) => x.key === S.dataset);
+  const W = 900, rowH = 40, pl = 200, pr = 120, pt = 10, pb = 26, Ht = pt + rowH * arms.length + pb;
+  const base = d.results ? Object.values(d.results).flatMap((r) => [r.test_f1, r.test2_f1]) : [0, 1];
+  const all = base.concat(arms.flatMap((a) => runs[a].map((r) => r.f1)));
+  let lo = Math.max(0, Math.floor((Math.min(...all) - 0.02) * 20) / 20), hi = Math.min(1, Math.ceil((Math.max(...all) + 0.02) * 20) / 20);
+  const X = (v) => pl + (W - pl - pr) * (v - lo) / (hi - lo);
+  let g = "";
+  const step = hi - lo > 0.4 ? 0.1 : 0.05;
+  for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${pt}" y2="${Ht - pb}" stroke="var(--border)"/><text x="${X(v)}" y="${Ht - 8}" text-anchor="middle">${fmt(v, 2)}</text>`;
+  const rows = arms.map((a, i) => {
+    const y = pt + rowH * i + rowH / 2, v = runs[a].map((r) => r.f1), n = v.length, c = MCOL(a);
+    let band = "", mean = "";
+    if (n) {
+      const m = v.reduce((p, q) => p + q, 0) / n;
+      if (n > 1) {
+        const sd = Math.sqrt(v.reduce((p, q) => p + (q - m) ** 2, 0) / (n - 1)), h = TCRIT[Math.min(n - 1, 10)] * sd / Math.sqrt(n);
+        band = `<rect x="${X(m - h)}" y="${y - 12}" width="${Math.max(1, X(m + h) - X(m - h))}" height="24" fill="${c}" opacity=".13" rx="3"/>`;
+      }
+      mean = `<line x1="${X(m)}" x2="${X(m)}" y1="${y - 14}" y2="${y + 14}" stroke="${c}" stroke-width="3"/>
+        <text class="lbl" x="${W - pr + 10}" y="${y + 4}" style="fill:${c}">${fmt(m, 3)} <tspan style="fill:var(--muted);font-weight:400">(${n})</tspan></text>`;
+    }
+    const dots = runs[a].map((r, j) => `<circle cx="${X(r.f1)}" cy="${y + ((j % 3) - 1) * 5}" r="4" fill="${c}" fill-opacity=".55" stroke="${c}"><title>seed ${r.seed}: F1 ${fmt(r.f1, 4)}</title></circle>`).join("");
+    return `<text class="lbl" x="${pl - 10}" y="${y + 4}" text-anchor="end">${ARM(a)}</text><line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="var(--border)" stroke-dasharray="2 3"/>${band}${dots}${mean}`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%">${g}${rows}<text x="${W - pr + 36}" y="${Ht - 8}">F1</text></svg>`;
+}
+
+async function poll() {
+  try {
+    S = await (await fetch("/api/datarun/status", { cache: "no-store" })).json();
+  } catch (e) { return; }
+  renderRunControls(); renderRun();
+  if (!S.running && timer) { clearInterval(timer); timer = null; }
+}
+async function go() {
+  const r = await fetch("/api/datarun/start", { method: "POST", body: JSON.stringify({ mode: rmode, dataset: DATA.datasets[cur].key, split: rsplit }) });
+  S = await r.json();
+  if (!r.ok) { $("#ptext").textContent = L().err + I18N.tr(S.error || r.statusText); S = null; return; }
+  if (!timer) timer = setInterval(poll, 250);
+  renderRunControls(); renderRun();
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#ds button"); if (b) { cur = +b.dataset.i; split = "train"; render(); return; }
+  const c = e.target.closest(".card"); if (c) { split = c.dataset.k; render(); return; }
+  const l = e.target.closest("#lang button");
+  if (l) { if (l.dataset.l !== lang) I18N.switchTo(l.dataset.l); return; }
+  const sp = e.target.closest("#rsplit button"); if (sp && !sp.disabled) { rsplit = sp.dataset.s; renderRunControls(); return; }
+  const md = e.target.closest("#rmode button"); if (md && !md.disabled) { rmode = md.dataset.m; renderRunControls(); return; }
+});
+$("#go").addEventListener("click", go);
+$("#stop").addEventListener("click", () => fetch("/api/datarun/stop", { method: "POST" }).then(poll));
+$("#onlyFraud").addEventListener("change", render);
+fetch("/api/datasets").then((r) => r.json()).then((j) => { DATA = j; render(); poll().then(() => { if (S && S.running && !timer) timer = setInterval(poll, 250); }); });
+</script>
+</body>
+</html>
