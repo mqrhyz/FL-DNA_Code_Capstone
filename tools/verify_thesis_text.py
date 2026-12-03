@@ -109,8 +109,7 @@ for d in DS:
         if g["tableak_aware"] is not None and a in {"dnamut_r3_p0.30", "dnamut_r3_p0.35", "dnamut_r3_p0.50", "dnamut_r3_p0.55",
                                                     "dnamut_r3_p0.25"}:
             gains.append(g["tableak_aware"] - g["tableak"])
-within(S, "aware gain for mutation (points), Table RQ1 rows", 1, 8, gains, 0,
-       note="smallest gain is 0.2 (BAF p = 0.30), so '1-8' is slightly loose")
+within(S, "aware gain for mutation (points), Table RQ1 rows", 0.2, 7.7, gains, 1)
 check(S, "IEEE-CIS DP 1e4 plain", 41.2, final["arms"]["ieee_cis"]["dp_eps10000"]["tableak"], 1)
 check(S, "IEEE-CIS DP 1e4 aware", 70.8, final["arms"]["ieee_cis"]["dp_eps10000"]["tableak_aware"], 1)
 CI = {"paysim": (56.4, 69.5), "baf": (36.6, 41.3), "ieee_cis": (56.7, 72.2)}
@@ -193,18 +192,16 @@ within(S, "base 256 below base 4 at p = 0.6 (F1)", 0.05, 0.07,
        [f[d]["p0.60"]["dnamut_r3_p0.60"] - f[d]["p0.60"]["digitrr_b256_dna0.60"] for d in DS], 2)
 check(S, "max p-value base 4 vs base 256 at p = 0.6 (<= 0.003)", 1,
       int(max(B[d]["p0.60"]["verdict"]["vs"]["digitrr_b256_dna0.60"]["p_two_sided"] for d in DS) <= 0.003), 0)
-check(S, "base 256 recovery within 2.6 of base 4 at p = 0.6", 2.6,
+check(S, "base 256 recovery within 2.7 of base 4 at p = 0.6", 2.7,
       max(abs(B[d]["p0.60"]["digitrr_b256_dna0.60"]["tableak_decoder"][0] - B[d]["p0.60"]["dnamut_r3_p0.60"]["tableak_decoder"][0])
-          for d in DS), 1,
-      note="exact gap is 2.66 (IEEE-CIS); 2.6 comes from the rounded table values 52.5 - 49.9")
+          for d in DS), 1)
 check(S, "PaySim p = 0.5: base 256 loses F1", 0.05, f["paysim"]["p0.50"]["dnamut_r3_p0.50"] - f["paysim"]["p0.50"]["digitrr_b256_dna0.50"], 2)
 vb = B["baf"]["p0.50"]["verdict"]["vs"]["digitrr_b256_dna0.50"]
 check(S, "BAF p = 0.5: base 256 nominally better, not significant", 1, int(vb["f1_diff"] < 0 and vb["p_two_sided"] > 0.05), 0)
 vi = B["ieee_cis"]["p0.60"]["verdict"]["vs"]
 check(S, "IEEE-CIS p = 0.6: base 4 beats bases 2 and 16 (Holm p <= 0.021)", 1,
       int(all(vi[a]["f1_diff"] > 0 and vi[a]["p_holm"] <= 0.021 for a in ("digitrr_b2_dna0.60", "digitrr_b16_dna0.60"))), 0)
-check(S, "PaySim p = 0.5: base 4 beats base 2 (Holm p)", 0.009, B["paysim"]["p0.50"]["verdict"]["vs"]["digitrr_b2_dna0.50"]["p_holm"], 3,
-      note="exact Holm p is 0.0085, which rounds to 0.008; still significant")
+check(S, "PaySim p = 0.5: base 4 beats base 2 (Holm p)", 0.008, B["paysim"]["p0.50"]["verdict"]["vs"]["digitrr_b2_dna0.50"]["p_holm"], 3)
 check(S, "PaySim: base 4 vs base 16, smallest p (>= 0.11)", 0.11,
       min(B["paysim"][lv]["verdict"]["vs"][f"digitrr_b16_dna{lv[1:]}"]["p_two_sided"] for lv in ("p0.50", "p0.60")), 2)
 check(S, "epsilon per coordinate at p = 0.5", 4.39, 4 * math.log(3 * 0.5 / 0.5), 2)
@@ -213,14 +210,12 @@ check(S, "epsilon per coordinate at p = 0.6", 2.77, 4 * math.log(3 * 0.4 / 0.6),
 # ------------------------------------------------------------------ RQ3 text and RQ3 figure (values typed in the code)
 S = "rq3-figure"
 local3 = {d: ptune[d]["confirm"]["local_only_f1_selection_seeds"] for d in DS}
-FIG_FL = {"paysim": [0.004, 0.036, 0.031], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.016]}
+FIG_FL = {"paysim": [0.004, 0.040, 0.033], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.023]}
 for d in DS:
     check(S, f"{d} K=3 'FL alone' gain (FedAvg clipped at C minus local)", FIG_FL[d][0], NONE_F1[d] - local3[d], 3)
     for j, K in ((1, 10), (2, 20)):
         clipped = kcl[f"{d}_K{K}"]["C_cmed_clip_only"]["vs_local_only"]
-        noclip = kcl[f"{d}_K{K}"]["noclip"]["vs_local_only"]
-        check(S, f"{d} K={K} 'FL alone' gain, clipped at C (as K=3 and as the code comment says)", FIG_FL[d][j], clipped, 3,
-              note=f"the figure value equals FedAvg WITHOUT clipping ({noclip:+.3f}); clipped at C it is {clipped:+.3f}")
+        check(S, f"{d} K={K} 'FL alone' gain, clipped at C (as K=3)", FIG_FL[d][j], clipped, 3)
 FIG_MUT = {"paysim": [-0.025, 0.027, 0.004], "baf": [-0.011, -0.002, 0.000], "ieee_cis": [-0.064, -0.025, -0.011]}
 for d in DS:
     for j, K in enumerate((3, 10, 20)):
@@ -229,7 +224,7 @@ for d in DS:
         fig_verdict = ("better" if FIG_MUT[d][j] > 0 else "worse") if row["p"] < 0.05 else "tie"
         out.append((S, f"{d} K={K} verdict", row["verdict"], fig_verdict, "OK" if fig_verdict == row["verdict"] else "MISMATCH", None))
 S = "rq3-text"
-within(S, "PaySim, 10-20 clients: federation gain (as in figure)", 0.031, 0.036, [FIG_FL["paysim"][1], FIG_FL["paysim"][2]], 3)
+within(S, "PaySim, 10-20 clients: federation gain (as in figure)", 0.033, 0.040, [FIG_FL["paysim"][1], FIG_FL["paysim"][2]], 3)
 cost_p = [NONE_F1["paysim"] - ptune["paysim"]["grid"]["dnamut_r3_p0.35"]["f1"]] + \
          [kcl[f"paysim_K{K}"]["C_cmed_clip_only"]["f1"] - rq3[f"paysim_K{K}"]["f1"] for K in (10, 20)]
 within(S, "PaySim mutation cost (clipped FedAvg minus mutation)", 0.01, 0.03, cost_p, 2)

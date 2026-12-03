@@ -121,7 +121,7 @@ def rq2():
 def rq2_bars():
     """F1 kept relative to unprotected FedAvg: selected mutation arm vs its DP comparator at no higher recovery (fresh
     seeds, Table II); unprotected F1 from the selection seeds."""
-    rows = {"paysim": (0.744, 65.0, 0.618, 61.0, "0.35", "5000", 0.778),
+    rows = {"paysim": (0.744, 65.0, 0.617, 61.0, "0.35", "5000", 0.778),
             "baf": (0.207, 41.0, 0.056, 40.3, "0.55", "300", 0.226),
             "ieee_cis": (0.276, 68.4, 0.168, 65.2, "0.30", "7000", 0.344)}
     fig, ax = plt.subplots(figsize=(3.5, 2.5))
@@ -155,7 +155,7 @@ def rq3():
     # (clip at C_med) minus local training with Adam reset (robust_summary.json, kclients_summary.json).
     k = [3, 10, 20]
     mut = {"paysim": [-0.015, 0.027, 0.022], "baf": [-0.019, 0.000, 0.002], "ieee_cis": [-0.064, -0.026, -0.011]}
-    fl = {"paysim": [0.004, 0.036, 0.031], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.016]}
+    fl = {"paysim": [0.004, 0.040, 0.033], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.023]}
     fig, axes = plt.subplots(1, 3, figsize=(3.5, 1.9), sharey=True)
     for ax, d in zip(axes, mut):
         ax.axhline(0, color="#333", lw=0.6)
@@ -181,7 +181,7 @@ def rq3_grid():
     # protected p: PaySim 0.35, BAF 0.55, IEEE-CIS 0.30 (range/rq3prot_summary.json)
     mut = {"paysim": [-0.025, 0.027, 0.004], "baf": [-0.011, -0.002, 0.000], "ieee_cis": [-0.064, -0.025, -0.011]}
     pval = {"paysim": [0.001, 0.001, 0.64], "baf": [0.19, 0.24, 0.99], "ieee_cis": [0.001, 0.001, 0.019]}
-    fl = {"paysim": [0.004, 0.036, 0.031], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.016]}
+    fl = {"paysim": [0.004, 0.040, 0.033], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.023]}
     tint = {"better": (0.80, 0.92, 0.80), "tie": (0.92, 0.92, 0.92), "worse": (0.98, 0.84, 0.82)}
 
     def verdict(d, j):

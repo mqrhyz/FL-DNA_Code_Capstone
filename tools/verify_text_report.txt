@@ -43,8 +43,7 @@
   OK       TabLeak at p = 0 (abstract, RQ1, conclusion) %                           thesis 87-98      data 87.0-98.0
   OK       BAF ratio p = 0.50                                                       thesis 36.0       data 36.036
   OK       BAF ratio p = 0.55                                                       thesis 38.0       data 38.0457
-  NOTE     aware gain for mutation (points), Table RQ1 rows                         thesis 1-8        data 0.0-8.0
-           note: smallest gain is 0.2 (BAF p = 0.30), so '1-8' is slightly loose
+  OK       aware gain for mutation (points), Table RQ1 rows                         thesis 0.2-7.7    data 0.2-7.7
   OK       IEEE-CIS DP 1e4 plain                                                    thesis 41.2       data 41.1681
   OK       IEEE-CIS DP 1e4 aware                                                    thesis 70.8       data 70.7977
   OK       paysim bootstrap 95% CI low end                                          thesis 56.4       data 55.8..56.7 over 20 resampling seeds
@@ -118,30 +117,25 @@
   OK       ieee_cis p = 0.6: base 256 has the lowest F1                             thesis 1          data 1
   OK       base 256 below base 4 at p = 0.6 (F1)                                    thesis 0.05-0.07  data 0.05-0.07
   OK       max p-value base 4 vs base 256 at p = 0.6 (<= 0.003)                     thesis 1          data 1
-  NOTE     base 256 recovery within 2.6 of base 4 at p = 0.6                        thesis 2.6        data 2.65907
-           note: exact gap is 2.66 (IEEE-CIS); 2.6 comes from the rounded table values 52.5 - 49.9
+  OK       base 256 recovery within 2.7 of base 4 at p = 0.6                        thesis 2.7        data 2.65907
   OK       PaySim p = 0.5: base 256 loses F1                                        thesis 0.05       data 0.050056
   OK       BAF p = 0.5: base 256 nominally better, not significant                  thesis 1          data 1
   OK       IEEE-CIS p = 0.6: base 4 beats bases 2 and 16 (Holm p <= 0.021)          thesis 1          data 1
-  NOTE     PaySim p = 0.5: base 4 beats base 2 (Holm p)                             thesis 0.009      data 0.00849688
-           note: exact Holm p is 0.0085, which rounds to 0.008; still significant
+  OK       PaySim p = 0.5: base 4 beats base 2 (Holm p)                             thesis 0.008      data 0.00849688
   OK       PaySim: base 4 vs base 16, smallest p (>= 0.11)                          thesis 0.11       data 0.108792
   OK       epsilon per coordinate at p = 0.5                                        thesis 4.39       data 4.39445
   OK       epsilon per coordinate at p = 0.6                                        thesis 2.77       data 2.77259
 
 == rq3-figure
   OK       paysim K=3 'FL alone' gain (FedAvg clipped at C minus local)             thesis 0.004      data 0.00439062
-  NOTE     paysim K=10 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.036      data 0.0398371
-           note: the figure value equals FedAvg WITHOUT clipping (+0.036); clipped at C it is +0.040
-  NOTE     paysim K=20 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.031      data 0.0327268
-           note: the figure value equals FedAvg WITHOUT clipping (+0.031); clipped at C it is +0.033
+  OK       paysim K=10 'FL alone' gain, clipped at C (as K=3)                       thesis 0.04       data 0.0398371
+  OK       paysim K=20 'FL alone' gain, clipped at C (as K=3)                       thesis 0.033      data 0.0327268
   OK       baf K=3 'FL alone' gain (FedAvg clipped at C minus local)                thesis 0.01       data 0.0102337
-  OK       baf K=10 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.008      data 0.00823767
-  OK       baf K=20 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.006      data 0.00619163
+  OK       baf K=10 'FL alone' gain, clipped at C (as K=3)                          thesis 0.008      data 0.00823767
+  OK       baf K=20 'FL alone' gain, clipped at C (as K=3)                          thesis 0.006      data 0.00619163
   OK       ieee_cis K=3 'FL alone' gain (FedAvg clipped at C minus local)           thesis 0.01       data 0.00954096
-  OK       ieee_cis K=10 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.014      data 0.0141132
-  NOTE     ieee_cis K=20 'FL alone' gain, clipped at C (as K=3 and as the code comment says) thesis 0.016      data 0.0234168
-           note: the figure value equals FedAvg WITHOUT clipping (+0.016); clipped at C it is +0.023
+  OK       ieee_cis K=10 'FL alone' gain, clipped at C (as K=3)                     thesis 0.014      data 0.0141132
+  OK       ieee_cis K=20 'FL alone' gain, clipped at C (as K=3)                     thesis 0.023      data 0.0234168
   OK       paysim K=3 mutation minus local                                          thesis -0.025     data -0.0245529
   OK       paysim K=3 verdict                                                       thesis worse      data worse
   OK       paysim K=10 mutation minus local                                         thesis 0.027      data 0.0265113
@@ -162,7 +156,7 @@
   OK       ieee_cis K=20 verdict                                                    thesis worse      data worse
 
 == rq3-text
-  OK       PaySim, 10-20 clients: federation gain (as in figure)                    thesis 0.031-0.036 data 0.031-0.036
+  OK       PaySim, 10-20 clients: federation gain (as in figure)                    thesis 0.033-0.04 data 0.033-0.04
   OK       PaySim mutation cost (clipped FedAvg minus mutation)                     thesis 0.01-0.03  data 0.01-0.03
   OK       IEEE-CIS mutation cost                                                   thesis 0.03-0.07  data 0.03-0.07
   OK       earlier run, PaySim K=20 at p = 0.30                                     thesis 0.022      data 0.0219101
@@ -178,4 +172,4 @@
   OK       ieee_cis p = 0.30                                                        thesis 64.4       data 64.3875
   OK       ieee_cis p = 0.50                                                        thesis 55.2       data 55.1757
 
-147 OK, 7 NOTE, 0 MISMATCH out of 154 checks.
+153 OK, 1 NOTE, 0 MISMATCH out of 154 checks.

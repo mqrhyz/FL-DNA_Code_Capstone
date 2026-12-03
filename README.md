@@ -104,8 +104,8 @@ Checked on 3 December 2026, macOS, Python 3.9.6, PyTorch 2.2.2.
 
 | Check | Result |
 |---|---|
-| 4 tables (every cell) | **210 of 211 match** (finding 1 below) |
-| Numbers in the text and values typed in the figure code | **147 of 154 OK, 7 notes, 0 mismatches** (findings 2 to 4) |
+| 4 tables (every cell) | **211 of 211 match** |
+| Numbers in the text and values typed in the figure code | **153 of 154 OK, 1 note, 0 mismatches** (finding 2) |
 | 4 thesis figures | redrawn **pixel-identical** to the figures in the thesis |
 | Prepared data of the 3 datasets | rebuilt from the original Kaggle files, **33 of 33 files identical** (SHA-256) |
 | New training run, DNA mutation p = 0.35, PaySim, seed 321000 | F1 0.753044, **identical** to the stored result |
@@ -125,17 +125,16 @@ Checked on 3 December 2026, macOS, Python 3.9.6, PyTorch 2.2.2.
 None of these changes a conclusion of the thesis. They are listed so that the team can decide whether to correct the
 text.
 
-1. **Table RQ2, F1 of DP on PaySim.** The thesis prints 0.618; the 11 fresh seeds give 0.61745, which rounds to
-   **0.617**. The difference (+0.126) and the p-value are correct; 0.618 came from 0.744 − 0.126.
-2. **RQ3 figure, "FL alone" values for 10 and 20 clients.** For K = 3 the figure uses FedAvg clipped at C, but for
-   K = 10 and 20 it uses FedAvg *without* clipping, while the code comment says "clip at C_med". With clipping the
-   values are PaySim +0.040 / +0.033 (figure +0.036 / +0.031) and IEEE-CIS K = 20 +0.023 (figure +0.016). The RQ3 text
-   ("0.031 to 0.036 on PaySim") follows the figure. The mutation results in the same figure are correct.
-3. **Rounding slips in the digit-base paragraph.** "Recovery within 2.6 points of base 4": the exact gap is 2.66
-   (2.6 comes from the rounded table values). "Holm p = 0.009": the exact value is 0.0085, which rounds to 0.008.
-4. **Loose wording.** "Knowing the mechanism helps by 1 to 8 points for mutation": the smallest gain is 0.2 (BAF,
-   p = 0.30). "Standard error about 3 to 4": true for PaySim and IEEE-CIS, BAF is 1.2. The bootstrap intervals of the
-   per-record paragraph depend on the random resampling; recomputing them gives the same intervals within ±0.3.
+1. **Corrected in the thesis after the check.** Table RQ2 DP F1 on PaySim 0.618 → 0.617 (11 fresh seeds give
+   0.61745); the RQ3 figure now uses FedAvg clipped at C for every K, as for K = 3 (PaySim +0.040 / +0.033, IEEE-CIS
+   K = 20 +0.023), and the RQ3 text follows; digit-base paragraph "within 2.7 points" (exact 2.66) and "Holm
+   p = 0.008" (exact 0.0085); aware gain for mutation "0.2 to 7.7 points".
+2. **Still loose.** "Standard error about 3 to 4": true for PaySim and IEEE-CIS, BAF is 1.2.
+3. **Bootstrap intervals.** The per-record intervals depend on the random resampling; recomputing them gives the
+   same intervals within ±0.3.
+4. **Stricter comparison (post hoc).** Requiring DP to be no higher on plain TabLeak, aware TabLeak and the worse
+   ratio form keeps the PaySim result and finds no DP comparator on BAF and IEEE-CIS
+   (`range/dpfine/strict_summary.json`); the thesis reports this.
 5. **`results/thesis_runs/range/final/final_summary.json`.** Re-running its summary fills 6 "aware" values that
    were still empty when the file was first written (those runs were done later, in steps 06 and 07). No existing
    value changes and no thesis number uses them. The folder keeps the original file.
@@ -188,7 +187,7 @@ For each dataset the DP setting is the most accurate one whose aware recovery is
 
 | Data | Mutation p / aware recovery | Mutation F1 | DP ε / aware recovery | DP F1 | Difference (p-value) | Local training F1 |
 |---|---|---|---|---|---|---|
-| PaySim | 0.35 / 65.0 | 0.744 | 5000 / 61.0 | 0.618 (recomputed 0.617) | +0.126 (2 × 10⁻¹¹) | 0.774 |
+| PaySim | 0.35 / 65.0 | 0.744 | 5000 / 61.0 | 0.617 | +0.126 (2 × 10⁻¹¹) | 0.774 |
 | BAF | 0.55 / 41.0 | 0.207 | 300 / 40.3 | 0.056 | +0.151 (4 × 10⁻¹⁰) | 0.216 |
 | IEEE-CIS | 0.30 / 68.4 | 0.276 | 7000 / 65.2 | 0.168 | +0.108 (2 × 10⁻⁶) | 0.335 |
 
