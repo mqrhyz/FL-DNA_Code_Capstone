@@ -127,15 +127,15 @@
   OK       epsilon per coordinate at p = 0.6                                        thesis 2.77       data 2.77259
 
 == rq3-figure
-  OK       paysim K=3 'FL alone' gain (FedAvg clipped at C minus local)             thesis 0.004      data 0.00439062
-  OK       paysim K=10 'FL alone' gain, clipped at C (as K=3)                       thesis 0.04       data 0.0398371
-  OK       paysim K=20 'FL alone' gain, clipped at C (as K=3)                       thesis 0.033      data 0.0327268
-  OK       baf K=3 'FL alone' gain (FedAvg clipped at C minus local)                thesis 0.01       data 0.0102337
-  OK       baf K=10 'FL alone' gain, clipped at C (as K=3)                          thesis 0.008      data 0.00823767
-  OK       baf K=20 'FL alone' gain, clipped at C (as K=3)                          thesis 0.006      data 0.00619163
-  OK       ieee_cis K=3 'FL alone' gain (FedAvg clipped at C minus local)           thesis 0.01       data 0.00954096
-  OK       ieee_cis K=10 'FL alone' gain, clipped at C (as K=3)                     thesis 0.014      data 0.0141132
-  OK       ieee_cis K=20 'FL alone' gain, clipped at C (as K=3)                     thesis 0.023      data 0.0234168
+  OK       paysim K=3 'FL alone' gain (clipped FedAvg minus stronger local, reset)  thesis 0.004      data 0.00439062
+  OK       paysim K=10 'FL alone' gain (clipped FedAvg minus stronger local, reset) thesis 0.04       data 0.0398371
+  OK       paysim K=20 'FL alone' gain (clipped FedAvg minus stronger local, reset) thesis 0.033      data 0.0327268
+  OK       baf K=3 'FL alone' gain (clipped FedAvg minus stronger local, adam)      thesis 0.008      data 0.00781147
+  OK       baf K=10 'FL alone' gain (clipped FedAvg minus stronger local, adam)     thesis 0.003      data 0.0030699
+  OK       baf K=20 'FL alone' gain (clipped FedAvg minus stronger local, adam)     thesis 0.003      data 0.00300279
+  OK       ieee_cis K=3 'FL alone' gain (clipped FedAvg minus stronger local, reset) thesis 0.01       data 0.00954096
+  OK       ieee_cis K=10 'FL alone' gain (clipped FedAvg minus stronger local, reset) thesis 0.014      data 0.0141132
+  OK       ieee_cis K=20 'FL alone' gain (clipped FedAvg minus stronger local, reset) thesis 0.023      data 0.0234168
   OK       paysim K=3 mutation minus local                                          thesis -0.025     data -0.0245529
   OK       paysim K=3 verdict                                                       thesis worse      data worse
   OK       paysim K=10 mutation minus local                                         thesis 0.027      data 0.0265113
@@ -157,6 +157,7 @@
 
 == rq3-text
   OK       PaySim, 10-20 clients: federation gain (as in figure)                    thesis 0.033-0.04 data 0.033-0.04
+  OK       federation gain elsewhere (as in figure)                                 thesis 0.003-0.023 data 0.003-0.023
   OK       PaySim mutation cost (clipped FedAvg minus mutation)                     thesis 0.01-0.03  data 0.01-0.03
   OK       IEEE-CIS mutation cost                                                   thesis 0.03-0.07  data 0.03-0.07
   OK       earlier run, PaySim K=20 at p = 0.30                                     thesis 0.022      data 0.0219101
@@ -172,4 +173,4 @@
   OK       ieee_cis p = 0.30                                                        thesis 64.4       data 64.3875
   OK       ieee_cis p = 0.50                                                        thesis 55.2       data 55.1757
 
-153 OK, 1 NOTE, 0 MISMATCH out of 154 checks.
+154 OK, 1 NOTE, 0 MISMATCH out of 155 checks.

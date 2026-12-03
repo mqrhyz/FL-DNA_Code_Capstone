@@ -209,13 +209,14 @@ check(S, "epsilon per coordinate at p = 0.6", 2.77, 4 * math.log(3 * 0.4 / 0.6),
 
 # ------------------------------------------------------------------ RQ3 text and RQ3 figure (values typed in the code)
 S = "rq3-figure"
-local3 = {d: ptune[d]["confirm"]["local_only_f1_selection_seeds"] for d in DS}
-FIG_FL = {"paysim": [0.004, 0.040, 0.033], "baf": [0.010, 0.008, 0.006], "ieee_cis": [0.010, 0.014, 0.023]}
+FIG_FL = {"paysim": [0.004, 0.040, 0.033], "baf": [0.008, 0.003, 0.003], "ieee_cis": [0.010, 0.014, 0.023]}
 for d in DS:
-    check(S, f"{d} K=3 'FL alone' gain (FedAvg clipped at C minus local)", FIG_FL[d][0], NONE_F1[d] - local3[d], 3)
-    for j, K in ((1, 10), (2, 20)):
-        clipped = kcl[f"{d}_K{K}"]["C_cmed_clip_only"]["vs_local_only"]
-        check(S, f"{d} K={K} 'FL alone' gain, clipped at C (as K=3)", FIG_FL[d][j], clipped, 3)
+    # unprotected FedAvg (clipped at C) minus the same stronger local baseline the mutation row is compared with
+    fedavg = [NONE_F1[d]] + [kcl[f"{d}_K{K}"]["C_cmed_clip_only"]["f1"] for K in (10, 20)]
+    for j, K in enumerate((3, 10, 20)):
+        row = rq3[f"{d}_K{K}"]
+        check(S, f"{d} K={K} 'FL alone' gain (clipped FedAvg minus stronger local, {row['local']})", FIG_FL[d][j],
+              fedavg[j] - row["local_f1"], 3)
 FIG_MUT = {"paysim": [-0.025, 0.027, 0.004], "baf": [-0.011, -0.002, 0.000], "ieee_cis": [-0.064, -0.025, -0.011]}
 for d in DS:
     for j, K in enumerate((3, 10, 20)):
@@ -225,6 +226,7 @@ for d in DS:
         out.append((S, f"{d} K={K} verdict", row["verdict"], fig_verdict, "OK" if fig_verdict == row["verdict"] else "MISMATCH", None))
 S = "rq3-text"
 within(S, "PaySim, 10-20 clients: federation gain (as in figure)", 0.033, 0.040, [FIG_FL["paysim"][1], FIG_FL["paysim"][2]], 3)
+within(S, "federation gain elsewhere (as in figure)", 0.003, 0.023, [FIG_FL["paysim"][0]] + FIG_FL["baf"] + FIG_FL["ieee_cis"], 3)
 cost_p = [NONE_F1["paysim"] - ptune["paysim"]["grid"]["dnamut_r3_p0.35"]["f1"]] + \
          [kcl[f"paysim_K{K}"]["C_cmed_clip_only"]["f1"] - rq3[f"paysim_K{K}"]["f1"] for K in (10, 20)]
 within(S, "PaySim mutation cost (clipped FedAvg minus mutation)", 0.01, 0.03, cost_p, 2)

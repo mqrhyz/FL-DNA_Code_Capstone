@@ -105,7 +105,7 @@ Checked on 3 December 2026, macOS, Python 3.9.6, PyTorch 2.2.2.
 | Check | Result |
 |---|---|
 | 4 tables (every cell) | **211 of 211 match** |
-| Numbers in the text and values typed in the figure code | **153 of 154 OK, 1 note, 0 mismatches** (finding 2) |
+| Numbers in the text and values typed in the figure code | **154 of 155 OK, 1 note, 0 mismatches** (finding 2) |
 | 4 thesis figures | redrawn **pixel-identical** to the figures in the thesis |
 | Prepared data of the 3 datasets | rebuilt from the original Kaggle files, **33 of 33 files identical** (SHA-256) |
 | New training run, DNA mutation p = 0.35, PaySim, seed 321000 | F1 0.753044, **identical** to the stored result |
@@ -126,8 +126,9 @@ None of these changes a conclusion of the thesis. They are listed so that the te
 text.
 
 1. **Corrected in the thesis after the check.** Table RQ2 DP F1 on PaySim 0.618 → 0.617 (11 fresh seeds give
-   0.61745); the RQ3 figure now uses FedAvg clipped at C for every K, as for K = 3 (PaySim +0.040 / +0.033, IEEE-CIS
-   K = 20 +0.023), and the RQ3 text follows; digit-base paragraph "within 2.7 points" (exact 2.66) and "Holm
+   0.61745); the RQ3 figure's "FL alone" now uses FedAvg clipped at C minus the same stronger local baseline as the
+   mutation row, for every K (PaySim +0.040 / +0.033 at K = 10 / 20, BAF +0.008 / +0.003 / +0.003, IEEE-CIS K = 20
+   +0.023), and the RQ3 text follows; digit-base paragraph "within 2.7 points" (exact 2.66) and "Holm
    p = 0.008" (exact 0.0085); aware gain for mutation "0.2 to 7.7 points".
 2. **Still loose.** "Standard error about 3 to 4": true for PaySim and IEEE-CIS, BAF is 1.2.
 3. **Bootstrap intervals.** The per-record intervals depend on the random resampling; recomputing them gives the
