@@ -338,44 +338,6 @@ demo/
 └── models/, data/              stored demo models and precomputed files
 ```
 
-### Old file names
-
-The thesis ("Code and Data Availability") refers to the scripts by their names in the full project repository. They
-were renamed here so that the order and purpose are clear; the code is unchanged apart from import paths.
-
-| Name in the thesis / full repository | Name in this folder |
-|---|---|
-| `experiments/capstone_mix_sweep.py` | `experiments/step01_paysim_core.py` |
-| `experiments/capstone_multidataset.py` | `experiments/step02_baf_ieee_replication.py` |
-| `experiments/capstone_range.py` | `experiments/step03_range_vs_dp.py` |
-| `experiments/capstone_range_followup.py` | `experiments/step04_range_followup.py` |
-| `experiments/capstone_final.py` | `experiments/step05_aware_recovery.py` |
-| `experiments/capstone_ptune.py` | `experiments/step06_choose_p.py` |
-| `experiments/capstone_robust.py` | `experiments/step07_robustness.py` |
-| `experiments/capstone_dpfine.py` | `experiments/step08_fine_dp_grid.py` |
-| `experiments/capstone_rq3_protected.py` | `experiments/step09_rq3_more_clients.py` |
-| `experiments/capstone_review3_checks.py` | `experiments/step10_trained_model_and_multistep.py` |
-| `experiments/capstone_paper_figures.py` | `experiments/make_thesis_figures.py` |
-| `experiments/capstone_figures.py`, `capstone_noise_figure.py`, `capstone_review3_example.py` | `experiments/extra_defence_slides_figures_vi.py`, `extra_update_noise_figure.py`, `extra_worked_example.py` |
-| `experiments/priority32_multidataset.py` | `core/data_prep_and_fedavg.py` |
-| `experiments/priority33b_core.py` | `core/tabular_recovery.py` |
-| `experiments/priority34a_local_bn.py`, `priority34a_analysis.py` | `core/local_bn_training.py`, `core/local_bn_analysis.py` |
-| `experiments/priority34c_core.py`, `priority34c_solvers.py` | `core/recovery_setup.py`, `core/ratio_solvers.py` |
-| `experiments/fraud_fl_common.py` | `core/fl_common.py` |
-| `experiments/run_fraud_fl_dna_transform.py`, `_v2.py` | `core/dna_transform_v1_training.py`, `core/dna_transform_v2_training.py` |
-| `experiments/priority29/`, `priority30_native_defenses/`, `harness/` | `core/tableak_bridge/`, `core/defense_adapters/`, `core/harness/` |
-| `models/`, `privacy/`, `dna_encoder/`, `data/` | `core/models/`, `core/privacy/`, `core/dna_encoder/`, `core/data/` |
-| `artifacts/capstone_mix_sweep/` | `results/thesis_runs/` |
-| `artifacts/priority34c/`, `artifacts/priority33b/attempt2/` | `results/recovery_targets/`, `results/tableak_adapters/` |
-| `artifacts/priority32_multidataset/`, `artifacts/priority35b/b2b/baseline_telemetry/` | `results/prepared_data/`, `results/clip_norms/` |
-| `artifacts/priority34a/jobs/`, `artifacts/priority34b_local_dp/jobs/`, `artifacts/priority34b/jobs/` | `results/earlier_runs/local_bn_fedavg/jobs/`, `results/earlier_runs/client_dp/jobs/`, `results/earlier_runs/server_dp/jobs/` (result files only) |
-| `external_defenses/` | `third_party/` |
-| `experiments/test2_*.py`, `artifacts/test2/` | `experiments/extra_test2_*.py`, `results/test2/` |
-| `demo/core.py`, `flctl.py`, `metrics.py`, `references.py`, `data_run.py` | `demo/demo_core.py`, `federation_control.py`, `prometheus_metrics.py`, `reference_numbers.py`, `dataset_scoring.py` |
-
-Text inside old log and criteria files still uses the old names. Seeds are derived from fixed text keys, not from file
-names, so the renaming does not change any result (confirmed by the re-runs above).
-
 ## 8. Which file produces which table or figure
 
 ```mermaid
