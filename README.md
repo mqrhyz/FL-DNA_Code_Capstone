@@ -83,7 +83,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 python tools/verify_thesis_tables.py         # the 4 tables: 211 numbers recomputed from raw files
-python tools/verify_thesis_text.py           # the text and the figure values: 154 more checks
+python tools/verify_thesis_text.py           # the text and the figure values: 155 more checks
 python experiments/make_thesis_figures.py    # redraws the 4 thesis figures into thesis_figures/
 python tools/verify_dp_noise.py              # the DP noise level of every epsilon, from the zCDP formula
 python -m unittest discover -s tests -v      # 18 tests: the method works as the thesis describes it
@@ -122,8 +122,8 @@ Checked on 3 December 2026, macOS, Python 3.9.6, PyTorch 2.2.2.
 
 ### Findings
 
-None of these changes a conclusion of the thesis. They are listed so that the team can decide whether to correct the
-text.
+None of these changes a conclusion of the thesis. Findings 1 and 2 were corrected in the thesis after the check; the
+others describe the stored files.
 
 1. **Corrected in the thesis after the check.** Table RQ2 DP F1 on PaySim 0.618 → 0.617 (11 fresh seeds give
    0.61745); the RQ3 figure's "FL alone" now uses FedAvg clipped at C minus the same stronger local baseline as the
@@ -146,10 +146,9 @@ text.
 7. **Harmless leftovers in the result folders.** `baf/range/k10/` and `k20/`, setting `dnamut_r3_p0.50`, contain 11
    `*.failure.json` files each: a worker process crashed, the runs were repeated three minutes later, and every seed
    has its normal result file.
-8. **Model description.** The network also has dropout after each hidden layer (0.3, 0.2, 0.1), which the setup
-   section does not mention. Everything else in the setup (layer sizes, local batch norm, focal loss α = 0.95 and
-   γ = 2, 50 rounds, one local epoch of Adam at 10⁻³, batch 1024, 55% non-IID split, threshold tuned on validation F1)
-   matches the code.
+8. **Model description.** The setup in the thesis (layer sizes, dropout 0.3 / 0.2 / 0.1 after the hidden layers,
+   local batch norm, focal loss α = 0.95 and γ = 2, 50 rounds, one local epoch of Adam at 10⁻³, batch 1024, 55%
+   non-IID split, threshold tuned on validation F1) matches the code.
 
 ## 5. Results: the four thesis tables
 
